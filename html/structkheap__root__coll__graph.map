@@ -1,0 +1,8 @@
+<map id="kheap_root" name="kheap_root">
+<area shape="rect" id="Node000001" title=" " alt="" coords="9,216,94,242"/>
+<area shape="rect" id="Node000002" href="$structpagerefpage.html" title=" " alt="" coords="5,120,98,145"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="54,161,54,216,49,216,49,161"/>
+<area shape="rect" id="Node000003" href="$structpageref.html" title=" " alt="" coords="19,14,84,40"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="54,55,54,120,49,120,49,55"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="100,16,107,20,110,27,102,38,84,40,83,35,99,33,105,27,103,23,98,20"/>
+</map>

@@ -1,0 +1,10 @@
+<map id="free_user_page" name="free_user_page">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,116,56"/>
+<area shape="rect" id="Node000002" href="$coremap_8c.html#a66034d885f76488504e1b88c2beeebf3" title=" " alt="" coords="164,31,274,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,41,148,41,148,46,116,46"/>
+<area shape="rect" id="Node000003" href="$coremap_8c.html#aba4a1060ed4793459b5e886f938c16ff" title=" " alt="" coords="322,5,407,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="274,31,306,26,307,31,275,37"/>
+<area shape="rect" id="Node000004" href="$coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d" title=" " alt="" coords="455,31,586,56"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="275,41,440,41,440,46,275,46"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="408,22,440,28,439,33,407,28"/>
+</map>

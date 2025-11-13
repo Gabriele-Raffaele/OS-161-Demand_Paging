@@ -1,0 +1,16 @@
+<map id="seg_swap_in" name="seg_swap_in">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,55,103,80"/>
+<area shape="rect" id="Node000002" href="$pt_8c.html#a5297e00a2f099a05bda89d0fd70b6daf" title=" " alt="" coords="286,5,421,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,51,150,40,270,23,271,28,151,45,101,57"/>
+<area shape="rect" id="Node000004" href="$pt_8c.html#ac6fcb7fe223ae386c2c6bae50d8693e9" title=" " alt="" coords="151,55,238,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="103,65,135,65,135,70,103,70"/>
+<area shape="rect" id="Node000006" href="$swapfile_8c.html#aa520c47810cb62bb3c03cea1910fb919" title=" " alt="" coords="160,104,229,130"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="94,78,146,97,144,102,92,83"/>
+<area shape="rect" id="Node000003" href="$pt_8c.html#a2737376ccdeaaf8b57b69fb5e4186cd5" title=" " alt="" coords="469,31,601,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="422,25,454,30,453,35,421,30"/>
+<area shape="rect" id="Node000005" href="$pt_8c.html#ac51437edc2eb39f0f6e9164edf9a9696" title=" " alt="" coords="306,55,402,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="238,65,290,65,290,70,238,70"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="402,58,453,52,454,57,403,64"/>
+<area shape="rect" id="Node000007" href="$vmstats_8c.html#a8e0f457e681988784d6623bd513acf93" title=" " alt="" coords="288,104,420,130"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="230,114,272,114,272,120,230,120"/>
+</map>
