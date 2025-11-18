@@ -107,21 +107,13 @@ $(function(){initNavTree('swapfile_8c_source.html','',''); });
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;vmstats.h&gt;</span></div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="swapfile_8c.html#a5382068bf72cc3a84272a0f51d31dbe1">   16</a></span><span class="preprocessor">#define SWAP_DEBUG 0 </span><span class="comment">/* Enable this to fill the swap file with zeroes for debugging */</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment">/* Spinlock for synchronizing access to the swap file and bitmap */</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span></div>
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="swapfile_8c.html#a55b6bf8799367d472f843afe053a19b9">   19</a></span><span class="keyword">static</span> <span class="keyword">struct </span>spinlock <a class="code hl_variable" href="swapfile_8c.html#a55b6bf8799367d472f843afe053a19b9">swaplock</a> = SPINLOCK_INITIALIZER;</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment">/* Handle for the swap file in the file system (see SWAPFILE_PATH for location) */</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span></div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="swapfile_8c.html#af6b1efa2a7fd34dcc892378c0fd905d0">   22</a></span><span class="keyword">static</span> <span class="keyword">struct </span>vnode *<a class="code hl_variable" href="swapfile_8c.html#af6b1efa2a7fd34dcc892378c0fd905d0">swapfile</a>;</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment">/* Bitmap to track used and free pages in the swap file */</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span></div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="swapfile_8c.html#a8291e662e29a4e8fb886a2c43e51299a">   25</a></span><span class="keyword">static</span> <span class="keyword">struct </span>bitmap *<a class="code hl_variable" href="swapfile_8c.html#a8291e662e29a4e8fb886a2c43e51299a">swapmap</a>;</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment">/* </span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment"> * Initializes the swap system by opening the swap file and setting up</span></div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment"> * the bitmap to track free pages.</span></div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment"> * If SWAP_DEBUG is enabled, it fills the swap file with zeroes for debugging.</span></div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
 <div class="foldopen" id="foldopen00032" data-start="{" data-end="}">
 <div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="swapfile_8c.html#aecac407d799dab293cab398185a74f35">   32</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="swapfile_8c.html#aecac407d799dab293cab398185a74f35">swap_init</a>(<span class="keywordtype">void</span>)</div>
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>{</div>
@@ -161,13 +153,7 @@ $(function(){initNavTree('swapfile_8c_source.html','',''); });
 <div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keywordflow">return</span> 0;</div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>}</div>
 </div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="comment">/* </span></div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="comment"> * Writes a page from physical memory to the swap file and updates</span></div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><span class="comment"> * the bitmap to mark the page as used.</span></div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span><span class="comment"> * Returns the offset in the swap file where the page was written.</span></div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span><span class="comment"> * Panics on failure.</span></div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span><span class="comment"> */</span> <span class="comment">//called in the swap out section of coremap.c in the function free_pages</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> <span class="comment">//called in the swap out section of coremap.c in the function free_pages</span></div>
 <div class="foldopen" id="foldopen00076" data-start="{" data-end="}">
 <div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="swapfile_8c.html#ae531f93235464d46afbe87567f07e94e">   76</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="swapfile_8c.html#ae531f93235464d46afbe87567f07e94e">swap_out</a>(paddr_t page_paddr, off_t *ret_offset)</div>
 <div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>{</div>
@@ -203,12 +189,7 @@ $(function(){initNavTree('swapfile_8c_source.html','',''); });
 <div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    <span class="keywordflow">return</span> 0;</div>
 <div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>}</div>
 </div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> </div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span><span class="comment">/* </span></div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span><span class="comment"> * Reads a page from the swap file into physical memory and updates</span></div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span><span class="comment"> * the bitmap to mark the page as free.</span></div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span><span class="comment"> * Returns 0 on success.</span></div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span></div>
 <div class="foldopen" id="foldopen00115" data-start="{" data-end="}">
 <div class="line"><a id="l00115" name="l00115"></a><span class="lineno"><a class="line" href="swapfile_8c.html#aa520c47810cb62bb3c03cea1910fb919">  115</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="swapfile_8c.html#aa520c47810cb62bb3c03cea1910fb919">swap_in</a>(paddr_t page_paddr, off_t swap_offset) {</div>
 <div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> swap_index;</div>

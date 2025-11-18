@@ -30,7 +30,7 @@ static unsigned long pt_get_entry_index(pt_t *pt, vaddr_t vaddr) {
     vaddr_t page_vaddr;
     unsigned long index;
 
-    /**
+    /*
      * Given virtual address, its page is loaded at entry position
      * in page aligned way, so that each entry is stored in a specific page
      * and conversion from page virtual address to page table index is easy
@@ -54,9 +54,8 @@ pt_t *pt_create(unsigned long num_pages, vaddr_t base_address) {
     pt_t *page_table;
     paddr_t *page_buffer;
 
-    /**
-     * Page table allocation
-     */
+    // Page table allocation
+     
     page_table = (pt_t *)kmalloc(sizeof(pt_t));
 
     if (page_table == NULL) {
@@ -66,9 +65,8 @@ pt_t *pt_create(unsigned long num_pages, vaddr_t base_address) {
     page_table->num_pages = num_pages;
     page_table->base_vaddr = base_address;
     
-    /**
-     * Page buffer allocation
-     */
+    //Page buffer allocation
+
     page_buffer = (paddr_t *)kmalloc(sizeof(paddr_t) * num_pages);
 
     if (page_buffer == NULL) {
@@ -77,7 +75,7 @@ pt_t *pt_create(unsigned long num_pages, vaddr_t base_address) {
 
     page_table->page_buffer = page_buffer;
 
-    /**
+    /*
      * Buffer initialization to empty entries
      */
     for(i = 0; i < page_table->num_pages; i++) {
@@ -97,7 +95,7 @@ int pt_copy(pt_t *src, pt_t **dest){
     KASSERT(src != NULL);
     KASSERT(dest != NULL);
 
-    /**
+    /*
      * New page table creation and initialization to empty
      */
     new_page_table = pt_create(src->num_pages, src->base_vaddr);
@@ -106,7 +104,7 @@ int pt_copy(pt_t *src, pt_t **dest){
         return ENOMEM;
     }
 
-    /**
+    /*
      * Page table copy to destination
      */
     new_page_table->num_pages = src->num_pages;
@@ -131,19 +129,19 @@ paddr_t pt_get_entry(pt_t *pt, vaddr_t vaddr) {
 
     index = pt_get_entry_index(pt, vaddr);
 
-    /**
+    /*
      * Entry is not already populated
      */
     if (pt->page_buffer[index] == PT_EMPTY_ENTRY) {
         page_paddr = PT_EMPTY_ENTRY;
     }
-    /**
+    /*
      * Entry has been already populated, but its page is currently swapped
      */
     else if ((pt->page_buffer[index] & PT_SWAPPED_MASK) == PT_SWAPPED_ENTRY) {
         page_paddr = PT_SWAPPED_ENTRY;
     }
-    /**
+    /*
      * Entry has been already populated, and its page is currently in memory
      */
     else {
@@ -165,7 +163,7 @@ void pt_add_entry(pt_t *pt, vaddr_t vaddr, paddr_t paddr) {
 
     index = pt_get_entry_index(pt, vaddr);
 
-    /**
+    /*
      * Content check: entry cannot be already populated with physical page in memory
      */
     KASSERT(pt->page_buffer[index] == PT_EMPTY_ENTRY || (pt->page_buffer[index] & PT_SWAPPED_MASK) == PT_SWAPPED_ENTRY);
@@ -183,13 +181,13 @@ void pt_clear_content(pt_t *pt) {
     KASSERT(pt != NULL);
 
     for(i = 0; i < pt->num_pages; i++) {
-        /**
+        /*
          * Swapped page: cleared from swapfile
          */
         if((pt->page_buffer[i] & PT_SWAPPED_MASK) == PT_SWAPPED_ENTRY) {
             swap_free(pt->page_buffer[i] & (~PT_SWAPPED_MASK));
         }
-        /**
+        /*
          * Page stored in memory: memory is freed
          */
         else if(pt->page_buffer[i] != PT_EMPTY_ENTRY) {
@@ -211,7 +209,7 @@ void pt_swap_out(pt_t *pt, off_t swapfile_offset, vaddr_t vaddr) {
 
     index = pt_get_entry_index(pt, vaddr);
 
-    /**
+    /*
      * Content check: entry to swap out must be already populated
      * and with its page stored in memory
      */
@@ -242,7 +240,7 @@ off_t pt_get_swap_offset(pt_t *pt, vaddr_t vaddr) {
 
     index = pt_get_entry_index(pt, vaddr);
 
-    /**
+    /*
      * Content check: entry must correspond to a swapped page
      */
     KASSERT((pt->page_buffer[index] & PT_SWAPPED_MASK) == PT_SWAPPED_ENTRY);

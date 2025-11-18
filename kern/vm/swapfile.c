@@ -13,18 +13,18 @@
 #include <swapfile.h>
 #include <vmstats.h>
 
-#define SWAP_DEBUG 0 /* Enable this to fill the swap file with zeroes for debugging */
+#define SWAP_DEBUG 0 /** Enable this to fill the swap file with zeroes for debugging */
 
-/* Spinlock for synchronizing access to the swap file and bitmap */
+/** Spinlock for synchronizing access to the swap file and bitmap */
 static struct spinlock swaplock = SPINLOCK_INITIALIZER;
 
-/* Handle for the swap file in the file system (see SWAPFILE_PATH for location) */
+/** Handle for the swap file in the file system (see SWAPFILE_PATH for location) */
 static struct vnode *swapfile;
 
-/* Bitmap to track used and free pages in the swap file */
+/** Bitmap to track used and free pages in the swap file */
 static struct bitmap *swapmap;
 
-/* 
+/** 
  * Initializes the swap system by opening the swap file and setting up
  * the bitmap to track free pages.
  * If SWAP_DEBUG is enabled, it fills the swap file with zeroes for debugging.
@@ -67,7 +67,7 @@ int swap_init(void)
     return 0;
 }
 
-/* 
+/**
  * Writes a page from physical memory to the swap file and updates
  * the bitmap to mark the page as used.
  * Returns the offset in the swap file where the page was written.
@@ -107,7 +107,7 @@ int swap_out(paddr_t page_paddr, off_t *ret_offset)
     return 0;
 }
 
-/* 
+/** 
  * Reads a page from the swap file into physical memory and updates
  * the bitmap to mark the page as free.
  * Returns 0 on success.

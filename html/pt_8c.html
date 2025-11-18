@@ -162,22 +162,24 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Inserts a new entry (virtual page address, physical address) into page table </p>
-<p>Content check: entry cannot be already populated with physical page in memory</p>
 
-<p class="definition">Definition at line <a class="el" href="pt_8c_source.html#l00159">159</a> of file <a class="el" href="pt_8c_source.html">pt.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  159</span>                                                          {</div>
+<p class="definition">Definition at line <a class="el" href="pt_8c_source.html#l00157">157</a> of file <a class="el" href="pt_8c_source.html">pt.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  157</span>                                                          {</div>
+<div class="line"><span class="lineno">  158</span> </div>
+<div class="line"><span class="lineno">  159</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> index;</div>
 <div class="line"><span class="lineno">  160</span> </div>
-<div class="line"><span class="lineno">  161</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> index;</div>
-<div class="line"><span class="lineno">  162</span> </div>
-<div class="line"><span class="lineno">  163</span>    KASSERT(pt != NULL);</div>
-<div class="line"><span class="lineno">  164</span>    KASSERT(pt-&gt;page_buffer != NULL);</div>
+<div class="line"><span class="lineno">  161</span>    KASSERT(pt != NULL);</div>
+<div class="line"><span class="lineno">  162</span>    KASSERT(pt-&gt;page_buffer != NULL);</div>
+<div class="line"><span class="lineno">  163</span> </div>
+<div class="line"><span class="lineno">  164</span>    index = <a class="code hl_function" href="#a2737376ccdeaaf8b57b69fb5e4186cd5">pt_get_entry_index</a>(pt, vaddr);</div>
 <div class="line"><span class="lineno">  165</span> </div>
-<div class="line"><span class="lineno">  166</span>    index = <a class="code hl_function" href="#a2737376ccdeaaf8b57b69fb5e4186cd5">pt_get_entry_index</a>(pt, vaddr);</div>
-<div class="line"><span class="lineno">  167</span></div>
-<div class="line"><span class="lineno">  171</span>    KASSERT(pt-&gt;page_buffer[index] == PT_EMPTY_ENTRY || (pt-&gt;page_buffer[index] &amp; PT_SWAPPED_MASK) == PT_SWAPPED_ENTRY);</div>
-<div class="line"><span class="lineno">  172</span> </div>
-<div class="line"><span class="lineno">  173</span>    pt-&gt;page_buffer[index] = paddr;</div>
-<div class="line"><span class="lineno">  174</span>}</div>
+<div class="line"><span class="lineno">  166</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  167</span><span class="comment">     * Content check: entry cannot be already populated with physical page in memory</span></div>
+<div class="line"><span class="lineno">  168</span><span class="comment">     */</span></div>
+<div class="line"><span class="lineno">  169</span>    KASSERT(pt-&gt;page_buffer[index] == PT_EMPTY_ENTRY || (pt-&gt;page_buffer[index] &amp; PT_SWAPPED_MASK) == PT_SWAPPED_ENTRY);</div>
+<div class="line"><span class="lineno">  170</span> </div>
+<div class="line"><span class="lineno">  171</span>    pt-&gt;page_buffer[index] = paddr;</div>
+<div class="line"><span class="lineno">  172</span>}</div>
 <div class="ttc" id="apt_8c_html_a2737376ccdeaaf8b57b69fb5e4186cd5"><div class="ttname"><a href="#a2737376ccdeaaf8b57b69fb5e4186cd5">pt_get_entry_index</a></div><div class="ttdeci">static unsigned long pt_get_entry_index(pt_t *pt, vaddr_t vaddr)</div><div class="ttdef"><b>Definition</b> <a href="pt_8c_source.html#l00028">pt.c:28</a></div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
@@ -224,25 +226,29 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 <p>Clears the content of page table, basing on the content of each entry </p>
-<p>Swapped page: cleared from swapfile</p>
-<p>Page stored in memory: memory is freed</p>
 
-<p class="definition">Definition at line <a class="el" href="pt_8c_source.html#l00179">179</a> of file <a class="el" href="pt_8c_source.html">pt.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  179</span>                                {</div>
+<p class="definition">Definition at line <a class="el" href="pt_8c_source.html#l00177">177</a> of file <a class="el" href="pt_8c_source.html">pt.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  177</span>                                {</div>
+<div class="line"><span class="lineno">  178</span> </div>
+<div class="line"><span class="lineno">  179</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> i;</div>
 <div class="line"><span class="lineno">  180</span> </div>
-<div class="line"><span class="lineno">  181</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> i;</div>
+<div class="line"><span class="lineno">  181</span>    KASSERT(pt != NULL);</div>
 <div class="line"><span class="lineno">  182</span> </div>
-<div class="line"><span class="lineno">  183</span>    KASSERT(pt != NULL);</div>
-<div class="line"><span class="lineno">  184</span> </div>
-<div class="line"><span class="lineno">  185</span>    <span class="keywordflow">for</span>(i = 0; i &lt; pt-&gt;num_pages; i++) {</div>
-<div class="line"><span class="lineno">  189</span>        <span class="keywordflow">if</span>((pt-&gt;page_buffer[i] &amp; PT_SWAPPED_MASK) == PT_SWAPPED_ENTRY) {</div>
-<div class="line"><span class="lineno">  190</span>            <a class="code hl_function" href="swapfile_8c.html#abf21f30d389d77eaeca3f0b25f45e2b4">swap_free</a>(pt-&gt;page_buffer[i] &amp; (~PT_SWAPPED_MASK));</div>
-<div class="line"><span class="lineno">  191</span>        }</div>
-<div class="line"><span class="lineno">  195</span>        <span class="keywordflow">else</span> <span class="keywordflow">if</span>(pt-&gt;page_buffer[i] != PT_EMPTY_ENTRY) {</div>
-<div class="line"><span class="lineno">  196</span>            <a class="code hl_function" href="coremap_8c.html#a7226d480a78f7082769976d90762bc1f">free_user_page</a>(pt-&gt;page_buffer[i]);</div>
-<div class="line"><span class="lineno">  197</span>        }</div>
-<div class="line"><span class="lineno">  198</span>    }</div>
-<div class="line"><span class="lineno">  199</span>}</div>
+<div class="line"><span class="lineno">  183</span>    <span class="keywordflow">for</span>(i = 0; i &lt; pt-&gt;num_pages; i++) {</div>
+<div class="line"><span class="lineno">  184</span>        <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  185</span><span class="comment">         * Swapped page: cleared from swapfile</span></div>
+<div class="line"><span class="lineno">  186</span><span class="comment">         */</span></div>
+<div class="line"><span class="lineno">  187</span>        <span class="keywordflow">if</span>((pt-&gt;page_buffer[i] &amp; PT_SWAPPED_MASK) == PT_SWAPPED_ENTRY) {</div>
+<div class="line"><span class="lineno">  188</span>            <a class="code hl_function" href="swapfile_8c.html#abf21f30d389d77eaeca3f0b25f45e2b4">swap_free</a>(pt-&gt;page_buffer[i] &amp; (~PT_SWAPPED_MASK));</div>
+<div class="line"><span class="lineno">  189</span>        }</div>
+<div class="line"><span class="lineno">  190</span>        <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  191</span><span class="comment">         * Page stored in memory: memory is freed</span></div>
+<div class="line"><span class="lineno">  192</span><span class="comment">         */</span></div>
+<div class="line"><span class="lineno">  193</span>        <span class="keywordflow">else</span> <span class="keywordflow">if</span>(pt-&gt;page_buffer[i] != PT_EMPTY_ENTRY) {</div>
+<div class="line"><span class="lineno">  194</span>            <a class="code hl_function" href="coremap_8c.html#a7226d480a78f7082769976d90762bc1f">free_user_page</a>(pt-&gt;page_buffer[i]);</div>
+<div class="line"><span class="lineno">  195</span>        }</div>
+<div class="line"><span class="lineno">  196</span>    }</div>
+<div class="line"><span class="lineno">  197</span>}</div>
 <div class="ttc" id="acoremap_8c_html_a7226d480a78f7082769976d90762bc1f"><div class="ttname"><a href="coremap_8c.html#a7226d480a78f7082769976d90762bc1f">free_user_page</a></div><div class="ttdeci">void free_user_page(paddr_t paddr)</div><div class="ttdef"><b>Definition</b> <a href="coremap_8c_source.html#l00456">coremap.c:456</a></div></div>
 <div class="ttc" id="aswapfile_8c_html_abf21f30d389d77eaeca3f0b25f45e2b4"><div class="ttname"><a href="swapfile_8c.html#abf21f30d389d77eaeca3f0b25f45e2b4">swap_free</a></div><div class="ttdeci">void swap_free(off_t swap_offset)</div><div class="ttdef"><b>Definition</b> <a href="swapfile_8c_source.html#l00152">swapfile.c:152</a></div></div>
 </div><!-- fragment --><div class="dynheader">
@@ -301,31 +307,35 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 <p>Copies a page table into another one </p>
-<p>New page table creation and initialization to empty</p>
-<p>Page table copy to destination</p>
 
-<p class="definition">Definition at line <a class="el" href="pt_8c_source.html#l00093">93</a> of file <a class="el" href="pt_8c_source.html">pt.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   93</span>                                   {</div>
+<p class="definition">Definition at line <a class="el" href="pt_8c_source.html#l00091">91</a> of file <a class="el" href="pt_8c_source.html">pt.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   91</span>                                   {</div>
+<div class="line"><span class="lineno">   92</span> </div>
+<div class="line"><span class="lineno">   93</span>    pt_t *new_page_table;</div>
 <div class="line"><span class="lineno">   94</span> </div>
-<div class="line"><span class="lineno">   95</span>    pt_t *new_page_table;</div>
-<div class="line"><span class="lineno">   96</span> </div>
-<div class="line"><span class="lineno">   97</span>    KASSERT(src != NULL);</div>
-<div class="line"><span class="lineno">   98</span>    KASSERT(dest != NULL);</div>
-<div class="line"><span class="lineno">   99</span></div>
-<div class="line"><span class="lineno">  103</span>    new_page_table = <a class="code hl_function" href="#a5cdf67adcc4642bdbe46b80109fdcfe3">pt_create</a>(src-&gt;num_pages, src-&gt;base_vaddr);</div>
-<div class="line"><span class="lineno">  104</span> </div>
-<div class="line"><span class="lineno">  105</span>    <span class="keywordflow">if</span> (new_page_table == NULL) {</div>
-<div class="line"><span class="lineno">  106</span>        <span class="keywordflow">return</span> ENOMEM;</div>
-<div class="line"><span class="lineno">  107</span>    }</div>
-<div class="line"><span class="lineno">  108</span></div>
-<div class="line"><span class="lineno">  112</span>    new_page_table-&gt;num_pages = src-&gt;num_pages;</div>
-<div class="line"><span class="lineno">  113</span>    new_page_table-&gt;base_vaddr = src-&gt;base_vaddr;</div>
-<div class="line"><span class="lineno">  114</span>    <a class="code hl_function" href="#ae0bd21fb91749b80c9c6f3812401cce7">pt_page_buffer_copy</a>(new_page_table, src);</div>
+<div class="line"><span class="lineno">   95</span>    KASSERT(src != NULL);</div>
+<div class="line"><span class="lineno">   96</span>    KASSERT(dest != NULL);</div>
+<div class="line"><span class="lineno">   97</span> </div>
+<div class="line"><span class="lineno">   98</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">   99</span><span class="comment">     * New page table creation and initialization to empty</span></div>
+<div class="line"><span class="lineno">  100</span><span class="comment">     */</span></div>
+<div class="line"><span class="lineno">  101</span>    new_page_table = <a class="code hl_function" href="#a5cdf67adcc4642bdbe46b80109fdcfe3">pt_create</a>(src-&gt;num_pages, src-&gt;base_vaddr);</div>
+<div class="line"><span class="lineno">  102</span> </div>
+<div class="line"><span class="lineno">  103</span>    <span class="keywordflow">if</span> (new_page_table == NULL) {</div>
+<div class="line"><span class="lineno">  104</span>        <span class="keywordflow">return</span> ENOMEM;</div>
+<div class="line"><span class="lineno">  105</span>    }</div>
+<div class="line"><span class="lineno">  106</span> </div>
+<div class="line"><span class="lineno">  107</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  108</span><span class="comment">     * Page table copy to destination</span></div>
+<div class="line"><span class="lineno">  109</span><span class="comment">     */</span></div>
+<div class="line"><span class="lineno">  110</span>    new_page_table-&gt;num_pages = src-&gt;num_pages;</div>
+<div class="line"><span class="lineno">  111</span>    new_page_table-&gt;base_vaddr = src-&gt;base_vaddr;</div>
+<div class="line"><span class="lineno">  112</span>    <a class="code hl_function" href="#ae0bd21fb91749b80c9c6f3812401cce7">pt_page_buffer_copy</a>(new_page_table, src);</div>
+<div class="line"><span class="lineno">  113</span> </div>
+<div class="line"><span class="lineno">  114</span>    *dest = new_page_table;</div>
 <div class="line"><span class="lineno">  115</span> </div>
-<div class="line"><span class="lineno">  116</span>    *dest = new_page_table;</div>
-<div class="line"><span class="lineno">  117</span> </div>
-<div class="line"><span class="lineno">  118</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  119</span>}</div>
+<div class="line"><span class="lineno">  116</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  117</span>}</div>
 <div class="ttc" id="apt_8c_html_a5cdf67adcc4642bdbe46b80109fdcfe3"><div class="ttname"><a href="#a5cdf67adcc4642bdbe46b80109fdcfe3">pt_create</a></div><div class="ttdeci">pt_t * pt_create(unsigned long num_pages, vaddr_t base_address)</div><div class="ttdef"><b>Definition</b> <a href="pt_8c_source.html#l00051">pt.c:51</a></div></div>
 <div class="ttc" id="apt_8c_html_ae0bd21fb91749b80c9c6f3812401cce7"><div class="ttname"><a href="#ae0bd21fb91749b80c9c6f3812401cce7">pt_page_buffer_copy</a></div><div class="ttdeci">static void pt_page_buffer_copy(pt_t *src, pt_t *dest)</div><div class="ttdef"><b>Definition</b> <a href="pt_8c_source.html#l00017">pt.c:17</a></div></div>
 </div><!-- fragment --><div class="dynheader">
@@ -394,9 +404,6 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 <p>Creates a new page table and initializes all its entries to empty </p>
-<p>Page table allocation</p>
-<p>Page buffer allocation</p>
-<p>Buffer initialization to empty entries</p>
 
 <p class="definition">Definition at line <a class="el" href="pt_8c_source.html#l00051">51</a> of file <a class="el" href="pt_8c_source.html">pt.c</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   51</span>                                                               {</div>
@@ -404,30 +411,37 @@ Here is the call graph for this function:</div>
 <div class="line"><span class="lineno">   53</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> i;</div>
 <div class="line"><span class="lineno">   54</span>    pt_t *page_table;</div>
 <div class="line"><span class="lineno">   55</span>    paddr_t *page_buffer;</div>
-<div class="line"><span class="lineno">   56</span></div>
-<div class="line"><span class="lineno">   60</span>    page_table = (pt_t *)<a class="code hl_function" href="kmalloc_8c.html#abcadc9c338f26c6c02616608dc6d81d3">kmalloc</a>(<span class="keyword">sizeof</span>(pt_t));</div>
-<div class="line"><span class="lineno">   61</span> </div>
-<div class="line"><span class="lineno">   62</span>    <span class="keywordflow">if</span> (page_table == NULL) {</div>
-<div class="line"><span class="lineno">   63</span>        <span class="keywordflow">return</span> (pt_t *)NULL;</div>
-<div class="line"><span class="lineno">   64</span>    }</div>
-<div class="line"><span class="lineno">   65</span> </div>
-<div class="line"><span class="lineno">   66</span>    page_table-&gt;num_pages = num_pages;</div>
-<div class="line"><span class="lineno">   67</span>    page_table-&gt;base_vaddr = base_address;</div>
-<div class="line"><span class="lineno">   68</span>    </div>
-<div class="line"><span class="lineno">   72</span>    page_buffer = (paddr_t *)<a class="code hl_function" href="kmalloc_8c.html#abcadc9c338f26c6c02616608dc6d81d3">kmalloc</a>(<span class="keyword">sizeof</span>(paddr_t) * num_pages);</div>
-<div class="line"><span class="lineno">   73</span> </div>
-<div class="line"><span class="lineno">   74</span>    <span class="keywordflow">if</span> (page_buffer == NULL) {</div>
-<div class="line"><span class="lineno">   75</span>        <span class="keywordflow">return</span> (pt_t *)NULL;</div>
-<div class="line"><span class="lineno">   76</span>    }</div>
+<div class="line"><span class="lineno">   56</span> </div>
+<div class="line"><span class="lineno">   57</span>    <span class="comment">// Page table allocation</span></div>
+<div class="line"><span class="lineno">   58</span>     </div>
+<div class="line"><span class="lineno">   59</span>    page_table = (pt_t *)<a class="code hl_function" href="kmalloc_8c.html#abcadc9c338f26c6c02616608dc6d81d3">kmalloc</a>(<span class="keyword">sizeof</span>(pt_t));</div>
+<div class="line"><span class="lineno">   60</span> </div>
+<div class="line"><span class="lineno">   61</span>    <span class="keywordflow">if</span> (page_table == NULL) {</div>
+<div class="line"><span class="lineno">   62</span>        <span class="keywordflow">return</span> (pt_t *)NULL;</div>
+<div class="line"><span class="lineno">   63</span>    }</div>
+<div class="line"><span class="lineno">   64</span> </div>
+<div class="line"><span class="lineno">   65</span>    page_table-&gt;num_pages = num_pages;</div>
+<div class="line"><span class="lineno">   66</span>    page_table-&gt;base_vaddr = base_address;</div>
+<div class="line"><span class="lineno">   67</span>    </div>
+<div class="line"><span class="lineno">   68</span>    <span class="comment">//Page buffer allocation</span></div>
+<div class="line"><span class="lineno">   69</span> </div>
+<div class="line"><span class="lineno">   70</span>    page_buffer = (paddr_t *)<a class="code hl_function" href="kmalloc_8c.html#abcadc9c338f26c6c02616608dc6d81d3">kmalloc</a>(<span class="keyword">sizeof</span>(paddr_t) * num_pages);</div>
+<div class="line"><span class="lineno">   71</span> </div>
+<div class="line"><span class="lineno">   72</span>    <span class="keywordflow">if</span> (page_buffer == NULL) {</div>
+<div class="line"><span class="lineno">   73</span>        <span class="keywordflow">return</span> (pt_t *)NULL;</div>
+<div class="line"><span class="lineno">   74</span>    }</div>
+<div class="line"><span class="lineno">   75</span> </div>
+<div class="line"><span class="lineno">   76</span>    page_table-&gt;page_buffer = page_buffer;</div>
 <div class="line"><span class="lineno">   77</span> </div>
-<div class="line"><span class="lineno">   78</span>    page_table-&gt;page_buffer = page_buffer;</div>
-<div class="line"><span class="lineno">   79</span></div>
-<div class="line"><span class="lineno">   83</span>    <span class="keywordflow">for</span>(i = 0; i &lt; page_table-&gt;num_pages; i++) {</div>
-<div class="line"><span class="lineno">   84</span>        page_table-&gt;page_buffer[i] = PT_EMPTY_ENTRY;</div>
-<div class="line"><span class="lineno">   85</span>    }</div>
-<div class="line"><span class="lineno">   86</span>    </div>
-<div class="line"><span class="lineno">   87</span>    <span class="keywordflow">return</span> page_table;</div>
-<div class="line"><span class="lineno">   88</span>}</div>
+<div class="line"><span class="lineno">   78</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">   79</span><span class="comment">     * Buffer initialization to empty entries</span></div>
+<div class="line"><span class="lineno">   80</span><span class="comment">     */</span></div>
+<div class="line"><span class="lineno">   81</span>    <span class="keywordflow">for</span>(i = 0; i &lt; page_table-&gt;num_pages; i++) {</div>
+<div class="line"><span class="lineno">   82</span>        page_table-&gt;page_buffer[i] = PT_EMPTY_ENTRY;</div>
+<div class="line"><span class="lineno">   83</span>    }</div>
+<div class="line"><span class="lineno">   84</span>    </div>
+<div class="line"><span class="lineno">   85</span>    <span class="keywordflow">return</span> page_table;</div>
+<div class="line"><span class="lineno">   86</span>}</div>
 <div class="ttc" id="akmalloc_8c_html_abcadc9c338f26c6c02616608dc6d81d3"><div class="ttname"><a href="kmalloc_8c.html#abcadc9c338f26c6c02616608dc6d81d3">kmalloc</a></div><div class="ttdeci">void * kmalloc(size_t sz)</div><div class="ttdef"><b>Definition</b> <a href="kmalloc_8c_source.html#l01170">kmalloc.c:1170</a></div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
@@ -511,15 +525,15 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 <p>Destroys the given page table, freeing all memory resources </p>
 
-<p class="definition">Definition at line <a class="el" href="pt_8c_source.html#l00258">258</a> of file <a class="el" href="pt_8c_source.html">pt.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  258</span>                          {</div>
-<div class="line"><span class="lineno">  259</span> </div>
-<div class="line"><span class="lineno">  260</span>    KASSERT(pt != NULL);</div>
-<div class="line"><span class="lineno">  261</span>    KASSERT(pt-&gt;page_buffer != NULL);</div>
-<div class="line"><span class="lineno">  262</span> </div>
-<div class="line"><span class="lineno">  263</span>    <a class="code hl_function" href="kmalloc_8c.html#a069f85a5001d71bc44d8be6532a4e432">kfree</a>(pt-&gt;page_buffer);</div>
-<div class="line"><span class="lineno">  264</span>    <a class="code hl_function" href="kmalloc_8c.html#a069f85a5001d71bc44d8be6532a4e432">kfree</a>(pt);</div>
-<div class="line"><span class="lineno">  265</span>}</div>
+<p class="definition">Definition at line <a class="el" href="pt_8c_source.html#l00256">256</a> of file <a class="el" href="pt_8c_source.html">pt.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  256</span>                          {</div>
+<div class="line"><span class="lineno">  257</span> </div>
+<div class="line"><span class="lineno">  258</span>    KASSERT(pt != NULL);</div>
+<div class="line"><span class="lineno">  259</span>    KASSERT(pt-&gt;page_buffer != NULL);</div>
+<div class="line"><span class="lineno">  260</span> </div>
+<div class="line"><span class="lineno">  261</span>    <a class="code hl_function" href="kmalloc_8c.html#a069f85a5001d71bc44d8be6532a4e432">kfree</a>(pt-&gt;page_buffer);</div>
+<div class="line"><span class="lineno">  262</span>    <a class="code hl_function" href="kmalloc_8c.html#a069f85a5001d71bc44d8be6532a4e432">kfree</a>(pt);</div>
+<div class="line"><span class="lineno">  263</span>}</div>
 <div class="ttc" id="akmalloc_8c_html_a069f85a5001d71bc44d8be6532a4e432"><div class="ttname"><a href="kmalloc_8c.html#a069f85a5001d71bc44d8be6532a4e432">kfree</a></div><div class="ttdeci">void kfree(void *ptr)</div><div class="ttdef"><b>Definition</b> <a href="kmalloc_8c_source.html#l01212">kmalloc.c:1212</a></div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
@@ -584,33 +598,39 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 <p>Retrieves physical address from virtual address </p>
-<p>Entry is not already populated</p>
-<p>Entry has been already populated, but its page is currently swapped</p>
-<p>Entry has been already populated, and its page is currently in memory</p>
 
-<p class="definition">Definition at line <a class="el" href="pt_8c_source.html#l00124">124</a> of file <a class="el" href="pt_8c_source.html">pt.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  124</span>                                              {</div>
-<div class="line"><span class="lineno">  125</span> </div>
-<div class="line"><span class="lineno">  126</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> index;</div>
-<div class="line"><span class="lineno">  127</span>    paddr_t page_paddr;</div>
-<div class="line"><span class="lineno">  128</span> </div>
-<div class="line"><span class="lineno">  129</span>    KASSERT(pt != NULL);</div>
-<div class="line"><span class="lineno">  130</span>    KASSERT(pt-&gt;page_buffer != NULL);</div>
+<p class="definition">Definition at line <a class="el" href="pt_8c_source.html#l00122">122</a> of file <a class="el" href="pt_8c_source.html">pt.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  122</span>                                              {</div>
+<div class="line"><span class="lineno">  123</span> </div>
+<div class="line"><span class="lineno">  124</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> index;</div>
+<div class="line"><span class="lineno">  125</span>    paddr_t page_paddr;</div>
+<div class="line"><span class="lineno">  126</span> </div>
+<div class="line"><span class="lineno">  127</span>    KASSERT(pt != NULL);</div>
+<div class="line"><span class="lineno">  128</span>    KASSERT(pt-&gt;page_buffer != NULL);</div>
+<div class="line"><span class="lineno">  129</span> </div>
+<div class="line"><span class="lineno">  130</span>    index = <a class="code hl_function" href="#a2737376ccdeaaf8b57b69fb5e4186cd5">pt_get_entry_index</a>(pt, vaddr);</div>
 <div class="line"><span class="lineno">  131</span> </div>
-<div class="line"><span class="lineno">  132</span>    index = <a class="code hl_function" href="#a2737376ccdeaaf8b57b69fb5e4186cd5">pt_get_entry_index</a>(pt, vaddr);</div>
-<div class="line"><span class="lineno">  133</span></div>
-<div class="line"><span class="lineno">  137</span>    <span class="keywordflow">if</span> (pt-&gt;page_buffer[index] == PT_EMPTY_ENTRY) {</div>
-<div class="line"><span class="lineno">  138</span>        page_paddr = PT_EMPTY_ENTRY;</div>
-<div class="line"><span class="lineno">  139</span>    }</div>
-<div class="line"><span class="lineno">  143</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span> ((pt-&gt;page_buffer[index] &amp; PT_SWAPPED_MASK) == PT_SWAPPED_ENTRY) {</div>
-<div class="line"><span class="lineno">  144</span>        page_paddr = PT_SWAPPED_ENTRY;</div>
-<div class="line"><span class="lineno">  145</span>    }</div>
-<div class="line"><span class="lineno">  149</span>    <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  150</span>        page_paddr = pt-&gt;page_buffer[index];</div>
-<div class="line"><span class="lineno">  151</span>    }</div>
-<div class="line"><span class="lineno">  152</span> </div>
-<div class="line"><span class="lineno">  153</span>    <span class="keywordflow">return</span> page_paddr;</div>
-<div class="line"><span class="lineno">  154</span>}</div>
+<div class="line"><span class="lineno">  132</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  133</span><span class="comment">     * Entry is not already populated</span></div>
+<div class="line"><span class="lineno">  134</span><span class="comment">     */</span></div>
+<div class="line"><span class="lineno">  135</span>    <span class="keywordflow">if</span> (pt-&gt;page_buffer[index] == PT_EMPTY_ENTRY) {</div>
+<div class="line"><span class="lineno">  136</span>        page_paddr = PT_EMPTY_ENTRY;</div>
+<div class="line"><span class="lineno">  137</span>    }</div>
+<div class="line"><span class="lineno">  138</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  139</span><span class="comment">     * Entry has been already populated, but its page is currently swapped</span></div>
+<div class="line"><span class="lineno">  140</span><span class="comment">     */</span></div>
+<div class="line"><span class="lineno">  141</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span> ((pt-&gt;page_buffer[index] &amp; PT_SWAPPED_MASK) == PT_SWAPPED_ENTRY) {</div>
+<div class="line"><span class="lineno">  142</span>        page_paddr = PT_SWAPPED_ENTRY;</div>
+<div class="line"><span class="lineno">  143</span>    }</div>
+<div class="line"><span class="lineno">  144</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  145</span><span class="comment">     * Entry has been already populated, and its page is currently in memory</span></div>
+<div class="line"><span class="lineno">  146</span><span class="comment">     */</span></div>
+<div class="line"><span class="lineno">  147</span>    <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  148</span>        page_paddr = pt-&gt;page_buffer[index];</div>
+<div class="line"><span class="lineno">  149</span>    }</div>
+<div class="line"><span class="lineno">  150</span> </div>
+<div class="line"><span class="lineno">  151</span>    <span class="keywordflow">return</span> page_paddr;</div>
+<div class="line"><span class="lineno">  152</span>}</div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -663,14 +683,18 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 <p>Retrieves entry index, given virtual address </p>
-<p>Given virtual address, its page is loaded at entry position in page aligned way, so that each entry is stored in a specific page and conversion from page virtual address to page table index is easy</p>
 
 <p class="definition">Definition at line <a class="el" href="pt_8c_source.html#l00028">28</a> of file <a class="el" href="pt_8c_source.html">pt.c</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   28</span>                                                                 {</div>
 <div class="line"><span class="lineno">   29</span> </div>
 <div class="line"><span class="lineno">   30</span>    vaddr_t page_vaddr;</div>
 <div class="line"><span class="lineno">   31</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> index;</div>
-<div class="line"><span class="lineno">   32</span></div>
+<div class="line"><span class="lineno">   32</span> </div>
+<div class="line"><span class="lineno">   33</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">   34</span><span class="comment">     * Given virtual address, its page is loaded at entry position</span></div>
+<div class="line"><span class="lineno">   35</span><span class="comment">     * in page aligned way, so that each entry is stored in a specific page</span></div>
+<div class="line"><span class="lineno">   36</span><span class="comment">     * and conversion from page virtual address to page table index is easy</span></div>
+<div class="line"><span class="lineno">   37</span><span class="comment">     */</span></div>
 <div class="line"><span class="lineno">   38</span>    page_vaddr = vaddr &amp; PAGE_FRAME;</div>
 <div class="line"><span class="lineno">   39</span>    index = (page_vaddr - (pt-&gt;base_vaddr &amp; PAGE_FRAME)) / PAGE_SIZE;</div>
 <div class="line"><span class="lineno">   40</span> </div>
@@ -737,25 +761,27 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 <p>Retrieves swapfile offset from the entry corresponding to the given virtual address </p>
-<p>Content check: entry must correspond to a swapped page</p>
 
-<p class="definition">Definition at line <a class="el" href="pt_8c_source.html#l00235">235</a> of file <a class="el" href="pt_8c_source.html">pt.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  235</span>                                                  {</div>
-<div class="line"><span class="lineno">  236</span> </div>
-<div class="line"><span class="lineno">  237</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> index;</div>
-<div class="line"><span class="lineno">  238</span>    off_t swapfile_offset;</div>
-<div class="line"><span class="lineno">  239</span> </div>
-<div class="line"><span class="lineno">  240</span>    KASSERT(pt != NULL);</div>
-<div class="line"><span class="lineno">  241</span>    KASSERT(pt-&gt;page_buffer != NULL);</div>
+<p class="definition">Definition at line <a class="el" href="pt_8c_source.html#l00233">233</a> of file <a class="el" href="pt_8c_source.html">pt.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  233</span>                                                  {</div>
+<div class="line"><span class="lineno">  234</span> </div>
+<div class="line"><span class="lineno">  235</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> index;</div>
+<div class="line"><span class="lineno">  236</span>    off_t swapfile_offset;</div>
+<div class="line"><span class="lineno">  237</span> </div>
+<div class="line"><span class="lineno">  238</span>    KASSERT(pt != NULL);</div>
+<div class="line"><span class="lineno">  239</span>    KASSERT(pt-&gt;page_buffer != NULL);</div>
+<div class="line"><span class="lineno">  240</span> </div>
+<div class="line"><span class="lineno">  241</span>    index = <a class="code hl_function" href="#a2737376ccdeaaf8b57b69fb5e4186cd5">pt_get_entry_index</a>(pt, vaddr);</div>
 <div class="line"><span class="lineno">  242</span> </div>
-<div class="line"><span class="lineno">  243</span>    index = <a class="code hl_function" href="#a2737376ccdeaaf8b57b69fb5e4186cd5">pt_get_entry_index</a>(pt, vaddr);</div>
-<div class="line"><span class="lineno">  244</span></div>
-<div class="line"><span class="lineno">  248</span>    KASSERT((pt-&gt;page_buffer[index] &amp; PT_SWAPPED_MASK) == PT_SWAPPED_ENTRY);</div>
+<div class="line"><span class="lineno">  243</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  244</span><span class="comment">     * Content check: entry must correspond to a swapped page</span></div>
+<div class="line"><span class="lineno">  245</span><span class="comment">     */</span></div>
+<div class="line"><span class="lineno">  246</span>    KASSERT((pt-&gt;page_buffer[index] &amp; PT_SWAPPED_MASK) == PT_SWAPPED_ENTRY);</div>
+<div class="line"><span class="lineno">  247</span> </div>
+<div class="line"><span class="lineno">  248</span>    swapfile_offset = pt-&gt;page_buffer[index] &amp; (~PT_SWAPPED_MASK);</div>
 <div class="line"><span class="lineno">  249</span> </div>
-<div class="line"><span class="lineno">  250</span>    swapfile_offset = pt-&gt;page_buffer[index] &amp; (~PT_SWAPPED_MASK);</div>
-<div class="line"><span class="lineno">  251</span> </div>
-<div class="line"><span class="lineno">  252</span>    <span class="keywordflow">return</span> swapfile_offset;</div>
-<div class="line"><span class="lineno">  253</span>}</div>
+<div class="line"><span class="lineno">  250</span>    <span class="keywordflow">return</span> swapfile_offset;</div>
+<div class="line"><span class="lineno">  251</span>}</div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -855,11 +881,11 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 <p>Dual of pt_swap_out, it is a wrapper of pt_add_entry </p>
 
-<p class="definition">Definition at line <a class="el" href="pt_8c_source.html#l00227">227</a> of file <a class="el" href="pt_8c_source.html">pt.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  227</span>                                                        {</div>
-<div class="line"><span class="lineno">  228</span>    <a class="code hl_function" href="#ac51437edc2eb39f0f6e9164edf9a9696">pt_add_entry</a>(pt, vaddr, paddr);</div>
-<div class="line"><span class="lineno">  229</span>}</div>
-<div class="ttc" id="apt_8c_html_ac51437edc2eb39f0f6e9164edf9a9696"><div class="ttname"><a href="#ac51437edc2eb39f0f6e9164edf9a9696">pt_add_entry</a></div><div class="ttdeci">void pt_add_entry(pt_t *pt, vaddr_t vaddr, paddr_t paddr)</div><div class="ttdef"><b>Definition</b> <a href="pt_8c_source.html#l00159">pt.c:159</a></div></div>
+<p class="definition">Definition at line <a class="el" href="pt_8c_source.html#l00225">225</a> of file <a class="el" href="pt_8c_source.html">pt.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  225</span>                                                        {</div>
+<div class="line"><span class="lineno">  226</span>    <a class="code hl_function" href="#ac51437edc2eb39f0f6e9164edf9a9696">pt_add_entry</a>(pt, vaddr, paddr);</div>
+<div class="line"><span class="lineno">  227</span>}</div>
+<div class="ttc" id="apt_8c_html_ac51437edc2eb39f0f6e9164edf9a9696"><div class="ttname"><a href="#ac51437edc2eb39f0f6e9164edf9a9696">pt_add_entry</a></div><div class="ttdeci">void pt_add_entry(pt_t *pt, vaddr_t vaddr, paddr_t paddr)</div><div class="ttdef"><b>Definition</b> <a href="pt_8c_source.html#l00157">pt.c:157</a></div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -911,23 +937,26 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 <p>Marks as swapped the entry of the page corresponding to the given virtual address, and saves the swapfile offset of the page in its entry </p>
-<p>Content check: entry to swap out must be already populated and with its page stored in memory</p>
 
-<p class="definition">Definition at line <a class="el" href="pt_8c_source.html#l00205">205</a> of file <a class="el" href="pt_8c_source.html">pt.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  205</span>                                                                 {</div>
-<div class="line"><span class="lineno">  206</span> </div>
-<div class="line"><span class="lineno">  207</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> index;</div>
-<div class="line"><span class="lineno">  208</span>    </div>
-<div class="line"><span class="lineno">  209</span>    KASSERT(pt != NULL);</div>
-<div class="line"><span class="lineno">  210</span>    KASSERT(pt-&gt;page_buffer != NULL);</div>
+<p class="definition">Definition at line <a class="el" href="pt_8c_source.html#l00203">203</a> of file <a class="el" href="pt_8c_source.html">pt.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  203</span>                                                                 {</div>
+<div class="line"><span class="lineno">  204</span> </div>
+<div class="line"><span class="lineno">  205</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> index;</div>
+<div class="line"><span class="lineno">  206</span>    </div>
+<div class="line"><span class="lineno">  207</span>    KASSERT(pt != NULL);</div>
+<div class="line"><span class="lineno">  208</span>    KASSERT(pt-&gt;page_buffer != NULL);</div>
+<div class="line"><span class="lineno">  209</span> </div>
+<div class="line"><span class="lineno">  210</span>    index = <a class="code hl_function" href="#a2737376ccdeaaf8b57b69fb5e4186cd5">pt_get_entry_index</a>(pt, vaddr);</div>
 <div class="line"><span class="lineno">  211</span> </div>
-<div class="line"><span class="lineno">  212</span>    index = <a class="code hl_function" href="#a2737376ccdeaaf8b57b69fb5e4186cd5">pt_get_entry_index</a>(pt, vaddr);</div>
-<div class="line"><span class="lineno">  213</span></div>
-<div class="line"><span class="lineno">  218</span>    KASSERT(pt-&gt;page_buffer[index] != PT_EMPTY_ENTRY);</div>
-<div class="line"><span class="lineno">  219</span>    KASSERT((pt-&gt;page_buffer[index] &amp; PT_SWAPPED_MASK) != PT_SWAPPED_ENTRY);</div>
-<div class="line"><span class="lineno">  220</span> </div>
-<div class="line"><span class="lineno">  221</span>    pt-&gt;page_buffer[index] = swapfile_offset | PT_SWAPPED_MASK;</div>
-<div class="line"><span class="lineno">  222</span>}</div>
+<div class="line"><span class="lineno">  212</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  213</span><span class="comment">     * Content check: entry to swap out must be already populated</span></div>
+<div class="line"><span class="lineno">  214</span><span class="comment">     * and with its page stored in memory</span></div>
+<div class="line"><span class="lineno">  215</span><span class="comment">     */</span></div>
+<div class="line"><span class="lineno">  216</span>    KASSERT(pt-&gt;page_buffer[index] != PT_EMPTY_ENTRY);</div>
+<div class="line"><span class="lineno">  217</span>    KASSERT((pt-&gt;page_buffer[index] &amp; PT_SWAPPED_MASK) != PT_SWAPPED_ENTRY);</div>
+<div class="line"><span class="lineno">  218</span> </div>
+<div class="line"><span class="lineno">  219</span>    pt-&gt;page_buffer[index] = swapfile_offset | PT_SWAPPED_MASK;</div>
+<div class="line"><span class="lineno">  220</span>}</div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">

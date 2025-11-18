@@ -238,6 +238,7 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Reads a page from the swap file into physical memory and updates the bitmap to mark the page as free. Returns 0 on success. </p>
 
 <p class="definition">Definition at line <a class="el" href="swapfile_8c_source.html#l00115">115</a> of file <a class="el" href="swapfile_8c_source.html">swapfile.c</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  115</span>                                                   {</div>
@@ -313,6 +314,7 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Initializes the swap system by opening the swap file and setting up the bitmap to track free pages. If SWAP_DEBUG is enabled, it fills the swap file with zeroes for debugging. </p>
 
 <p class="definition">Definition at line <a class="el" href="swapfile_8c_source.html#l00032">32</a> of file <a class="el" href="swapfile_8c_source.html">swapfile.c</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   33</span>{</div>
@@ -435,6 +437,7 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Writes a page from physical memory to the swap file and updates the bitmap to mark the page as used. Returns the offset in the swap file where the page was written. Panics on failure. </p>
 
 <p class="definition">Definition at line <a class="el" href="swapfile_8c_source.html#l00076">76</a> of file <a class="el" href="swapfile_8c_source.html">swapfile.c</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   77</span>{</div>
@@ -553,6 +556,7 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+<p>Handle for the swap file in the file system (see SWAPFILE_PATH for location) </p>
 
 <p class="definition">Definition at line <a class="el" href="swapfile_8c_source.html#l00022">22</a> of file <a class="el" href="swapfile_8c_source.html">swapfile.c</a>.</p>
 
@@ -577,6 +581,7 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+<p>Spinlock for synchronizing access to the swap file and bitmap </p>
 
 <p class="definition">Definition at line <a class="el" href="swapfile_8c_source.html#l00019">19</a> of file <a class="el" href="swapfile_8c_source.html">swapfile.c</a>.</p>
 
@@ -601,6 +606,7 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+<p>Bitmap to track used and free pages in the swap file </p>
 
 <p class="definition">Definition at line <a class="el" href="swapfile_8c_source.html#l00025">25</a> of file <a class="el" href="swapfile_8c_source.html">swapfile.c</a>.</p>
 
