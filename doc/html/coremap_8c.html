@@ -174,6 +174,7 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Allocates kernel-space pages. Calls <a class="el" href="#acfe23a6e1152767c3e5d47da8ab5e6ee">allocate_kernel_pages()</a> to allocate pages and then converts physical address to virtual address. </p>
 
 <p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00410">410</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  410</span>                                      {</div>
@@ -277,6 +278,7 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Wrapper for user page allocation </p>
 
 <p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00441">441</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  441</span>                                       {</div>
@@ -369,6 +371,7 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+<p>Finds and allocates a contiguous block of freed pages of size npages. Updates coremap to mark the allocated pages as busy. </p>
 
 <p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00056">56</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   59</span>                                                  {</div>
@@ -515,6 +518,7 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+<p>Allocates kernel pages. If no free pages are available, it calls ram_stealmem(). Updates coremap to track the allocated pages. </p>
 
 <p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00110">110</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  110</span>                                                           {</div>
@@ -634,8 +638,7 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Find the segment in the address space that corresponds to the page being considered for swapping out. <span class="tt"><a class="el" href="#a422120f34a0c28bd06c916cd6e555517">coremap</a>[current_victim_temp].address_space</span> provides the address space of the page being considered. <span class="tt"><a class="el" href="#a422120f34a0c28bd06c916cd6e555517">coremap</a>[current_victim_temp].virtual_address</span> gives the virtual address of that page.</p>
-<p>Using coarse version because base virtual address of a segment could be page-unaligned Thus, since virtual address field is page-aligned, it could contain a virtual address lower the base one, leading to errors This version casts all virtual addresses to page-aligned ones, then it works than fine grained version It is less safe, since page-alignment operation could need to consider some virtual addresses (not belonging to a specific segment) as belonging to it, so it is needed to trust on the caller to perform the correct operations.</p>
+<p>Allocates a single user page. Tries to find a free page managed by coremap first; if not found, it calls ram_stealmem(). Updates the coremap to track the allocated page and handles page replacement if necessary. </p>
 
 <p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00168">168</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  168</span>                                                            {</div>
@@ -713,7 +716,17 @@ Here is the caller graph for this function:</div>
 <div class="line"><span class="lineno">  240</span> </div>
 <div class="line"><span class="lineno">  241</span>            <span class="comment">// Update coremap to reflect the swapped-out page</span></div>
 <div class="line"><span class="lineno">  242</span>            spinlock_acquire(&amp;<a class="code hl_variable" href="#ad5a6be9a6536724ef337b2aa4ace7584">coremap_lock</a>);</div>
-<div class="line"><span class="lineno">  243</span></div>
+<div class="line"><span class="lineno">  243</span> </div>
+<div class="line"><span class="lineno">  244</span>            <span class="comment">/* Find the segment in the address space that corresponds to the page being considered for swapping out.</span></div>
+<div class="line"><span class="lineno">  245</span><span class="comment">            * `coremap[current_victim_temp].address_space` provides the address space of the page being considered.</span></div>
+<div class="line"><span class="lineno">  246</span><span class="comment">            * `coremap[current_victim_temp].virtual_address` gives the virtual address of that page.</span></div>
+<div class="line"><span class="lineno">  247</span><span class="comment">            </span></div>
+<div class="line"><span class="lineno">  248</span><span class="comment">             * Using coarse version because base virtual address of a segment could be page-unaligned</span></div>
+<div class="line"><span class="lineno">  249</span><span class="comment">             * Thus, since virtual address field is page-aligned, it could contain a virtual address lower the base one, leading to errors</span></div>
+<div class="line"><span class="lineno">  250</span><span class="comment">             * This version casts all virtual addresses to page-aligned ones, then it works than fine grained version</span></div>
+<div class="line"><span class="lineno">  251</span><span class="comment">             * It is less safe, since page-alignment operation could need to consider some virtual addresses (not belonging to a </span></div>
+<div class="line"><span class="lineno">  252</span><span class="comment">             * specific segment) as belonging to it, so it is needed to trust on the caller to perform the correct operations.</span></div>
+<div class="line"><span class="lineno">  253</span><span class="comment">             */</span></div>
 <div class="line"><span class="lineno">  254</span>            victim_ps = as_find_segment_coarse(<a class="code hl_variable" href="#a422120f34a0c28bd06c916cd6e555517">coremap</a>[current_victim_temp].address_space, <a class="code hl_variable" href="#a422120f34a0c28bd06c916cd6e555517">coremap</a>[current_victim_temp].virtual_address);</div>
 <div class="line"><span class="lineno">  255</span> </div>
 <div class="line"><span class="lineno">  256</span>            <span class="comment">// Ensure that the segment pointer `victim_ps` is not NULL, i.e., that the segment containing the virtual address</span></div>
@@ -758,7 +771,7 @@ Here is the caller graph for this function:</div>
 <div class="ttc" id="acoremap_8c_html_aec53af7ee2aae45ee3dfeb74c9ff9055"><div class="ttname"><a href="#aec53af7ee2aae45ee3dfeb74c9ff9055">invalid_reference</a></div><div class="ttdeci">static unsigned long invalid_reference</div><div class="ttdef"><b>Definition</b> <a href="coremap_8c_source.html#l00035">coremap.c:35</a></div></div>
 <div class="ttc" id="acoremap_8c_html_afb9f7ee9e1e29fd71a54f1cb477e0d2f"><div class="ttname"><a href="#afb9f7ee9e1e29fd71a54f1cb477e0d2f">last_allocated_page</a></div><div class="ttdeci">static unsigned long last_allocated_page</div><div class="ttdef"><b>Definition</b> <a href="coremap_8c_source.html#l00036">coremap.c:36</a></div></div>
 <div class="ttc" id="asegment_8c_html_af1d394fbb006295e18d7d083357930ba"><div class="ttname"><a href="segment_8c.html#af1d394fbb006295e18d7d083357930ba">seg_swap_out</a></div><div class="ttdeci">void seg_swap_out(ps_t *proc_seg, off_t swapfile_offset, vaddr_t vaddr)</div><div class="ttdef"><b>Definition</b> <a href="segment_8c_source.html#l00393">segment.c:393</a></div></div>
-<div class="ttc" id="aswapfile_8c_html_ae531f93235464d46afbe87567f07e94e"><div class="ttname"><a href="swapfile_8c.html#ae531f93235464d46afbe87567f07e94e">swap_out</a></div><div class="ttdeci">int swap_out(paddr_t page_paddr, off_t *ret_offset)</div><div class="ttdef"><b>Definition</b> <a href="swapfile_8c_source.html#l00076">swapfile.c:76</a></div></div>
+<div class="ttc" id="aswapfile_8c_html_ae531f93235464d46afbe87567f07e94e"><div class="ttname"><a href="swapfile_8c.html#ae531f93235464d46afbe87567f07e94e">swap_out</a></div><div class="ttdeci">int swap_out(paddr_t page_paddr, off_t *ret_offset)</div><div class="ttdef"><b>Definition</b> <a href="swapfile_8c_source.html#l00077">swapfile.c:77</a></div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -811,6 +824,7 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Initializes the coremap structure and sets up memory management. Allocates memory for coremap entries and initializes each entry. It's called at the bootstrap (by <a class="el" href="pagevm_8c.html">pagevm.c</a>) </p>
 
 <p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00360">360</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  360</span>                        {</div>
@@ -914,6 +928,7 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Shuts down coremap and frees allocated resources. </p>
 
 <p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00396">396</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  396</span>                            {</div>
@@ -978,6 +993,7 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Frees a range of memory pages allocated to the kernel. Calls <a class="el" href="#aba4a1060ed4793459b5e886f938c16ff">free_pages()</a> to free the pages and update coremap. </p>
 
 <p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00431">431</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  431</span>                               {</div>
@@ -1095,6 +1111,7 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+<p>Frees a user page and updates the linked list and coremap. Removes the page from the allocation queue and marks it as freed. </p>
 
 <p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00298">298</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  298</span>                                          {</div>
@@ -1214,6 +1231,7 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+<p>Frees a contiguous block of pages starting from address. Updates coremap to mark the pages as freed. </p>
 
 <p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00141">141</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  141</span>                                                             {</div>
@@ -1340,6 +1358,7 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Wrapper for user page deallocation </p>
 
 <p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00456">456</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  456</span>                                   {</div>
@@ -1403,6 +1422,7 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+<p>Refers to the current page selected for replacement Checks if the coremap is initialized by examining the is_coremap_initialized 'shared' variable. Returns 1 if initialized, 0 otherwise. </p>
 
 <p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00043">43</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   43</span>                                {</div>
@@ -1533,6 +1553,7 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+<p>Lock for page replacement Coremap structure and related variables </p>
 
 <p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00030">30</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
 
@@ -1557,7 +1578,7 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Authors: Giuseppe Vacante - 2025 Coremap handling, used to track freed frames Coremap management for handling physical memory pages. Manages the allocation and deallocation of memory pages, including support for both kernel and user pages. </p>
+<p>Authors: Giuseppe Vacante - 2025 Coremap handling, used to track freed frames Coremap management for handling physical memory pages. Manages the allocation and deallocation of memory pages, including support for both kernel and user pages. Spinlocks for synchronization (busy waiting) </p>
 
 <p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00025">25</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
 
@@ -1582,6 +1603,7 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+<p>Refers to the last allocated page </p>
 
 <p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00037">37</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
 
@@ -1606,6 +1628,7 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+<p>Flag to check if coremap is initialized Linked list variables for page replacement strategy </p>
 
 <p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00035">35</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
 
@@ -1630,6 +1653,7 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+<p>Total number of RAM frames </p>
 
 <p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00032">32</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
 
@@ -1654,6 +1678,7 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+<p>Indicates an invalid reference </p>
 
 <p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00036">36</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
 
@@ -1678,6 +1703,7 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+<p>Lock for stealmem operations </p>
 
 <p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00027">27</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
 
@@ -1702,6 +1728,7 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+<p>Lock for coremap operations </p>
 
 <p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00026">26</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
 
@@ -1726,6 +1753,7 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+<p>Coremap array to track pages </p>
 
 <p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00031">31</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
 

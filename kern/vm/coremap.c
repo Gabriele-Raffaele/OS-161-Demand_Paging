@@ -21,22 +21,22 @@
  */
 
 
-/* Spinlocks for synchronization (busy waiting) */
-static struct spinlock coremap_lock = SPINLOCK_INITIALIZER;   /* Lock for coremap operations */
-static struct spinlock stealmem_lock = SPINLOCK_INITIALIZER; /* Lock for stealmem operations */
-static struct spinlock page_replacement_lock = SPINLOCK_INITIALIZER; /* Lock for page replacement */
+/** Spinlocks for synchronization (busy waiting) */
+static struct spinlock coremap_lock = SPINLOCK_INITIALIZER;   /** Lock for coremap operations */
+static struct spinlock stealmem_lock = SPINLOCK_INITIALIZER; /** Lock for stealmem operations */
+static struct spinlock page_replacement_lock = SPINLOCK_INITIALIZER; /** Lock for page replacement */
 
-/* Coremap structure and related variables */
-static struct coremap_entry *coremap = NULL; /* Coremap array to track pages */
-static int total_ram_frames = 0; /* Total number of RAM frames */
-static bool is_coremap_initialized = false; /* Flag to check if coremap is initialized */
+/** Coremap structure and related variables */
+static struct coremap_entry *coremap = NULL; /** Coremap array to track pages */
+static int total_ram_frames = 0; /** Total number of RAM frames */
+static bool is_coremap_initialized = false; /** Flag to check if coremap is initialized */
 
-/* Linked list variables for page replacement strategy */
-static unsigned long invalid_reference = 0; /* Indicates an invalid reference */
-static unsigned long last_allocated_page = 0; /* Refers to the last allocated page */
-static unsigned long current_victim_page = 0; /* Refers to the current page selected for replacement */
+/** Linked list variables for page replacement strategy */
+static unsigned long invalid_reference = 0; /** Indicates an invalid reference */
+static unsigned long last_allocated_page = 0; /** Refers to the last allocated page */
+static unsigned long current_victim_page = 0; /** Refers to the current page selected for replacement */
 
-/*
+/**
  * Checks if the coremap is initialized by examining the is_coremap_initialized 'shared' variable.
  * Returns 1 if initialized, 0 otherwise.
  */
@@ -49,7 +49,7 @@ static bool is_coremap_active() {
 }
 
 
-/*
+/**
  * Finds and allocates a contiguous block of freed pages of size npages.
  * Updates coremap to mark the allocated pages as busy.
  */
@@ -103,7 +103,7 @@ static paddr_t allocate_free_pages(unsigned long npages,
     return address;
 }
 
-/*
+/**
  * Allocates kernel pages. If no free pages are available, it calls ram_stealmem().
  * Updates coremap to track the allocated pages.
  */
@@ -134,7 +134,7 @@ static paddr_t allocate_kernel_pages(unsigned long npages) {
     return address;
 }
 
-/*
+/**
  * Frees a contiguous block of pages starting from address.
  * Updates coremap to mark the pages as freed.
  */
@@ -160,7 +160,7 @@ static int free_pages(paddr_t address, unsigned long npages) {
 }
 
 
-/*
+/**
  * Allocates a single user page.
  * Tries to find a free page managed by coremap first; if not found, it calls ram_stealmem().
  * Updates the coremap to track the allocated page and handles page replacement if necessary.
@@ -241,7 +241,7 @@ static paddr_t allocate_user_page(vaddr_t associated_vaddr) {
             // Update coremap to reflect the swapped-out page
             spinlock_acquire(&coremap_lock);
 
-            /** Find the segment in the address space that corresponds to the page being considered for swapping out.
+            /* Find the segment in the address space that corresponds to the page being considered for swapping out.
             * `coremap[current_victim_temp].address_space` provides the address space of the page being considered.
             * `coremap[current_victim_temp].virtual_address` gives the virtual address of that page.
             
@@ -291,7 +291,7 @@ static paddr_t allocate_user_page(vaddr_t associated_vaddr) {
     return address;  // Return the physical address of the allocated page
 }
 
-/*
+/**
  * Frees a user page and updates the linked list and coremap.
  * Removes the page from the allocation queue and marks it as freed.
  */
@@ -352,7 +352,7 @@ static void free_page_user(paddr_t paddr) {
     }
 }
 
-/*
+/**
  * Initializes the coremap structure and sets up memory management.
  * Allocates memory for coremap entries and initializes each entry.
  * It's called at the bootstrap (by pagevm.c)
@@ -390,7 +390,7 @@ void coremap_init(void) {
     spinlock_release(&coremap_lock);
 }
 
-/*
+/**     
  * Shuts down coremap and frees allocated resources.
  */
 void coremap_shutdown(void) {
@@ -403,7 +403,7 @@ void coremap_shutdown(void) {
 }
 
 
-/*
+/**     
  * Allocates kernel-space pages.
  * Calls allocate_kernel_pages() to allocate pages and then converts physical address to virtual address.
  */
@@ -424,7 +424,7 @@ vaddr_t alloc_kpages(unsigned npages) {
     return PADDR_TO_KVADDR(physical_address); /* Convert physical address to kernel virtual address */
 }
 
-/*
+/**     
  * Frees a range of memory pages allocated to the kernel.
  * Calls free_pages() to free the pages and update coremap.
  */
@@ -437,7 +437,7 @@ void free_kpages(vaddr_t addr) {
     }
 }
 
-/* Wrapper for user page allocation */
+/** Wrapper for user page allocation */
 paddr_t alloc_user_page(vaddr_t vaddr) {
     paddr_t paddr;
 
@@ -452,7 +452,7 @@ paddr_t alloc_user_page(vaddr_t vaddr) {
     return paddr;
 }
 
-/* Wrapper for user page deallocation */
+/** Wrapper for user page deallocation */
 void free_user_page(paddr_t paddr) {
     free_page_user(paddr);
 }

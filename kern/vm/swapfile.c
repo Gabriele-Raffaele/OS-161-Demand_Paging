@@ -13,7 +13,8 @@
 #include <swapfile.h>
 #include <vmstats.h>
 
-#define SWAP_DEBUG 0 /** Enable this to fill the swap file with zeroes for debugging */
+/** Enable this to fill the swap file with zeroes for debugging */
+#define SWAP_DEBUG 0 
 
 /** Spinlock for synchronizing access to the swap file and bitmap */
 static struct spinlock swaplock = SPINLOCK_INITIALIZER;
@@ -145,7 +146,7 @@ int swap_in(paddr_t page_paddr, off_t swap_offset) {
     return 0;
 }
 
-/* 
+/** 
  * Frees a page in the swap file by updating the bitmap to mark it as free.
  * Does not zero out the page data.
  */
@@ -167,7 +168,7 @@ void swap_free(off_t swap_offset) {
     spinlock_release(&swaplock);
 }
 
-/* 
+/**
  * Closes the swap file and frees the bitmap resources.
  * Ensures no swap operations are in progress.
  */

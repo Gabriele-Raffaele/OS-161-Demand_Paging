@@ -131,7 +131,7 @@ Include dependency graph for swapfile.c:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:a5382068bf72cc3a84272a0f51d31dbe1" id="r_a5382068bf72cc3a84272a0f51d31dbe1"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5382068bf72cc3a84272a0f51d31dbe1">SWAP_DEBUG</a>&#160;&#160;&#160;0 /* Enable this to fill the swap file with zeroes for debugging */</td></tr>
+<tr class="memitem:a5382068bf72cc3a84272a0f51d31dbe1" id="r_a5382068bf72cc3a84272a0f51d31dbe1"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5382068bf72cc3a84272a0f51d31dbe1">SWAP_DEBUG</a>&#160;&#160;&#160;0</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
@@ -155,12 +155,13 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define SWAP_DEBUG&#160;&#160;&#160;0 /* Enable this to fill the swap file with zeroes for debugging */</td>
+          <td class="memname">#define SWAP_DEBUG&#160;&#160;&#160;0</td>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Enable this to fill the swap file with zeroes for debugging </p>
 
-<p class="definition">Definition at line <a class="el" href="swapfile_8c_source.html#l00016">16</a> of file <a class="el" href="swapfile_8c_source.html">swapfile.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="swapfile_8c_source.html#l00017">17</a> of file <a class="el" href="swapfile_8c_source.html">swapfile.c</a>.</p>
 
 </div>
 </div>
@@ -179,27 +180,28 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Frees a page in the swap file by updating the bitmap to mark it as free. Does not zero out the page data. </p>
 
-<p class="definition">Definition at line <a class="el" href="swapfile_8c_source.html#l00152">152</a> of file <a class="el" href="swapfile_8c_source.html">swapfile.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  152</span>                                  {</div>
-<div class="line"><span class="lineno">  153</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> swap_index;</div>
-<div class="line"><span class="lineno">  154</span> </div>
-<div class="line"><span class="lineno">  155</span>    KASSERT((swap_offset &amp; PAGE_FRAME) == swap_offset);</div>
-<div class="line"><span class="lineno">  156</span>    KASSERT(swap_offset &lt; SWAPFILE_SIZE);</div>
-<div class="line"><span class="lineno">  157</span> </div>
-<div class="line"><span class="lineno">  158</span>    swap_index = swap_offset / PAGE_SIZE;</div>
-<div class="line"><span class="lineno">  159</span> </div>
-<div class="line"><span class="lineno">  160</span>    spinlock_acquire(&amp;<a class="code hl_variable" href="#a55b6bf8799367d472f843afe053a19b9">swaplock</a>);</div>
-<div class="line"><span class="lineno">  161</span>    <span class="keywordflow">if</span> (!bitmap_isset(<a class="code hl_variable" href="#a8291e662e29a4e8fb886a2c43e51299a">swapmap</a>, swap_index)) {</div>
-<div class="line"><span class="lineno">  162</span>        panic(<span class="stringliteral">&quot;swapfile.c: Invalid attempt to free an uninitialized page&quot;</span>);</div>
-<div class="line"><span class="lineno">  163</span>    }</div>
-<div class="line"><span class="lineno">  164</span> </div>
-<div class="line"><span class="lineno">  165</span>    <span class="comment">/* Mark the page as free without zeroing it */</span></div>
-<div class="line"><span class="lineno">  166</span>    bitmap_unmark(<a class="code hl_variable" href="#a8291e662e29a4e8fb886a2c43e51299a">swapmap</a>, swap_index);</div>
-<div class="line"><span class="lineno">  167</span>    spinlock_release(&amp;<a class="code hl_variable" href="#a55b6bf8799367d472f843afe053a19b9">swaplock</a>);</div>
-<div class="line"><span class="lineno">  168</span>}</div>
-<div class="ttc" id="aswapfile_8c_html_a55b6bf8799367d472f843afe053a19b9"><div class="ttname"><a href="#a55b6bf8799367d472f843afe053a19b9">swaplock</a></div><div class="ttdeci">static struct spinlock swaplock</div><div class="ttdef"><b>Definition</b> <a href="swapfile_8c_source.html#l00019">swapfile.c:19</a></div></div>
-<div class="ttc" id="aswapfile_8c_html_a8291e662e29a4e8fb886a2c43e51299a"><div class="ttname"><a href="#a8291e662e29a4e8fb886a2c43e51299a">swapmap</a></div><div class="ttdeci">static struct bitmap * swapmap</div><div class="ttdef"><b>Definition</b> <a href="swapfile_8c_source.html#l00025">swapfile.c:25</a></div></div>
+<p class="definition">Definition at line <a class="el" href="swapfile_8c_source.html#l00153">153</a> of file <a class="el" href="swapfile_8c_source.html">swapfile.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  153</span>                                  {</div>
+<div class="line"><span class="lineno">  154</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> swap_index;</div>
+<div class="line"><span class="lineno">  155</span> </div>
+<div class="line"><span class="lineno">  156</span>    KASSERT((swap_offset &amp; PAGE_FRAME) == swap_offset);</div>
+<div class="line"><span class="lineno">  157</span>    KASSERT(swap_offset &lt; SWAPFILE_SIZE);</div>
+<div class="line"><span class="lineno">  158</span> </div>
+<div class="line"><span class="lineno">  159</span>    swap_index = swap_offset / PAGE_SIZE;</div>
+<div class="line"><span class="lineno">  160</span> </div>
+<div class="line"><span class="lineno">  161</span>    spinlock_acquire(&amp;<a class="code hl_variable" href="#a55b6bf8799367d472f843afe053a19b9">swaplock</a>);</div>
+<div class="line"><span class="lineno">  162</span>    <span class="keywordflow">if</span> (!bitmap_isset(<a class="code hl_variable" href="#a8291e662e29a4e8fb886a2c43e51299a">swapmap</a>, swap_index)) {</div>
+<div class="line"><span class="lineno">  163</span>        panic(<span class="stringliteral">&quot;swapfile.c: Invalid attempt to free an uninitialized page&quot;</span>);</div>
+<div class="line"><span class="lineno">  164</span>    }</div>
+<div class="line"><span class="lineno">  165</span> </div>
+<div class="line"><span class="lineno">  166</span>    <span class="comment">/* Mark the page as free without zeroing it */</span></div>
+<div class="line"><span class="lineno">  167</span>    bitmap_unmark(<a class="code hl_variable" href="#a8291e662e29a4e8fb886a2c43e51299a">swapmap</a>, swap_index);</div>
+<div class="line"><span class="lineno">  168</span>    spinlock_release(&amp;<a class="code hl_variable" href="#a55b6bf8799367d472f843afe053a19b9">swaplock</a>);</div>
+<div class="line"><span class="lineno">  169</span>}</div>
+<div class="ttc" id="aswapfile_8c_html_a55b6bf8799367d472f843afe053a19b9"><div class="ttname"><a href="#a55b6bf8799367d472f843afe053a19b9">swaplock</a></div><div class="ttdeci">static struct spinlock swaplock</div><div class="ttdef"><b>Definition</b> <a href="swapfile_8c_source.html#l00020">swapfile.c:20</a></div></div>
+<div class="ttc" id="aswapfile_8c_html_a8291e662e29a4e8fb886a2c43e51299a"><div class="ttname"><a href="#a8291e662e29a4e8fb886a2c43e51299a">swapmap</a></div><div class="ttdeci">static struct bitmap * swapmap</div><div class="ttdef"><b>Definition</b> <a href="swapfile_8c_source.html#l00026">swapfile.c:26</a></div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -240,40 +242,40 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 <p>Reads a page from the swap file into physical memory and updates the bitmap to mark the page as free. Returns 0 on success. </p>
 
-<p class="definition">Definition at line <a class="el" href="swapfile_8c_source.html#l00115">115</a> of file <a class="el" href="swapfile_8c_source.html">swapfile.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  115</span>                                                   {</div>
-<div class="line"><span class="lineno">  116</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> swap_index;</div>
-<div class="line"><span class="lineno">  117</span>    <span class="keyword">struct </span>iovec iov;</div>
-<div class="line"><span class="lineno">  118</span>    <span class="keyword">struct </span>uio u;</div>
-<div class="line"><span class="lineno">  119</span> </div>
-<div class="line"><span class="lineno">  120</span>    KASSERT((page_paddr &amp; PAGE_FRAME) == page_paddr);</div>
-<div class="line"><span class="lineno">  121</span>    KASSERT((swap_offset &amp; PAGE_FRAME) == swap_offset);</div>
-<div class="line"><span class="lineno">  122</span>    KASSERT(swap_offset &lt; SWAPFILE_SIZE);</div>
-<div class="line"><span class="lineno">  123</span> </div>
-<div class="line"><span class="lineno">  124</span>    swap_index = swap_offset / PAGE_SIZE;</div>
-<div class="line"><span class="lineno">  125</span> </div>
-<div class="line"><span class="lineno">  126</span>    spinlock_acquire(&amp;<a class="code hl_variable" href="#a55b6bf8799367d472f843afe053a19b9">swaplock</a>);</div>
-<div class="line"><span class="lineno">  127</span>    <span class="keywordflow">if</span> (!bitmap_isset(<a class="code hl_variable" href="#a8291e662e29a4e8fb886a2c43e51299a">swapmap</a>, swap_index)) {</div>
-<div class="line"><span class="lineno">  128</span>        panic(<span class="stringliteral">&quot;swapfile.c: Accessing an uninitialized page in swap file&quot;</span>);</div>
-<div class="line"><span class="lineno">  129</span>    }</div>
-<div class="line"><span class="lineno">  130</span>    spinlock_release(&amp;<a class="code hl_variable" href="#a55b6bf8799367d472f843afe053a19b9">swaplock</a>);</div>
-<div class="line"><span class="lineno">  131</span> </div>
-<div class="line"><span class="lineno">  132</span>    <span class="comment">/* Read the page from the swap file */</span></div>
-<div class="line"><span class="lineno">  133</span>    uio_kinit(&amp;iov, &amp;u, (<span class="keywordtype">void</span> *) PADDR_TO_KVADDR(page_paddr), PAGE_SIZE, swap_offset, UIO_READ);</div>
-<div class="line"><span class="lineno">  134</span>    VOP_READ(<a class="code hl_variable" href="#af6b1efa2a7fd34dcc892378c0fd905d0">swapfile</a>, &amp;u);</div>
-<div class="line"><span class="lineno">  135</span>    <span class="keywordflow">if</span> (u.uio_resid != 0) {</div>
-<div class="line"><span class="lineno">  136</span>        panic(<span class="stringliteral">&quot;swapfile.c: Failed to read from swap file&quot;</span>);</div>
-<div class="line"><span class="lineno">  137</span>    }</div>
-<div class="line"><span class="lineno">  138</span> </div>
-<div class="line"><span class="lineno">  139</span>    spinlock_acquire(&amp;<a class="code hl_variable" href="#a55b6bf8799367d472f843afe053a19b9">swaplock</a>);</div>
-<div class="line"><span class="lineno">  140</span>    bitmap_unmark(<a class="code hl_variable" href="#a8291e662e29a4e8fb886a2c43e51299a">swapmap</a>, swap_index);</div>
-<div class="line"><span class="lineno">  141</span>    spinlock_release(&amp;<a class="code hl_variable" href="#a55b6bf8799367d472f843afe053a19b9">swaplock</a>);</div>
-<div class="line"><span class="lineno">  142</span> </div>
-<div class="line"><span class="lineno">  143</span>    <a class="code hl_function" href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93">vmstats_increment</a>(VMSTAT_PAGE_FAULT_SWAPFILE);</div>
-<div class="line"><span class="lineno">  144</span>    <a class="code hl_function" href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93">vmstats_increment</a>(VMSTAT_PAGE_FAULT_DISK);</div>
-<div class="line"><span class="lineno">  145</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  146</span>}</div>
-<div class="ttc" id="aswapfile_8c_html_af6b1efa2a7fd34dcc892378c0fd905d0"><div class="ttname"><a href="#af6b1efa2a7fd34dcc892378c0fd905d0">swapfile</a></div><div class="ttdeci">static struct vnode * swapfile</div><div class="ttdef"><b>Definition</b> <a href="swapfile_8c_source.html#l00022">swapfile.c:22</a></div></div>
+<p class="definition">Definition at line <a class="el" href="swapfile_8c_source.html#l00116">116</a> of file <a class="el" href="swapfile_8c_source.html">swapfile.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  116</span>                                                   {</div>
+<div class="line"><span class="lineno">  117</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> swap_index;</div>
+<div class="line"><span class="lineno">  118</span>    <span class="keyword">struct </span>iovec iov;</div>
+<div class="line"><span class="lineno">  119</span>    <span class="keyword">struct </span>uio u;</div>
+<div class="line"><span class="lineno">  120</span> </div>
+<div class="line"><span class="lineno">  121</span>    KASSERT((page_paddr &amp; PAGE_FRAME) == page_paddr);</div>
+<div class="line"><span class="lineno">  122</span>    KASSERT((swap_offset &amp; PAGE_FRAME) == swap_offset);</div>
+<div class="line"><span class="lineno">  123</span>    KASSERT(swap_offset &lt; SWAPFILE_SIZE);</div>
+<div class="line"><span class="lineno">  124</span> </div>
+<div class="line"><span class="lineno">  125</span>    swap_index = swap_offset / PAGE_SIZE;</div>
+<div class="line"><span class="lineno">  126</span> </div>
+<div class="line"><span class="lineno">  127</span>    spinlock_acquire(&amp;<a class="code hl_variable" href="#a55b6bf8799367d472f843afe053a19b9">swaplock</a>);</div>
+<div class="line"><span class="lineno">  128</span>    <span class="keywordflow">if</span> (!bitmap_isset(<a class="code hl_variable" href="#a8291e662e29a4e8fb886a2c43e51299a">swapmap</a>, swap_index)) {</div>
+<div class="line"><span class="lineno">  129</span>        panic(<span class="stringliteral">&quot;swapfile.c: Accessing an uninitialized page in swap file&quot;</span>);</div>
+<div class="line"><span class="lineno">  130</span>    }</div>
+<div class="line"><span class="lineno">  131</span>    spinlock_release(&amp;<a class="code hl_variable" href="#a55b6bf8799367d472f843afe053a19b9">swaplock</a>);</div>
+<div class="line"><span class="lineno">  132</span> </div>
+<div class="line"><span class="lineno">  133</span>    <span class="comment">/* Read the page from the swap file */</span></div>
+<div class="line"><span class="lineno">  134</span>    uio_kinit(&amp;iov, &amp;u, (<span class="keywordtype">void</span> *) PADDR_TO_KVADDR(page_paddr), PAGE_SIZE, swap_offset, UIO_READ);</div>
+<div class="line"><span class="lineno">  135</span>    VOP_READ(<a class="code hl_variable" href="#af6b1efa2a7fd34dcc892378c0fd905d0">swapfile</a>, &amp;u);</div>
+<div class="line"><span class="lineno">  136</span>    <span class="keywordflow">if</span> (u.uio_resid != 0) {</div>
+<div class="line"><span class="lineno">  137</span>        panic(<span class="stringliteral">&quot;swapfile.c: Failed to read from swap file&quot;</span>);</div>
+<div class="line"><span class="lineno">  138</span>    }</div>
+<div class="line"><span class="lineno">  139</span> </div>
+<div class="line"><span class="lineno">  140</span>    spinlock_acquire(&amp;<a class="code hl_variable" href="#a55b6bf8799367d472f843afe053a19b9">swaplock</a>);</div>
+<div class="line"><span class="lineno">  141</span>    bitmap_unmark(<a class="code hl_variable" href="#a8291e662e29a4e8fb886a2c43e51299a">swapmap</a>, swap_index);</div>
+<div class="line"><span class="lineno">  142</span>    spinlock_release(&amp;<a class="code hl_variable" href="#a55b6bf8799367d472f843afe053a19b9">swaplock</a>);</div>
+<div class="line"><span class="lineno">  143</span> </div>
+<div class="line"><span class="lineno">  144</span>    <a class="code hl_function" href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93">vmstats_increment</a>(VMSTAT_PAGE_FAULT_SWAPFILE);</div>
+<div class="line"><span class="lineno">  145</span>    <a class="code hl_function" href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93">vmstats_increment</a>(VMSTAT_PAGE_FAULT_DISK);</div>
+<div class="line"><span class="lineno">  146</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  147</span>}</div>
+<div class="ttc" id="aswapfile_8c_html_af6b1efa2a7fd34dcc892378c0fd905d0"><div class="ttname"><a href="#af6b1efa2a7fd34dcc892378c0fd905d0">swapfile</a></div><div class="ttdeci">static struct vnode * swapfile</div><div class="ttdef"><b>Definition</b> <a href="swapfile_8c_source.html#l00023">swapfile.c:23</a></div></div>
 <div class="ttc" id="avmstats_8c_html_a8e0f457e681988784d6623bd513acf93"><div class="ttname"><a href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93">vmstats_increment</a></div><div class="ttdeci">void vmstats_increment(unsigned int stat_index)</div><div class="ttdef"><b>Definition</b> <a href="vmstats_8c_source.html#l00055">vmstats.c:55</a></div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
@@ -316,43 +318,43 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 <p>Initializes the swap system by opening the swap file and setting up the bitmap to track free pages. If SWAP_DEBUG is enabled, it fills the swap file with zeroes for debugging. </p>
 
-<p class="definition">Definition at line <a class="el" href="swapfile_8c_source.html#l00032">32</a> of file <a class="el" href="swapfile_8c_source.html">swapfile.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   33</span>{</div>
-<div class="line"><span class="lineno">   34</span>    <span class="keywordtype">int</span> result;</div>
-<div class="line"><span class="lineno">   35</span>    <span class="keywordtype">char</span> path[32];</div>
-<div class="line"><span class="lineno">   36</span> </div>
-<div class="line"><span class="lineno">   37</span>    <span class="comment">/* Open the swap file for read and write, creating it if necessary */</span></div>
-<div class="line"><span class="lineno">   38</span>    strcpy(path, SWAPFILE_PATH);</div>
-<div class="line"><span class="lineno">   39</span>    result = vfs_open(path, O_RDWR | O_CREAT, 0, &amp;<a class="code hl_variable" href="#af6b1efa2a7fd34dcc892378c0fd905d0">swapfile</a>);</div>
-<div class="line"><span class="lineno">   40</span>    <span class="keywordflow">if</span> (result) {</div>
-<div class="line"><span class="lineno">   41</span>        panic(<span class="stringliteral">&quot;swapfile.c: Failed to open the swap file&quot;</span>);</div>
-<div class="line"><span class="lineno">   42</span>    }</div>
-<div class="line"><span class="lineno">   43</span> </div>
-<div class="line"><span class="lineno">   44</span><span class="preprocessor">#if SWAP_DEBUG</span></div>
-<div class="line"><span class="lineno">   45</span>    <span class="keywordtype">char</span> *zeroes;</div>
-<div class="line"><span class="lineno">   46</span>    <span class="keyword">struct </span>uio u;</div>
-<div class="line"><span class="lineno">   47</span>    <span class="keyword">struct </span>iovec iov;</div>
-<div class="line"><span class="lineno">   48</span>    off_t offset;</div>
-<div class="line"><span class="lineno">   49</span>    <span class="keyword">const</span> <span class="keywordtype">size_t</span> zeroes_size = 1024;</div>
-<div class="line"><span class="lineno">   50</span> </div>
-<div class="line"><span class="lineno">   51</span>    <span class="comment">/* Write zeroes to the swap file to ensure it&#39;s empty */</span></div>
-<div class="line"><span class="lineno">   52</span>    zeroes = (<span class="keywordtype">char</span> *) <a class="code hl_function" href="kmalloc_8c.html#abcadc9c338f26c6c02616608dc6d81d3">kmalloc</a>(zeroes_size);</div>
-<div class="line"><span class="lineno">   53</span>    bzero(zeroes, zeroes_size);</div>
-<div class="line"><span class="lineno">   54</span>    <span class="keywordflow">for</span> (offset = 0; offset &lt; SWAPFILE_SIZE; offset += zeroes_size) {</div>
-<div class="line"><span class="lineno">   55</span>        uio_kinit(&amp;iov, &amp;u, zeroes, zeroes_size, offset, UIO_WRITE);</div>
-<div class="line"><span class="lineno">   56</span>        result = VOP_WRITE(<a class="code hl_variable" href="#af6b1efa2a7fd34dcc892378c0fd905d0">swapfile</a>, &amp;u);</div>
-<div class="line"><span class="lineno">   57</span>        <span class="keywordflow">if</span> (result) {</div>
-<div class="line"><span class="lineno">   58</span>            panic(<span class="stringliteral">&quot;DEBUG ERROR: Unable to zero out swap file&quot;</span>);</div>
-<div class="line"><span class="lineno">   59</span>        }</div>
-<div class="line"><span class="lineno">   60</span>    }</div>
-<div class="line"><span class="lineno">   61</span>    <a class="code hl_function" href="kmalloc_8c.html#a069f85a5001d71bc44d8be6532a4e432">kfree</a>(zeroes);</div>
-<div class="line"><span class="lineno">   62</span><span class="preprocessor">#endif</span></div>
-<div class="line"><span class="lineno">   63</span> </div>
-<div class="line"><span class="lineno">   64</span>    <span class="comment">/* Create a bitmap to track free and used pages in the swap file */</span></div>
-<div class="line"><span class="lineno">   65</span>    <a class="code hl_variable" href="#a8291e662e29a4e8fb886a2c43e51299a">swapmap</a> = bitmap_create(SWAPFILE_SIZE / PAGE_SIZE);</div>
-<div class="line"><span class="lineno">   66</span> </div>
-<div class="line"><span class="lineno">   67</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">   68</span>}</div>
+<p class="definition">Definition at line <a class="el" href="swapfile_8c_source.html#l00033">33</a> of file <a class="el" href="swapfile_8c_source.html">swapfile.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   34</span>{</div>
+<div class="line"><span class="lineno">   35</span>    <span class="keywordtype">int</span> result;</div>
+<div class="line"><span class="lineno">   36</span>    <span class="keywordtype">char</span> path[32];</div>
+<div class="line"><span class="lineno">   37</span> </div>
+<div class="line"><span class="lineno">   38</span>    <span class="comment">/* Open the swap file for read and write, creating it if necessary */</span></div>
+<div class="line"><span class="lineno">   39</span>    strcpy(path, SWAPFILE_PATH);</div>
+<div class="line"><span class="lineno">   40</span>    result = vfs_open(path, O_RDWR | O_CREAT, 0, &amp;<a class="code hl_variable" href="#af6b1efa2a7fd34dcc892378c0fd905d0">swapfile</a>);</div>
+<div class="line"><span class="lineno">   41</span>    <span class="keywordflow">if</span> (result) {</div>
+<div class="line"><span class="lineno">   42</span>        panic(<span class="stringliteral">&quot;swapfile.c: Failed to open the swap file&quot;</span>);</div>
+<div class="line"><span class="lineno">   43</span>    }</div>
+<div class="line"><span class="lineno">   44</span> </div>
+<div class="line"><span class="lineno">   45</span><span class="preprocessor">#if SWAP_DEBUG</span></div>
+<div class="line"><span class="lineno">   46</span>    <span class="keywordtype">char</span> *zeroes;</div>
+<div class="line"><span class="lineno">   47</span>    <span class="keyword">struct </span>uio u;</div>
+<div class="line"><span class="lineno">   48</span>    <span class="keyword">struct </span>iovec iov;</div>
+<div class="line"><span class="lineno">   49</span>    off_t offset;</div>
+<div class="line"><span class="lineno">   50</span>    <span class="keyword">const</span> <span class="keywordtype">size_t</span> zeroes_size = 1024;</div>
+<div class="line"><span class="lineno">   51</span> </div>
+<div class="line"><span class="lineno">   52</span>    <span class="comment">/* Write zeroes to the swap file to ensure it&#39;s empty */</span></div>
+<div class="line"><span class="lineno">   53</span>    zeroes = (<span class="keywordtype">char</span> *) <a class="code hl_function" href="kmalloc_8c.html#abcadc9c338f26c6c02616608dc6d81d3">kmalloc</a>(zeroes_size);</div>
+<div class="line"><span class="lineno">   54</span>    bzero(zeroes, zeroes_size);</div>
+<div class="line"><span class="lineno">   55</span>    <span class="keywordflow">for</span> (offset = 0; offset &lt; SWAPFILE_SIZE; offset += zeroes_size) {</div>
+<div class="line"><span class="lineno">   56</span>        uio_kinit(&amp;iov, &amp;u, zeroes, zeroes_size, offset, UIO_WRITE);</div>
+<div class="line"><span class="lineno">   57</span>        result = VOP_WRITE(<a class="code hl_variable" href="#af6b1efa2a7fd34dcc892378c0fd905d0">swapfile</a>, &amp;u);</div>
+<div class="line"><span class="lineno">   58</span>        <span class="keywordflow">if</span> (result) {</div>
+<div class="line"><span class="lineno">   59</span>            panic(<span class="stringliteral">&quot;DEBUG ERROR: Unable to zero out swap file&quot;</span>);</div>
+<div class="line"><span class="lineno">   60</span>        }</div>
+<div class="line"><span class="lineno">   61</span>    }</div>
+<div class="line"><span class="lineno">   62</span>    <a class="code hl_function" href="kmalloc_8c.html#a069f85a5001d71bc44d8be6532a4e432">kfree</a>(zeroes);</div>
+<div class="line"><span class="lineno">   63</span><span class="preprocessor">#endif</span></div>
+<div class="line"><span class="lineno">   64</span> </div>
+<div class="line"><span class="lineno">   65</span>    <span class="comment">/* Create a bitmap to track free and used pages in the swap file */</span></div>
+<div class="line"><span class="lineno">   66</span>    <a class="code hl_variable" href="#a8291e662e29a4e8fb886a2c43e51299a">swapmap</a> = bitmap_create(SWAPFILE_SIZE / PAGE_SIZE);</div>
+<div class="line"><span class="lineno">   67</span> </div>
+<div class="line"><span class="lineno">   68</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">   69</span>}</div>
 <div class="ttc" id="akmalloc_8c_html_a069f85a5001d71bc44d8be6532a4e432"><div class="ttname"><a href="kmalloc_8c.html#a069f85a5001d71bc44d8be6532a4e432">kfree</a></div><div class="ttdeci">void kfree(void *ptr)</div><div class="ttdef"><b>Definition</b> <a href="kmalloc_8c_source.html#l01212">kmalloc.c:1212</a></div></div>
 <div class="ttc" id="akmalloc_8c_html_abcadc9c338f26c6c02616608dc6d81d3"><div class="ttname"><a href="kmalloc_8c.html#abcadc9c338f26c6c02616608dc6d81d3">kmalloc</a></div><div class="ttdeci">void * kmalloc(size_t sz)</div><div class="ttdef"><b>Definition</b> <a href="kmalloc_8c_source.html#l01170">kmalloc.c:1170</a></div></div>
 </div><!-- fragment --><div class="dynheader">
@@ -439,39 +441,39 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 <p>Writes a page from physical memory to the swap file and updates the bitmap to mark the page as used. Returns the offset in the swap file where the page was written. Panics on failure. </p>
 
-<p class="definition">Definition at line <a class="el" href="swapfile_8c_source.html#l00076">76</a> of file <a class="el" href="swapfile_8c_source.html">swapfile.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   77</span>{</div>
-<div class="line"><span class="lineno">   78</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> free_index;</div>
-<div class="line"><span class="lineno">   79</span>    off_t free_offset;</div>
-<div class="line"><span class="lineno">   80</span>    <span class="keyword">struct </span>iovec iov;</div>
-<div class="line"><span class="lineno">   81</span>    <span class="keyword">struct </span>uio u;</div>
-<div class="line"><span class="lineno">   82</span>    <span class="keywordtype">int</span> result;</div>
-<div class="line"><span class="lineno">   83</span> </div>
-<div class="line"><span class="lineno">   84</span>    KASSERT(page_paddr != 0);</div>
-<div class="line"><span class="lineno">   85</span>    KASSERT((page_paddr &amp; PAGE_FRAME) == page_paddr);</div>
-<div class="line"><span class="lineno">   86</span> </div>
-<div class="line"><span class="lineno">   87</span>    spinlock_acquire(&amp;<a class="code hl_variable" href="#a55b6bf8799367d472f843afe053a19b9">swaplock</a>);</div>
-<div class="line"><span class="lineno">   88</span>    result = bitmap_alloc(<a class="code hl_variable" href="#a8291e662e29a4e8fb886a2c43e51299a">swapmap</a>, &amp;free_index);</div>
-<div class="line"><span class="lineno">   89</span>    <span class="keywordflow">if</span> (result) {</div>
-<div class="line"><span class="lineno">   90</span>        panic(<span class="stringliteral">&quot;swapfile.c: No space available in swap file&quot;</span>);</div>
-<div class="line"><span class="lineno">   91</span>    }</div>
-<div class="line"><span class="lineno">   92</span>    spinlock_release(&amp;<a class="code hl_variable" href="#a55b6bf8799367d472f843afe053a19b9">swaplock</a>);</div>
-<div class="line"><span class="lineno">   93</span> </div>
-<div class="line"><span class="lineno">   94</span>    free_offset = free_index * PAGE_SIZE;</div>
-<div class="line"><span class="lineno">   95</span>    KASSERT(free_offset &lt; SWAPFILE_SIZE);</div>
-<div class="line"><span class="lineno">   96</span> </div>
-<div class="line"><span class="lineno">   97</span>    <span class="comment">/* Write the page to the swap file */</span></div>
-<div class="line"><span class="lineno">   98</span>    uio_kinit(&amp;iov, &amp;u, (<span class="keywordtype">void</span> *) PADDR_TO_KVADDR(page_paddr), PAGE_SIZE, free_offset, UIO_WRITE);</div>
-<div class="line"><span class="lineno">   99</span>    VOP_WRITE(<a class="code hl_variable" href="#af6b1efa2a7fd34dcc892378c0fd905d0">swapfile</a>, &amp;u);</div>
-<div class="line"><span class="lineno">  100</span>    <span class="keywordflow">if</span> (u.uio_resid != 0) {</div>
-<div class="line"><span class="lineno">  101</span>        panic(<span class="stringliteral">&quot;swapfile.c: Failed to write to swap file&quot;</span>);</div>
-<div class="line"><span class="lineno">  102</span>    }</div>
-<div class="line"><span class="lineno">  103</span> </div>
-<div class="line"><span class="lineno">  104</span>    *ret_offset = free_offset;</div>
-<div class="line"><span class="lineno">  105</span> </div>
-<div class="line"><span class="lineno">  106</span>    <a class="code hl_function" href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93">vmstats_increment</a>(VMSTAT_SWAPFILE_WRITE);</div>
-<div class="line"><span class="lineno">  107</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  108</span>}</div>
+<p class="definition">Definition at line <a class="el" href="swapfile_8c_source.html#l00077">77</a> of file <a class="el" href="swapfile_8c_source.html">swapfile.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   78</span>{</div>
+<div class="line"><span class="lineno">   79</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> free_index;</div>
+<div class="line"><span class="lineno">   80</span>    off_t free_offset;</div>
+<div class="line"><span class="lineno">   81</span>    <span class="keyword">struct </span>iovec iov;</div>
+<div class="line"><span class="lineno">   82</span>    <span class="keyword">struct </span>uio u;</div>
+<div class="line"><span class="lineno">   83</span>    <span class="keywordtype">int</span> result;</div>
+<div class="line"><span class="lineno">   84</span> </div>
+<div class="line"><span class="lineno">   85</span>    KASSERT(page_paddr != 0);</div>
+<div class="line"><span class="lineno">   86</span>    KASSERT((page_paddr &amp; PAGE_FRAME) == page_paddr);</div>
+<div class="line"><span class="lineno">   87</span> </div>
+<div class="line"><span class="lineno">   88</span>    spinlock_acquire(&amp;<a class="code hl_variable" href="#a55b6bf8799367d472f843afe053a19b9">swaplock</a>);</div>
+<div class="line"><span class="lineno">   89</span>    result = bitmap_alloc(<a class="code hl_variable" href="#a8291e662e29a4e8fb886a2c43e51299a">swapmap</a>, &amp;free_index);</div>
+<div class="line"><span class="lineno">   90</span>    <span class="keywordflow">if</span> (result) {</div>
+<div class="line"><span class="lineno">   91</span>        panic(<span class="stringliteral">&quot;swapfile.c: No space available in swap file&quot;</span>);</div>
+<div class="line"><span class="lineno">   92</span>    }</div>
+<div class="line"><span class="lineno">   93</span>    spinlock_release(&amp;<a class="code hl_variable" href="#a55b6bf8799367d472f843afe053a19b9">swaplock</a>);</div>
+<div class="line"><span class="lineno">   94</span> </div>
+<div class="line"><span class="lineno">   95</span>    free_offset = free_index * PAGE_SIZE;</div>
+<div class="line"><span class="lineno">   96</span>    KASSERT(free_offset &lt; SWAPFILE_SIZE);</div>
+<div class="line"><span class="lineno">   97</span> </div>
+<div class="line"><span class="lineno">   98</span>    <span class="comment">/* Write the page to the swap file */</span></div>
+<div class="line"><span class="lineno">   99</span>    uio_kinit(&amp;iov, &amp;u, (<span class="keywordtype">void</span> *) PADDR_TO_KVADDR(page_paddr), PAGE_SIZE, free_offset, UIO_WRITE);</div>
+<div class="line"><span class="lineno">  100</span>    VOP_WRITE(<a class="code hl_variable" href="#af6b1efa2a7fd34dcc892378c0fd905d0">swapfile</a>, &amp;u);</div>
+<div class="line"><span class="lineno">  101</span>    <span class="keywordflow">if</span> (u.uio_resid != 0) {</div>
+<div class="line"><span class="lineno">  102</span>        panic(<span class="stringliteral">&quot;swapfile.c: Failed to write to swap file&quot;</span>);</div>
+<div class="line"><span class="lineno">  103</span>    }</div>
+<div class="line"><span class="lineno">  104</span> </div>
+<div class="line"><span class="lineno">  105</span>    *ret_offset = free_offset;</div>
+<div class="line"><span class="lineno">  106</span> </div>
+<div class="line"><span class="lineno">  107</span>    <a class="code hl_function" href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93">vmstats_increment</a>(VMSTAT_SWAPFILE_WRITE);</div>
+<div class="line"><span class="lineno">  108</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  109</span>}</div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -513,16 +515,17 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Closes the swap file and frees the bitmap resources. Ensures no swap operations are in progress. </p>
 
-<p class="definition">Definition at line <a class="el" href="swapfile_8c_source.html#l00174">174</a> of file <a class="el" href="swapfile_8c_source.html">swapfile.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  174</span>                         {</div>
-<div class="line"><span class="lineno">  175</span>    KASSERT(<a class="code hl_variable" href="#af6b1efa2a7fd34dcc892378c0fd905d0">swapfile</a> != NULL);</div>
-<div class="line"><span class="lineno">  176</span>    KASSERT(<a class="code hl_variable" href="#a8291e662e29a4e8fb886a2c43e51299a">swapmap</a> != NULL);</div>
-<div class="line"><span class="lineno">  177</span> </div>
-<div class="line"><span class="lineno">  178</span>    <span class="comment">/* Close the swap file and destroy the bitmap */</span></div>
-<div class="line"><span class="lineno">  179</span>    vfs_close(<a class="code hl_variable" href="#af6b1efa2a7fd34dcc892378c0fd905d0">swapfile</a>);</div>
-<div class="line"><span class="lineno">  180</span>    bitmap_destroy(<a class="code hl_variable" href="#a8291e662e29a4e8fb886a2c43e51299a">swapmap</a>);</div>
-<div class="line"><span class="lineno">  181</span>}</div>
+<p class="definition">Definition at line <a class="el" href="swapfile_8c_source.html#l00175">175</a> of file <a class="el" href="swapfile_8c_source.html">swapfile.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  175</span>                         {</div>
+<div class="line"><span class="lineno">  176</span>    KASSERT(<a class="code hl_variable" href="#af6b1efa2a7fd34dcc892378c0fd905d0">swapfile</a> != NULL);</div>
+<div class="line"><span class="lineno">  177</span>    KASSERT(<a class="code hl_variable" href="#a8291e662e29a4e8fb886a2c43e51299a">swapmap</a> != NULL);</div>
+<div class="line"><span class="lineno">  178</span> </div>
+<div class="line"><span class="lineno">  179</span>    <span class="comment">/* Close the swap file and destroy the bitmap */</span></div>
+<div class="line"><span class="lineno">  180</span>    vfs_close(<a class="code hl_variable" href="#af6b1efa2a7fd34dcc892378c0fd905d0">swapfile</a>);</div>
+<div class="line"><span class="lineno">  181</span>    bitmap_destroy(<a class="code hl_variable" href="#a8291e662e29a4e8fb886a2c43e51299a">swapmap</a>);</div>
+<div class="line"><span class="lineno">  182</span>}</div>
 </div><!-- fragment --><div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -558,7 +561,7 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 <p>Handle for the swap file in the file system (see SWAPFILE_PATH for location) </p>
 
-<p class="definition">Definition at line <a class="el" href="swapfile_8c_source.html#l00022">22</a> of file <a class="el" href="swapfile_8c_source.html">swapfile.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="swapfile_8c_source.html#l00023">23</a> of file <a class="el" href="swapfile_8c_source.html">swapfile.c</a>.</p>
 
 </div>
 </div>
@@ -583,7 +586,7 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 <p>Spinlock for synchronizing access to the swap file and bitmap </p>
 
-<p class="definition">Definition at line <a class="el" href="swapfile_8c_source.html#l00019">19</a> of file <a class="el" href="swapfile_8c_source.html">swapfile.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="swapfile_8c_source.html#l00020">20</a> of file <a class="el" href="swapfile_8c_source.html">swapfile.c</a>.</p>
 
 </div>
 </div>
@@ -608,7 +611,7 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 <p>Bitmap to track used and free pages in the swap file </p>
 
-<p class="definition">Definition at line <a class="el" href="swapfile_8c_source.html#l00025">25</a> of file <a class="el" href="swapfile_8c_source.html">swapfile.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="swapfile_8c_source.html#l00026">26</a> of file <a class="el" href="swapfile_8c_source.html">swapfile.c</a>.</p>
 
 </div>
 </div>

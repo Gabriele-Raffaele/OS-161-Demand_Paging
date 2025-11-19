@@ -105,26 +105,19 @@ $(function(){initNavTree('coremap_8c_source.html','',''); });
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;swapfile.h&gt;</span></div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span></div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment">/* Spinlocks for synchronization (busy waiting) */</span></div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="coremap_8c.html#ad5a6be9a6536724ef337b2aa4ace7584">   25</a></span><span class="keyword">static</span> <span class="keyword">struct </span>spinlock <a class="code hl_variable" href="coremap_8c.html#ad5a6be9a6536724ef337b2aa4ace7584">coremap_lock</a> = SPINLOCK_INITIALIZER;   <span class="comment">/* Lock for coremap operations */</span></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="coremap_8c.html#ab36a627b6944b55989e02b0d0d27d418">   26</a></span><span class="keyword">static</span> <span class="keyword">struct </span>spinlock <a class="code hl_variable" href="coremap_8c.html#ab36a627b6944b55989e02b0d0d27d418">stealmem_lock</a> = SPINLOCK_INITIALIZER; <span class="comment">/* Lock for stealmem operations */</span></div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="coremap_8c.html#ad640252db07e4e2a4f125cbb4aa50ece">   27</a></span><span class="keyword">static</span> <span class="keyword">struct </span>spinlock <a class="code hl_variable" href="coremap_8c.html#ad640252db07e4e2a4f125cbb4aa50ece">page_replacement_lock</a> = SPINLOCK_INITIALIZER; <span class="comment">/* Lock for page replacement */</span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment">/* Coremap structure and related variables */</span></div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="coremap_8c.html#a422120f34a0c28bd06c916cd6e555517">   30</a></span><span class="keyword">static</span> <span class="keyword">struct </span>coremap_entry *<a class="code hl_variable" href="coremap_8c.html#a422120f34a0c28bd06c916cd6e555517">coremap</a> = NULL; <span class="comment">/* Coremap array to track pages */</span></div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="coremap_8c.html#a556223aa7b75aeb339cc5b76b25c8c1f">   31</a></span><span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="coremap_8c.html#a556223aa7b75aeb339cc5b76b25c8c1f">total_ram_frames</a> = 0; <span class="comment">/* Total number of RAM frames */</span></div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="coremap_8c.html#aa50d8d4b7201d6938f56ed16627470be">   32</a></span><span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="coremap_8c.html#aa50d8d4b7201d6938f56ed16627470be">is_coremap_initialized</a> = <span class="keyword">false</span>; <span class="comment">/* Flag to check if coremap is initialized */</span></div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="comment">/* Linked list variables for page replacement strategy */</span></div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="coremap_8c.html#aec53af7ee2aae45ee3dfeb74c9ff9055">   35</a></span><span class="keyword">static</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <a class="code hl_variable" href="coremap_8c.html#aec53af7ee2aae45ee3dfeb74c9ff9055">invalid_reference</a> = 0; <span class="comment">/* Indicates an invalid reference */</span></div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="coremap_8c.html#afb9f7ee9e1e29fd71a54f1cb477e0d2f">   36</a></span><span class="keyword">static</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <a class="code hl_variable" href="coremap_8c.html#afb9f7ee9e1e29fd71a54f1cb477e0d2f">last_allocated_page</a> = 0; <span class="comment">/* Refers to the last allocated page */</span></div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="coremap_8c.html#a73ca3ebcdd59494775d578aba557ec63">   37</a></span><span class="keyword">static</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <a class="code hl_variable" href="coremap_8c.html#a73ca3ebcdd59494775d578aba557ec63">current_victim_page</a> = 0; <span class="comment">/* Refers to the current page selected for replacement */</span></div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="comment">/*</span></div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="comment"> * Checks if the coremap is initialized by examining the is_coremap_initialized &#39;shared&#39; variable.</span></div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="comment"> * Returns 1 if initialized, 0 otherwise.</span></div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="coremap_8c.html#ad5a6be9a6536724ef337b2aa4ace7584">   25</a></span><span class="keyword">static</span> <span class="keyword">struct </span>spinlock <a class="code hl_variable" href="coremap_8c.html#ad5a6be9a6536724ef337b2aa4ace7584">coremap_lock</a> = SPINLOCK_INITIALIZER;   </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="coremap_8c.html#ab36a627b6944b55989e02b0d0d27d418">   26</a></span><span class="keyword">static</span> <span class="keyword">struct </span>spinlock <a class="code hl_variable" href="coremap_8c.html#ab36a627b6944b55989e02b0d0d27d418">stealmem_lock</a> = SPINLOCK_INITIALIZER; </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="coremap_8c.html#ad640252db07e4e2a4f125cbb4aa50ece">   27</a></span><span class="keyword">static</span> <span class="keyword">struct </span>spinlock <a class="code hl_variable" href="coremap_8c.html#ad640252db07e4e2a4f125cbb4aa50ece">page_replacement_lock</a> = SPINLOCK_INITIALIZER; </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="coremap_8c.html#a422120f34a0c28bd06c916cd6e555517">   30</a></span><span class="keyword">static</span> <span class="keyword">struct </span>coremap_entry *<a class="code hl_variable" href="coremap_8c.html#a422120f34a0c28bd06c916cd6e555517">coremap</a> = NULL; </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="coremap_8c.html#a556223aa7b75aeb339cc5b76b25c8c1f">   31</a></span><span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="coremap_8c.html#a556223aa7b75aeb339cc5b76b25c8c1f">total_ram_frames</a> = 0; </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="coremap_8c.html#aa50d8d4b7201d6938f56ed16627470be">   32</a></span><span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="coremap_8c.html#aa50d8d4b7201d6938f56ed16627470be">is_coremap_initialized</a> = <span class="keyword">false</span>; </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="coremap_8c.html#aec53af7ee2aae45ee3dfeb74c9ff9055">   35</a></span><span class="keyword">static</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <a class="code hl_variable" href="coremap_8c.html#aec53af7ee2aae45ee3dfeb74c9ff9055">invalid_reference</a> = 0; </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="coremap_8c.html#afb9f7ee9e1e29fd71a54f1cb477e0d2f">   36</a></span><span class="keyword">static</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <a class="code hl_variable" href="coremap_8c.html#afb9f7ee9e1e29fd71a54f1cb477e0d2f">last_allocated_page</a> = 0; </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="coremap_8c.html#a73ca3ebcdd59494775d578aba557ec63">   37</a></span><span class="keyword">static</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <a class="code hl_variable" href="coremap_8c.html#a73ca3ebcdd59494775d578aba557ec63">current_victim_page</a> = 0; </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span></div>
 <div class="foldopen" id="foldopen00043" data-start="{" data-end="}">
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d">   43</a></span><span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d">is_coremap_active</a>() {</div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keywordtype">bool</span> active;</div>
@@ -135,11 +128,7 @@ $(function(){initNavTree('coremap_8c_source.html','',''); });
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>}</div>
 </div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="comment">/*</span></div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="comment"> * Finds and allocates a contiguous block of freed pages of size npages.</span></div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="comment"> * Updates coremap to mark the allocated pages as busy.</span></div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span></div>
 <div class="foldopen" id="foldopen00056" data-start="{" data-end="}">
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="coremap_8c.html#ad531c642425af878e86e88ada8a9424b">   56</a></span><span class="keyword">static</span> paddr_t <a class="code hl_function" href="coremap_8c.html#ad531c642425af878e86e88ada8a9424b">allocate_free_pages</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> npages,</div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>                                   <span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> entry_type,</div>
@@ -191,11 +180,7 @@ $(function(){initNavTree('coremap_8c_source.html','',''); });
 <div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <span class="keywordflow">return</span> address;</div>
 <div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>}</div>
 </div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span><span class="comment">/*</span></div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span><span class="comment"> * Allocates kernel pages. If no free pages are available, it calls ram_stealmem().</span></div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="comment"> * Updates coremap to track the allocated pages.</span></div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span></div>
 <div class="foldopen" id="foldopen00110" data-start="{" data-end="}">
 <div class="line"><a id="l00110" name="l00110"></a><span class="lineno"><a class="line" href="coremap_8c.html#acfe23a6e1152767c3e5d47da8ab5e6ee">  110</a></span><span class="keyword">static</span> paddr_t <a class="code hl_function" href="coremap_8c.html#acfe23a6e1152767c3e5d47da8ab5e6ee">allocate_kernel_pages</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> npages) {</div>
 <div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    paddr_t address;</div>
@@ -224,11 +209,7 @@ $(function(){initNavTree('coremap_8c_source.html','',''); });
 <div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <span class="keywordflow">return</span> address;</div>
 <div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>}</div>
 </div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span> </div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span><span class="comment">/*</span></div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span><span class="comment"> * Frees a contiguous block of pages starting from address.</span></div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span><span class="comment"> * Updates coremap to mark the pages as freed.</span></div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span></div>
 <div class="foldopen" id="foldopen00141" data-start="{" data-end="}">
 <div class="line"><a id="l00141" name="l00141"></a><span class="lineno"><a class="line" href="coremap_8c.html#aba4a1060ed4793459b5e886f938c16ff">  141</a></span><span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code hl_function" href="coremap_8c.html#aba4a1060ed4793459b5e886f938c16ff">free_pages</a>(paddr_t address, <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> npages) {</div>
 <div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    <span class="keywordtype">long</span> i, first_page, pages_to_free = (long)npages;</div>
@@ -252,12 +233,7 @@ $(function(){initNavTree('coremap_8c_source.html','',''); });
 <div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>}</div>
 </div>
 <div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span> </div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span> </div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span><span class="comment">/*</span></div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span><span class="comment"> * Allocates a single user page.</span></div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span><span class="comment"> * Tries to find a free page managed by coremap first; if not found, it calls ram_stealmem().</span></div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span><span class="comment"> * Updates the coremap to track the allocated page and handles page replacement if necessary.</span></div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span></div>
 <div class="foldopen" id="foldopen00168" data-start="{" data-end="}">
 <div class="line"><a id="l00168" name="l00168"></a><span class="lineno"><a class="line" href="coremap_8c.html#ab4a6082ad90d259ad02afcaa75bc23b6">  168</a></span><span class="keyword">static</span> paddr_t <a class="code hl_function" href="coremap_8c.html#ab4a6082ad90d259ad02afcaa75bc23b6">allocate_user_page</a>(vaddr_t associated_vaddr) {</div>
 <div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    addrspace_t *current_as;  <span class="comment">// Pointer to the current address space of the process</span></div>
@@ -334,7 +310,17 @@ $(function(){initNavTree('coremap_8c_source.html','',''); });
 <div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span> </div>
 <div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>            <span class="comment">// Update coremap to reflect the swapped-out page</span></div>
 <div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>            spinlock_acquire(&amp;<a class="code hl_variable" href="coremap_8c.html#ad5a6be9a6536724ef337b2aa4ace7584">coremap_lock</a>);</div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span></div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span> </div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>            <span class="comment">/* Find the segment in the address space that corresponds to the page being considered for swapping out.</span></div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span><span class="comment">            * `coremap[current_victim_temp].address_space` provides the address space of the page being considered.</span></div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span><span class="comment">            * `coremap[current_victim_temp].virtual_address` gives the virtual address of that page.</span></div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span><span class="comment">            </span></div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span><span class="comment">             * Using coarse version because base virtual address of a segment could be page-unaligned</span></div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span><span class="comment">             * Thus, since virtual address field is page-aligned, it could contain a virtual address lower the base one, leading to errors</span></div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span><span class="comment">             * This version casts all virtual addresses to page-aligned ones, then it works than fine grained version</span></div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span><span class="comment">             * It is less safe, since page-alignment operation could need to consider some virtual addresses (not belonging to a </span></div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span><span class="comment">             * specific segment) as belonging to it, so it is needed to trust on the caller to perform the correct operations.</span></div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span><span class="comment">             */</span></div>
 <div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>            victim_ps = as_find_segment_coarse(<a class="code hl_variable" href="coremap_8c.html#a422120f34a0c28bd06c916cd6e555517">coremap</a>[current_victim_temp].address_space, <a class="code hl_variable" href="coremap_8c.html#a422120f34a0c28bd06c916cd6e555517">coremap</a>[current_victim_temp].virtual_address);</div>
 <div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span> </div>
 <div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>            <span class="comment">// Ensure that the segment pointer `victim_ps` is not NULL, i.e., that the segment containing the virtual address</span></div>
@@ -375,11 +361,7 @@ $(function(){initNavTree('coremap_8c_source.html','',''); });
 <div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>    <span class="keywordflow">return</span> address;  <span class="comment">// Return the physical address of the allocated page</span></div>
 <div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>}</div>
 </div>
-<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span> </div>
-<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span><span class="comment">/*</span></div>
-<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span><span class="comment"> * Frees a user page and updates the linked list and coremap.</span></div>
-<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span><span class="comment"> * Removes the page from the allocation queue and marks it as freed.</span></div>
-<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span></div>
 <div class="foldopen" id="foldopen00298" data-start="{" data-end="}">
 <div class="line"><a id="l00298" name="l00298"></a><span class="lineno"><a class="line" href="coremap_8c.html#a66034d885f76488504e1b88c2beeebf3">  298</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="coremap_8c.html#a66034d885f76488504e1b88c2beeebf3">free_page_user</a>(paddr_t paddr) {</div>
 <div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>    <span class="keywordtype">long</span> last_allocated_new, current_victim_new;  <span class="comment">// Temporary variables for the new state of the allocation queue</span></div>
@@ -438,12 +420,7 @@ $(function(){initNavTree('coremap_8c_source.html','',''); });
 <div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>    }</div>
 <div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>}</div>
 </div>
-<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span> </div>
-<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span><span class="comment">/*</span></div>
-<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span><span class="comment"> * Initializes the coremap structure and sets up memory management.</span></div>
-<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span><span class="comment"> * Allocates memory for coremap entries and initializes each entry.</span></div>
-<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span><span class="comment"> * It&#39;s called at the bootstrap (by pagevm.c)</span></div>
-<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span></div>
 <div class="foldopen" id="foldopen00360" data-start="{" data-end="}">
 <div class="line"><a id="l00360" name="l00360"></a><span class="lineno"><a class="line" href="coremap_8c.html#adeeb005a294cb295fc5d56886620f8ce">  360</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="coremap_8c.html#adeeb005a294cb295fc5d56886620f8ce">coremap_init</a>(<span class="keywordtype">void</span>) {</div>
 <div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>    <span class="keywordtype">int</span> i;</div>
@@ -478,10 +455,7 @@ $(function(){initNavTree('coremap_8c_source.html','',''); });
 <div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>    spinlock_release(&amp;<a class="code hl_variable" href="coremap_8c.html#ad5a6be9a6536724ef337b2aa4ace7584">coremap_lock</a>);</div>
 <div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>}</div>
 </div>
-<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span> </div>
-<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span><span class="comment">/*</span></div>
-<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span><span class="comment"> * Shuts down coremap and frees allocated resources.</span></div>
-<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span></div>
 <div class="foldopen" id="foldopen00396" data-start="{" data-end="}">
 <div class="line"><a id="l00396" name="l00396"></a><span class="lineno"><a class="line" href="coremap_8c.html#a4c9b180f120aeefe3382157e4dacb55f">  396</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="coremap_8c.html#a4c9b180f120aeefe3382157e4dacb55f">coremap_shutdown</a>(<span class="keywordtype">void</span>) {</div>
 <div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span>    spinlock_acquire(&amp;<a class="code hl_variable" href="coremap_8c.html#ad5a6be9a6536724ef337b2aa4ace7584">coremap_lock</a>);</div>
@@ -493,11 +467,7 @@ $(function(){initNavTree('coremap_8c_source.html','',''); });
 <div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>}</div>
 </div>
 <div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span> </div>
-<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span> </div>
-<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span><span class="comment">/*</span></div>
-<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span><span class="comment"> * Allocates kernel-space pages.</span></div>
-<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span><span class="comment"> * Calls allocate_kernel_pages() to allocate pages and then converts physical address to virtual address.</span></div>
-<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span></div>
 <div class="foldopen" id="foldopen00410" data-start="{" data-end="}">
 <div class="line"><a id="l00410" name="l00410"></a><span class="lineno"><a class="line" href="coremap_8c.html#afc1a189c35c382a24cd5876d86c862c0">  410</a></span>vaddr_t <a class="code hl_function" href="coremap_8c.html#afc1a189c35c382a24cd5876d86c862c0">alloc_kpages</a>(<span class="keywordtype">unsigned</span> npages) {</div>
 <div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>    paddr_t physical_address;</div>
@@ -516,11 +486,7 @@ $(function(){initNavTree('coremap_8c_source.html','',''); });
 <div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span>    <span class="keywordflow">return</span> PADDR_TO_KVADDR(physical_address); <span class="comment">/* Convert physical address to kernel virtual address */</span></div>
 <div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span>}</div>
 </div>
-<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span> </div>
-<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span><span class="comment">/*</span></div>
-<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span><span class="comment"> * Frees a range of memory pages allocated to the kernel.</span></div>
-<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span><span class="comment"> * Calls free_pages() to free the pages and update coremap.</span></div>
-<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span></div>
 <div class="foldopen" id="foldopen00431" data-start="{" data-end="}">
 <div class="line"><a id="l00431" name="l00431"></a><span class="lineno"><a class="line" href="coremap_8c.html#aab791f4b91ed9ad7b7fb668e93d88c53">  431</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="coremap_8c.html#aab791f4b91ed9ad7b7fb668e93d88c53">free_kpages</a>(vaddr_t addr) {</div>
 <div class="line"><a id="l00432" name="l00432"></a><span class="lineno">  432</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d">is_coremap_active</a>()) {</div>
@@ -531,8 +497,7 @@ $(function(){initNavTree('coremap_8c_source.html','',''); });
 <div class="line"><a id="l00437" name="l00437"></a><span class="lineno">  437</span>    }</div>
 <div class="line"><a id="l00438" name="l00438"></a><span class="lineno">  438</span>}</div>
 </div>
-<div class="line"><a id="l00439" name="l00439"></a><span class="lineno">  439</span> </div>
-<div class="line"><a id="l00440" name="l00440"></a><span class="lineno">  440</span><span class="comment">/* Wrapper for user page allocation */</span></div>
+<div class="line"><a id="l00439" name="l00439"></a><span class="lineno">  439</span></div>
 <div class="foldopen" id="foldopen00441" data-start="{" data-end="}">
 <div class="line"><a id="l00441" name="l00441"></a><span class="lineno"><a class="line" href="coremap_8c.html#a1ba1ca143d2f3017b6807a8321a3f812">  441</a></span>paddr_t <a class="code hl_function" href="coremap_8c.html#a1ba1ca143d2f3017b6807a8321a3f812">alloc_user_page</a>(vaddr_t vaddr) {</div>
 <div class="line"><a id="l00442" name="l00442"></a><span class="lineno">  442</span>    paddr_t paddr;</div>
@@ -548,8 +513,7 @@ $(function(){initNavTree('coremap_8c_source.html','',''); });
 <div class="line"><a id="l00452" name="l00452"></a><span class="lineno">  452</span>    <span class="keywordflow">return</span> paddr;</div>
 <div class="line"><a id="l00453" name="l00453"></a><span class="lineno">  453</span>}</div>
 </div>
-<div class="line"><a id="l00454" name="l00454"></a><span class="lineno">  454</span> </div>
-<div class="line"><a id="l00455" name="l00455"></a><span class="lineno">  455</span><span class="comment">/* Wrapper for user page deallocation */</span></div>
+<div class="line"><a id="l00454" name="l00454"></a><span class="lineno">  454</span></div>
 <div class="foldopen" id="foldopen00456" data-start="{" data-end="}">
 <div class="line"><a id="l00456" name="l00456"></a><span class="lineno"><a class="line" href="coremap_8c.html#a7226d480a78f7082769976d90762bc1f">  456</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="coremap_8c.html#a7226d480a78f7082769976d90762bc1f">free_user_page</a>(paddr_t paddr) {</div>
 <div class="line"><a id="l00457" name="l00457"></a><span class="lineno">  457</span>    <a class="code hl_function" href="coremap_8c.html#a66034d885f76488504e1b88c2beeebf3">free_page_user</a>(paddr);</div>
@@ -580,7 +544,7 @@ $(function(){initNavTree('coremap_8c_source.html','',''); });
 <div class="ttc" id="akmalloc_8c_html_abcadc9c338f26c6c02616608dc6d81d3"><div class="ttname"><a href="kmalloc_8c.html#abcadc9c338f26c6c02616608dc6d81d3">kmalloc</a></div><div class="ttdeci">void * kmalloc(size_t sz)</div><div class="ttdef"><b>Definition</b> <a href="kmalloc_8c_source.html#l01170">kmalloc.c:1170</a></div></div>
 <div class="ttc" id="apagevm_8c_html_a1e8ce456e04cfc2ced5fea191a3425d6"><div class="ttname"><a href="pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6">pagevm_can_sleep</a></div><div class="ttdeci">void pagevm_can_sleep(void)</div><div class="ttdef"><b>Definition</b> <a href="pagevm_8c_source.html#l00030">pagevm.c:30</a></div></div>
 <div class="ttc" id="asegment_8c_html_af1d394fbb006295e18d7d083357930ba"><div class="ttname"><a href="segment_8c.html#af1d394fbb006295e18d7d083357930ba">seg_swap_out</a></div><div class="ttdeci">void seg_swap_out(ps_t *proc_seg, off_t swapfile_offset, vaddr_t vaddr)</div><div class="ttdef"><b>Definition</b> <a href="segment_8c_source.html#l00393">segment.c:393</a></div></div>
-<div class="ttc" id="aswapfile_8c_html_ae531f93235464d46afbe87567f07e94e"><div class="ttname"><a href="swapfile_8c.html#ae531f93235464d46afbe87567f07e94e">swap_out</a></div><div class="ttdeci">int swap_out(paddr_t page_paddr, off_t *ret_offset)</div><div class="ttdef"><b>Definition</b> <a href="swapfile_8c_source.html#l00076">swapfile.c:76</a></div></div>
+<div class="ttc" id="aswapfile_8c_html_ae531f93235464d46afbe87567f07e94e"><div class="ttname"><a href="swapfile_8c.html#ae531f93235464d46afbe87567f07e94e">swap_out</a></div><div class="ttdeci">int swap_out(paddr_t page_paddr, off_t *ret_offset)</div><div class="ttdef"><b>Definition</b> <a href="swapfile_8c_source.html#l00077">swapfile.c:77</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
