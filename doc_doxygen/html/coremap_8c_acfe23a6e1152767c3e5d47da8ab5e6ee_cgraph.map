@@ -1,0 +1,8 @@
+<map id="allocate_kernel_pages" name="allocate_kernel_pages">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,156,56"/>
+<area shape="rect" id="Node000002" href="$coremap_8c.html#ad531c642425af878e86e88ada8a9424b" title=" " alt="" coords="204,5,341,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,31,188,27,189,32,156,36"/>
+<area shape="rect" id="Node000003" href="$coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d" title=" " alt="" coords="389,31,519,56"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="156,41,374,41,374,46,156,46"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="342,25,374,30,373,35,341,30"/>
+</map>

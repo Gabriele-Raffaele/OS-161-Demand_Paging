@@ -1,0 +1,25 @@
+var searchData=
+[
+  ['page_0',['page',['../structkheap__root.html#acbba65da9b2d3bb033a616e2fe37e7cd',1,'kheap_root']]],
+  ['page_5freplacement_5flock_1',['page_replacement_lock',['../coremap_8c.html#ad640252db07e4e2a4f125cbb4aa50ece',1,'coremap.c']]],
+  ['pageaddr_5fand_5fblocktype_2',['pageaddr_and_blocktype',['../structpageref.html#adc4fbd0409c26af6fac418b97d8bb24d',1,'pageref']]],
+  ['pageref_3',['pageref',['../structpageref.html',1,'']]],
+  ['pagerefpage_4',['pagerefpage',['../structpagerefpage.html',1,'']]],
+  ['pagerefs_5finuse_5',['pagerefs_inuse',['../structkheap__root.html#ab2647cfad396d12d74d4f1a85d7a7540',1,'kheap_root']]],
+  ['pagevm_2ec_6',['pagevm.c',['../pagevm_8c.html',1,'']]],
+  ['pagevm_5fcan_5fsleep_7',['pagevm_can_sleep',['../pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6',1,'pagevm.c']]],
+  ['pr_5fblocktype_8',['PR_BLOCKTYPE',['../kmalloc_8c.html#ab470aec85e0fd4aabd8b81bf66ca5a79',1,'kmalloc.c']]],
+  ['pr_5fpageaddr_9',['PR_PAGEADDR',['../kmalloc_8c.html#a80b5c8baa7efb09a110d3ac138665bde',1,'kmalloc.c']]],
+  ['pt_2ec_10',['pt.c',['../pt_8c.html',1,'']]],
+  ['pt_5fadd_5fentry_11',['pt_add_entry',['../pt_8c.html#ac51437edc2eb39f0f6e9164edf9a9696',1,'pt.c']]],
+  ['pt_5fclear_5fcontent_12',['pt_clear_content',['../pt_8c.html#ad880827e5a1957fa82992cd570137dde',1,'pt.c']]],
+  ['pt_5fcopy_13',['pt_copy',['../pt_8c.html#a95e182dfab466748d771b838c1ee916b',1,'pt.c']]],
+  ['pt_5fcreate_14',['pt_create',['../pt_8c.html#a5cdf67adcc4642bdbe46b80109fdcfe3',1,'pt.c']]],
+  ['pt_5fdestroy_15',['pt_destroy',['../pt_8c.html#a723dda7c1673258af1d2adee614b0e96',1,'pt.c']]],
+  ['pt_5fget_5fentry_16',['pt_get_entry',['../pt_8c.html#af5760b47a5aa1e3affd079390288e74a',1,'pt.c']]],
+  ['pt_5fget_5fentry_5findex_17',['pt_get_entry_index',['../pt_8c.html#a2737376ccdeaaf8b57b69fb5e4186cd5',1,'pt.c']]],
+  ['pt_5fget_5fswap_5foffset_18',['pt_get_swap_offset',['../pt_8c.html#a5297e00a2f099a05bda89d0fd70b6daf',1,'pt.c']]],
+  ['pt_5fpage_5fbuffer_5fcopy_19',['pt_page_buffer_copy',['../pt_8c.html#ae0bd21fb91749b80c9c6f3812401cce7',1,'pt.c']]],
+  ['pt_5fswap_5fin_20',['pt_swap_in',['../pt_8c.html#ac6fcb7fe223ae386c2c6bae50d8693e9',1,'pt.c']]],
+  ['pt_5fswap_5fout_21',['pt_swap_out',['../pt_8c.html#a60f5b79597e9d72e53b4b48b19128c8b',1,'pt.c']]]
+];
