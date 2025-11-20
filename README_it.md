@@ -199,110 +199,84 @@ void seg_destroy(ps_t *proc_seg);
 
 Si utilizzano le funzioni:
 
-- _seg_create_: crea un nuovo segmento, allocando la memoria necessaria mediante _kmalloc_ e azzerandone tutti i campi, viene invocata alla creazione di un address space dalle funzioni _as_define_stack_ e _as_define_region_ del file _addrspace.c_;
-- _seg_destroy_: distrugge il segmento passato come parametro, liberando tutte le risorse ad esso associate.
-    
-    In particolare:
-    
-    - verifica che il puntatore al segmento (_proc_seg_) sia valido;
-    - se il segmento possiede una **page table**, ne svuota il contenuto con _pt_clear_content_, liberando le eventuali pagine fisiche o swapate associate al segmento;
-    - successivamente chiama _pt_destroy_ per deallocare la struttura della page table stessa;
-    - infine, rilascia la memoria occupata dalla struttura del segmento mediante _kfree_.
-    
-    Questa funzione viene invocata durante la distruzione dell’**address space da parte di _as_destroy_**.
+- _seg_create_: crea un nuovo segmento, allocando la memoria necessaria mediante _kmalloc_ e azzerandone tutti i campi, viene invocata alla creazione di un address space;
+- _seg_destroy_: distrugge il segmento dato, liberando anche la memoria detenuta dalla propria page table, viene invocata alla distruzione dell'address space a cui il segmento appartiene.
 
 ##### Definizione, preparazione e copia
 
 Si utilizzano le funzioni:
 
-- _seg_define_: definisce il valore dei campi del segmento dato, utilizzando i parametri passati dal chiamante (ovvero _as_define_region_); essi non includono informazioni riguardanti la page table, che viene definita in seguito; tale funzione è utilizzata solo per le regioni di codice e dati, non per lo stack;
-- _seg_define_stack_: come la precedente, ma utilizzata solo per lo stack e invocata da _as_define_stack_ per la natura dello stack:
-    - esso non esiste all'interno del file, pertanto offset e dimensione nel file sono campi azzerati;
-    - il numero di pagine è definito dalla costante PAGEVM_STACKPAGES, pari a 18;
-    - la dimensione occupata in memoria (parole intere) è legata direttamente al numero di pagine, secondo la costante PAGE_SIZE;
-    - il puntatore al _vnode_ è NULL, in quanto non è necessario mantenere tale informazione: essa è utilizzata, nel caso delle altre regioni, per caricare pagine in memoria dall'eseguibile, cosa che non avviene nel caso dello stack.
-    
-    Essa effettua anche l'allocazione della page table, per coerenza con il pattern seguito nella configurazione DUMBVM, in cui la funzione di preparazione non viene invocata sul segmento di stack.
-    
-    Inoltre, poiché per lo stack non viene invocata la funzione _seg_prepare_, l’inizializzazione della page table viene eseguita direttamente in _seg_define_stack_ attraverso la chiamata a _pt_create_. Questo mantiene coerenza con il comportamento del sistema DUMBVM, in cui la configurazione dello stack avviene contestualmente alla sua definizione e non prevede una fase di preparazione separata.
-- _seg_prepare_: utilizzata per allocare la page table, mediante _pt_create_, relativa ai segmenti codice e dati, invocata una volta per ognuno dei segmenti, all'interno di _as_prepare_load_;
-- _seg_copy_: effettua la copia in profondità di un segmento dato in un segmento destinazione, invocata in _as_copy_.
-    
-    La funzione si articola in più fasi:
+- _seg_define_: definisce il valore dei campi del segmento dato, utilizzando i parametri passati dal chiamante (ovvero _as_define_region_); essi non includono informazioni riguardanti la page table, che viene definita in seguito; tale funzione è utilizzata solo per le regioni di codice e dati, non per lo stack;
+- _seg_define_stack_: come la precedente, ma utilizzata solo per lo stack e invocata da _as_define_stack_; per la natura dello stack:
 
-  1. Creazione del nuovo segmento mediante _seg_create_.
-  2. Definizione della struttura del segmento, distinta in base al tipo:
-      - per segmenti code/data, chiama _seg_define_
-      - per lo stack, chiama _seg_define_stack_
-  3. Preparazione della page table (tramite _seg_prepare_) solo per i segmenti di codice e dati, seguendo il pattern di inizializzazione adottato in _as_prepare_load_.
-    
-    Infine, associa il nuovo segmento al puntatore di destinazione e restituisce 0 in caso di successo.
-    
-    La copia della page table vera e propria è demandata alla logica del modulo _pt_, garantendo la replica coerente delle strutture di mapping tra indirizzi virtuali e fisici.
+  * esso non esiste all'interno del file, pertanto offset e dimensione nel file sono campi azzerati;
+  * il numero di pagine è definito dalla costante _PAGEVM_STACKPAGES_, pari a 18;
+  * la dimensione occupata in memoria (parole intere) è legata direttamente al numero di pagine, secondo la costante _PAGE_SIZE_;
+  * il puntatore al vnode è _NULL_, in quanto non è necessario mantenere tale informazione: essa è utilizzata, nel caso delle altre regioni, per caricare pagine in memoria dall'eseguibile, cosa che non avviene nel caso dello stack.
+
+  Essa effettua anche l'allocazione della page table, per coerenza con il pattern seguito nella configurazione _DUMBVM_, in cui la funzione di preparazione non viene invocata sul segmento di stack.
+- _seg_prepare_: utilizzata per allocare la page table relativa ai segmenti codice e dati, invocata una volta per ognuno dei segmenti, all'interno di _as_prepare_load_;
+- _seg_copy_: effettua la copia in profondità di un segmento dato in un segmento destinazione, invocata in _as_copy_; si avvale dell'analoga funzione del modulo _pt_ per la copia della page table.
 
 ##### Operazioni di traduzione indirizzi
 
 Si utilizzano le funzioni:
 
-- _seg_get_paddr_: ottiene l'indirizzo fisico di una pagina di memoria, dato l'indirizzo virtuale che ha causato una TLB miss; è invocata da _vm_fault_, in seguito ad una TLB miss; utilizza direttamente la funzione _pt_get_entry_ del modulo _pt_, la quale effettua la ricerca effettiva della entry corrispondente nella page table e ne restituisce il paddr.
-- _seg_add_pt_entry_: aggiunge alla page table la coppia (indirizzo virtuale, indirizzo fisico), passati come parametri, utilizzando la funzione _pt_add_entry_ del modulo _pt_; viene invocata in _vm_fault_, in seguito ad una TLB miss.
+- _seg_get_paddr_: ottiene l'indirizzo fisico di una pagina di memoria, dato l'indirizzo virtuale che ha causato una TLB miss; è invocata da _vm_fault_, in seguito ad una TLB miss; utilizza direttamente la funzione analoga del modulo _pt_;
+- _seg_add_pt_entry_: aggiunge alla page table la coppia (indirizzo virtuale, indirizzo fisico), passati come parametri, utilizzando l'analoga funzione del modulo _pt_; viene invocata in _vm_fault_, in seguito ad una TLB miss.
 
 ##### Loading (dinamico) di una pagina dall'eseguibile
 
-Si utilizza la funzione _seg_load_page_, che costituisce buona parte della complessità di questo modulo e consente, di fatto, di implementare il loading dinamico delle pagine del programma dall'eseguibile. Dato il segmento associato, l'obiettivo è caricare in memoria la pagina associata ad un indirizzo virtuale (posto che essa non fosse né residente in memoria né *swapped*), ad un indirizzo fisico già opportunamente ricavato (e passato come parametro).
+Si utilizza la funzione _seg_load_page_, che costituisce buona parte della complessità di questo modulo e consente, di fatto, di implementare il loading dinamico delle pagine del programma dall'eseguibile. Dato il segmento associato, l'obiettivo è caricare in memoria la pagina associata ad un indirizzo virtuale (posto che essa non fosse né residente in memoria né _swapped_), ad un indirizzo fisico già opportunamente ricavato (e passato come parametro).
 
-La pagina richiesta è rappresentata da un indice all'interno dell'eseguibile, calcolato a partire dal campo _base_vaddr_ del segmento; si possono presentare tre casi distinti:
+La pagina richiesta è rappresentata da un indice all'interno dell'eseguibile, calcolato a partire dal campo _base_vaddr_ del segmento; si possono presentare tre casi distinti:
 
-- **prima pagina**: la pagina richiesta è la prima dell'eseguibile, il cui offset all'interno della pagina stessa potrebbe non essere nullo (ovvero, l'indirizzo virtuale di inizio dell'eseguibile potrebbe non essere _page aligned_) e, per semplicità, si mantiene tale offset anche a livello fisico, effettuando il caricamento della prima pagina anche se solo parzialmente occupata dall'eseguibile; ci sono due sottocasi possibili:
-    - l'eseguibile termina nella pagina corrente;
-    - l'eseguibile occupa anche altre pagine,
-    
-    tramite cui si determina quanti byte leggere dall'ELF file.
-    
-- **ultima pagina**: la pagina richiesta è l'ultima dell'eseguibile, di conseguenza il caricamento avviene ad un indirizzo *page aligned*, mentre l'offset all'interno dell'ELF file viene calcolato a partire dal numero di pagine totali e dall'offset all'interno della prima pagina; ci sono due sottocasi possibili:
-    - l'eseguibile termina nella pagina corrente;
-    - l'eseguibile termina in una pagina precedente, ma la pagina corrente è ancora occupata: ciò è dovuto al fatto che un file eseguibile ha una _filesize_ (rappresentata in *ps_t* da *seg_size_bytes*) e una _memsize_ (rappresentata in *ps_t* da *seg_size_words*) che potrebbero differire, con la prima minore o uguale alla seconda; in tal caso, l'area di memoria occupata (ma non valorizzata) deve essere azzerata,
-    
-    e, in particolare, nel secondo caso non si leggono byte dall'ELF file.
-    
+- **prima pagina**: la pagina richiesta è la prima dell'eseguibile, il cui offset all'interno della pagina stessa potrebbe non essere nullo (ovvero, l'indirizzo virtuale di inizio dell'eseguibile potrebbe non essere _page aligned_) e, per semplicità, si mantiene tale offset anche a livello fisico, effettuando il caricamento della prima pagina anche se solo parzialmente occupata dall'eseguibile; ci sono due sottocasi possibili:
+
+  * l'eseguibile termina nella pagina corrente;
+  * l'eseguibile occupa anche altre pagine,
+
+  tramite cui si determina quanti byte leggere dall'ELF file.
+- **ultima pagina**: la pagina richiesta è l'ultima dell'eseguibile, di conseguenza il caricamento avviene ad un indirizzo _page aligned_, mentre l'offset all'interno dell'ELF file viene calcolato a partire dal numero di pagine totali e dall'offset all'interno della prima pagina; ci sono due sottocasi possibili:
+
+  * l'eseguibile termina nella pagina corrente;
+  * l'eseguibile termina in una pagina precedente, ma la pagina corrente è ancora occupata: ciò è dovuto al fatto che un file eseguibile ha una _filesize_ (rappresentata in _ps_t_ da _seg_size_bytes_) e una _memsize_ (rappresentata in _ps_t_ da _seg_size_words_) che potrebbero differire, con la prima minore o uguale alla seconda; in tal caso, l'area di memoria occupata (ma non valorizzata) deve essere azzerata,
+
+  e, in particolare, nel secondo caso non si leggono byte dall'ELF file.
 - **pagina intermedia**: il caricamento è analogo al caso precedente, a livello di offset nell'ELF file e di indirizzo fisico, ma si delineano tre sottocasi possibili, per quanto riguarda il numero di byte da leggere:
-    - l'eseguibile termina in una pagina precedente;
-    - l'eseguibile termina nella pagina corrente;
-    - l'eseguibile occupa anche pagine successive,
-    
-    i quali sono gestiti analogamente alle due situazioni precedenti.
-    
+
+  * l'eseguibile termina in una pagina precedente;
+  * l'eseguibile termina nella pagina corrente;
+  * l'eseguibile occupa anche pagine successive,
+
+  i quali sono gestiti analogamente alle due situazioni precedenti.
 
 Dopo aver definito i tre parametri del caricamento, ovvero:
 
-- *load_paddr*: indirizzo fisico in memoria a cui caricare la pagina;
-- *load_len_bytes*: numero di byte da leggere;
-- *elf_offset*: offset di inizio lettura all'interno del file eseguibile,
+- _load_paddr_: indirizzo fisico in memoria a cui caricare la pagina;
+- _load_len_bytes_: numero di byte da leggere;
+- _elf_offset_: offset di inizio lettura all'interno del file eseguibile,
 
 si azzera la regione di memoria deputata ad ospitare la pagina, per poi effettuare la lettura, seguendo il pattern dato dalle operazioni:
 
-- *uio_kinit* per effettuare il setup delle strutture dati *uio* e *iovec*;
-- *VOP_READ* per effettuare l'operazione di lettura vera e propria.
+- _uio_kinit_ per effettuare il setup delle strutture dati _uio_ e _iovec_;
+- _VOP_READ_ per effettuare l'operazione di lettura vera e propria.
 
 Vengono inoltre effettuati:
 
 - controlli sul risultato dell'operazione di lettura, per ritornare al chiamante eventuali errori;
-- verifica sul parametro *load_len_bytes*, per fini statistici: se esso è nullo, si registra un page fault relativo ad una pagina azzerata, altrimenti riguarda una pagina da caricare dall'eseguibile (e dal disco).
+- verifica sul parametro _load_len_bytes_, per fini statistici: se esso è nullo, si registra un page fault relativo ad una pagina azzerata, altrimenti riguarda una pagina da caricare dall'eseguibile (e dal disco).
 
 ##### Operazioni di swapping
 
 Si utilizzano le funzioni:
 
-- *seg_swap_out*: contrassegna come swapped out la pagina del segmento associata all’indirizzo virtuale passato come argomento.
-È invocata dal modulo coremap, in particolare dalla funzione *getppage_user*. Internamente, la funzione richiama *pt_swap_out* del modulo pt, che aggiorna la page table del segmento;
-- *seg_swap_in*: effettua le operazioni di swap in del frame corrispondente all'indirizzo virtuale fornito, supponendo che la pagina fosse in stato di *swapped.*
-    
-    A partire dall’indirizzo virtuale vaddr e dall’indirizzo fisico paddr del frame destinato ad accoglierla, la funzione:
-    1.	Recupera l’offset nello swapfile corrispondente alla pagina, tramite *pt_get_swap_offset*, che consulta la page table del segmento per trovare dove era stata salvata la pagina nel file di swap;
-    2.	Esegue il trasferimento fisico dei dati dal file di swap alla memoria principale, invocando *swap_in;*
-    3.	Aggiorna la page table, tramite *pt_swap_in*, per ristabilire la corrispondenza fra l’indirizzo virtuale e quello fisico, marcando la pagina come nuovamente residente in memoria.
-    
-    In questo modo, il sistema ripristina lo stato della pagina in RAM, rendendola nuovamente accessibile al processo che l’ha richiesta.
+- _seg_swap_out_: segna come _swapped out_ la pagina corrispondente all'indirizzo virtuale passato, mediante l'analoga funzione del modulo _pt_; è invocata da _getppage_user_ all'interno del modulo _coremap_, all'interno del quale si effettua fisicamente lo swap out del frame;
+- _seg_swap_in_: effettua le operazioni di swap in del frame corrispondente all'indirizzo virtuale fornito, supponendo che la pagina fosse in stato di _swapped_:
+  * ottiene l'offset nello swapfile, a partire dal contenuto della page table alla entry opportuna;
+  * effettua fisicamente l'operazione di swap in del frame, utilizzando l'indirizzo fisico fornito;
+  * utilizza l'analoga funzione del modulo _pt_ per inserire la corrispondenza (indirizzo virtuale, indirizzo fisico) nella entry opportuna.
+
 ### Page table
 
 Come detto in precedenza, sono presenti tre page table per ogni processo, una per ognuno dei tre segmenti che li costituiscono; per questa ragione, non sono necessarie forme di locking, in quanto la page table non è una risorsa condivisa tra diversi processi, ma propria di un singolo processo.
@@ -355,97 +329,43 @@ void pt_destroy(pt_t *pt);
 
 Si utilizzano le funzioni:
 
-- *pt_create*: alloca una nuova page table.
-La funzione riceve come parametri:
-    - num_pages: il numero di pagine del segmento;
-    - base_address: l’indirizzo virtuale iniziale del segmento.
-    
-    Le operazioni principali sono:
-    
-    1. Allocazione della struttura *pt_t* in memoria kernel (*kmalloc*).
-    2. Impostazione dei campi *num_pages* e *base_vaddr* della page table.
-    3. Allocazione del buffer delle pagine (*page_buffer*).
-    4. Inizializzazione del buffer: tutte le entry vengono impostate a PT_EMPTY_ENTRY, in quanto inizialmente la page table è (concettualmente) vuota;
-    
-    In questo modo si ottiene una page table pronta per essere popolata da pagine residenti o swapped.
-    
+- _pt_create_: alloca una nuova page table, definendo il numero di pagine e l'indirizzo virtuale di partenza, passati come parametri; il buffer utilizzato per la paginazione è allocato e azzerato, utilizzando la costante _PT_EMPTY_ENTRY_, in quanto inizialmente la page table è (concettualmente) vuota;
+- _pt_copy_: copia il contenuto di una page table in una nuova, allocata all'interno della funzione; è utilizzato soltanto nel contesto della copia di un address space, invocata da _seg_copy_.
 
-- *pt_copy*: copia il contenuto di una page table in una nuova, allocata all'interno della funzione; è utilizzato soltanto nel contesto della copia di un address space, invocata da *seg_copy*.
-    
-    Operazioni principali:
-    
-    1. Verifica la validità dei parametri (*src* e *dest*).
-    2. Crea una nuova page table vuota con *pt_create*, impostando il numero di pagine e l’indirizzo base virtuale come nella sorgente.
-    3. Copia il buffer delle entry della page table sorgente nella nuova tabella tramite *pt_page_buffer_copy*, replicando lo stato di ogni pagina.
-    4. Aggiorna il puntatore di destinazione (**dest*) con la nuova page table.
-    
-    La nuova page table risultante è indipendente dall’originale e pronta per essere associata a un nuovo segmento durante la duplicazione di un address space.
-    
-- *pt_page_buffer_copy:*  copia il contenuto del *page_buffer* di una page table (*src->page_buffer*) in un’altra page table (*dest->page_buffe*r).
-La funzione itera su tutte le num_pages della page table sorgente, replicando il contenuto nel buffer di destinazione.
-    
-    Questa operazione viene utilizzata internamente da *pt_copy* per realizzare una copia completa della page table.
-    
-
-### **Cancellazione e distruzione**
+##### Cancellazione e distruzione
 
 Si utilizzano le funzioni:
 
-- *pt_clear_content*: effettua i side effects della cancellazione del contenuto della page table su swapfile e memoria fisica.
-    
-    La funzione è invocata da *seg_destroy* durante la distruzione di un address space.
-    
-    Operazioni principali per ogni entry del buffer:
-    
-    1. Pagina swappata: se l’entry è contrassegnata come PT_SWAPPED_ENTRY, la funzione chiama *swap_free* passando l’offset nel file di swap, liberando lo spazio sul disco.
-    2. Pagina residente in memoria: se l’entry contiene un indirizzo fisico valido (!= PT_EMPTY_ENTRY), viene liberata la memoria fisica tramite *free_user_page*.
-    3. Entry vuote (PT_EMPTY_ENTRY) non richiedono alcuna azione.
-    
-    In questo modo, la funzione garantisce che tutte le risorse fisiche e sullo swapfile associate alle pagine di un segmento siano correttamente liberate.
-    
-- *pt_destroy*: rilascia, attraverso le chiamate a *kfree,* le risorse di memoria detenute dalla page table, inclusi i buffer contenuti all'interno; come la precedente, è utilizzata in fase di distruzione di un address space ed è invocata da *seg_destroy*.
+- _pt_clear_content_: effettua i side effects della cancellazione del contenuto della page table su swapfile e memoria fisica:
 
-### **Operazioni di traduzione indirizzi**
+  * se una entry è _swapped_, la elimina dallo swapfile;
+  * se una entry è in memoria, libera la memoria fisica,
+
+  ed è utilizzata in fase di distruzione di un address space, invocata da _seg_destroy_;
+- _pt_destroy_: rilascia le risorse di memoria detenute dalla page table, inclusi i buffer contenuti all'interno; come la precedente, è utilizzata in fase di distruzione di un address space ed è invocata da _seg_destroy_.
+
+##### Operazioni di traduzione indirizzi
 
 Si utilizzano le funzioni:
 
-- *pt_get_entry*: ottiene l'indirizzo fisico di una pagina a partire dall'indirizzo virtuale; in particolare, ritorna le costanti:
-    - *PT_EMPTY_ENTRY* se l'indirizzo virtuale appartiene ad una pagina non memorizzata e non *swapped*;
-    - *PT_SWAPPED_ENTRY* se l'indirizzo virtuale appartiene ad una pagina *swapped*;
-- *pt_get_entry_index*: calcola l’indice della page table corrispondente a un dato indirizzo virtuale *vaddr*.
-Ogni entry della page table rappresenta una pagina del segmento, quindi è necessario convertire l’indirizzo virtuale in numero di pagina relativo al segmento. Operazioni principali:
-    1. Allinea l’indirizzo alla pagina;
-    2. Calcola l’indice relativo sottraendo l’indirizzo base allineato del segmento e dividendo per la dimensione della pagina;
-    3. Effettua un controllo di validità (*KASSERT*) per assicurarsi che l’indice non superi il numero di pagine presenti nella page table.
-    
-    Restituisce l’indice della page table corrispondente alla pagina che contiene *vaddr*.
-    
-- *pt_add_entry*: inserisce un indirizzo fisico nella entry corrispondente all'indirizzo virtuale; entrambi sono passati come parametri e, in particolare, l'indirizzo fisico è opportunamente ricavato e fornito dal chiamante.
+- _pt_get_entry_: ottiene l'indirizzo fisico di una pagina a partire dall'indirizzo virtuale; in particolare, ritorna le costanti:
+  * _PT_EMPTY_ENTRY_ se l'indirizzo virtuale appartiene ad una pagina non memorizzata e non _swapped_;
+  * _PT_SWAPPED_ENTRY_ se l'indirizzo virtuale appartiene ad una pagina _swapped_;
+- _pt_add_entry_: inserisce un indirizzo fisico nella entry corrispondente all'indirizzo virtuale; entrambi sono passati come parametri e, in particolare, l'indirizzo fisico è opportunamente ricavato e fornito dal chiamante.
 
-### **Operazioni di swapping**
+##### Operazioni di swapping
 
 Si utilizzano le funzioni:
 
-- *pt_swap_out*: aggiorna la page table per marcare come **swapped out** la pagina associata all’indirizzo virtuale *vaddr*. La funzione:
-    1. Calcola l’indice corretto della page table tramite pt_get_entry_index(), convertendo l’indirizzo virtuale nella pagina cui appartiene.
-    2. Verifica che la pagina sia attualmente residente in memoria:
-        - l’entry non deve essere vuota (PT_EMPTY_ENTRY),
-        - e non deve già essere marcata come swapped (PT_SWAPPED_ENTRY).
-        
-        Questi controlli garantiscono che si stia effettivamente swappando una pagina valida.
-        
-    3. Memorizza l’offset del file di swap all’interno dell’entry della page table, combinandolo con il bitmask PT_SWAPPED_MASK per segnare la pagina come non residente e salvata nello swapfile.
-    
-    In questo modo, la page table conserva tutte le informazioni necessarie per un futuro swap-in, permettendo al sistema di ricostruire la pagina quando il processo ne avrà bisogno. La funzione viene invocata da *seg_swap_out*;
-    
-- *pt_swap_in*: rappresenta l’operazione inversa a *pt_swap_out* ed è sostanzialmente un *wrapper* di *pt_add_entry*. La funzione aggiorna semplicemente la page table scrivendo l’indirizzo fisico *paddr* nella entry corrispondente all’indirizzo virtuale *vaddr*, ripristinando così la pagina come residente in memoria. Viene invocata dalla funzione *seg_swap_in*;
-- *pt_get_swap_offset*: a partire da un indirizzo virtuale vaddr, ricava l’offset nel file di swap della pagina corrispondente.
-Dopo aver determinato l’indice della page table tramite *pt_get_entry_index*, la funzione verifica che l’entry sia effettivamente marcata come swapped. L’offset viene estratto rimuovendo il bitmask PT_SWAPPED_MASK dalla entry, così da ottenere i soli 31 bit che rappresentano la posizione della pagina all’interno dello swapfile. Questa funzione viene utilizzata durante la fase di swap-in, ed è invocata da seg_swap_in per sapere da quale posizione del file di swap recuperare la pagina.
+- _pt_swap_out_: segna come _swapped_ la entry corrispondente all'indirizzo virtuale fornito; utilizzando la costante _PT_SWAPPED_MASK_, memorizza anche l'offset nello swapfile della pagina a cui l'indirizzo virtuale appartiene;
+- _pt_swap_in_: duale alla precedente, è di fatto solo un wrapper per _pt_add_entry_, in quanto necessita solo della scrittura di un nuovo indirizzo fisico in corrispondenza della entry relativa alla pagina a cui appartiene l'indirizzo virtuale dato;
+- _pt_get_swap_offset_: dato un indirizzo virtuale, ricava l'offset nello swapfile della pagina a cui esso appartiene, attraverso i 31 bit più significativi della entry corrispondente; è utilizzata durante l'operazione di swap in, invocata da _seg_swap_in_.
+
 &nbsp;
 
 ### TLB
 
-Il modulo vm_tlb.c (insieme al relativo header) fornisce un livello di astrazione per la gestione della TLB. Non introduce nuove strutture dati, ma offre principalmente funzioni wrapper attorno alle primitive di lettura e scrittura del TLB già presenti nel kernel, integrando inoltre la logica necessaria per applicare la politica di replacement.
+Il modulo _vm_tlb.c_ (con il relativo header file) contiene un'astrazione per la gestione e l'interfaccia con il TLB: non vengono aggiunte strutture dati, ma solo funzioni che svolgono funzione di wrapper (o poco più) rispetto alle funzioni di lettura/scrittura già esistenti, oltre alla gestione della politica di replacement.
 
 #### Implementazione
 
@@ -460,13 +380,10 @@ void vm_tlb_write(vaddr_t vaddr, paddr_t paddr, unsigned char dirty);
 
 e svolgono i compiti seguenti:
 
-- *vm_tlb_invalidate_entries*: invalida tutte le entry del TLB riscrivendole con valori marcati come non validi, tramite le maschere predefinite in mips/tlb.h.
-La funzione scorre l’intero TLB e per ogni posizione esegue un *tlb_write* con entry invalide. Viene invocata da *as_activate* all’avvio di un processo e durante ogni context switch, così da garantire che il TLB non contenga traduzioni appartenenti ad altri address space.
-- *vm_tlb_reset_current_victim*: resetta a 0 la posizione della vittima dell'algoritmo round-robin, usato per gestire il replacement; è invocata da *vm_bootstrap*, durante il bootstrap del sistema operativo;
-- *vm_tlb_peek_victim*: legge dal TLB il contenuto della entry identificata dall’indice della vittima corrente, utilizzando *tlb_read*; è utilizzata per verificare che la vittima corrente sia una entry valida o meno, per fini statistici, in seguito a TLB miss;
-- *vm_tlb_write*: scrive la coppia (*vaddr*, *paddr*), all'interno della entry corrispondente alla vittima corrente (che a sua volta può essere una entry valida o meno), utilizzando la funzione *tlb_write*; la funzione seleziona la **entry vittima** da sovrascrivere tramite *vm_tlb_get_victim_round_robin*, implementando così la politica di replacement round-robin. Se la pagina è scrivibile (dirty = 1), viene settato il **dirty bit**, che in OS/161 indica che la pagina è writable. La funzione è invocata in seguito ad una TLB miss, in assenza di altri errori.
-- *vm_tlb_get_victim_round_robin:* implementa la politica di replacement round-robin per il TLB. La funzione restituisce l’indice della entry vittima corrente (victim) che verrà sovrascritta in caso di TLB miss.
-Dopo aver restituito l’indice, aggiorna current_victim incrementandolo di uno e applicando il modulo NUM_TLB, così da scorrere ciclicamente tutte le entries del TLB.
+- _vm_tlb_invalidate_entries_: invalida tutte le entries del TLB, utilizzando le apposite maschere definite in _mips/tlb.h_; è invocata da _as_activate_, ovvero all'inizio del processo e ad ogni context switching;
+- _vm_tlb_reset_current_victim_: resetta a 0 la posizione della vittima dell'algoritmo round-robin, usato per gestire il replacement; è invocata da _vm_bootstrap_, durante il bootstrap del sistema operativo;
+- _vm_tlb_peek_victim_: effettua una lettura nel TLB (mediante la funzione _tlb_read_), della entry corrispondente alla vittima corrente; è utilizzata per verificare che la vittima corrente sia una entry valida o meno, per fini statistici, in seguito a TLB miss;
+- _vm_tlb_write_: scrive la coppia (_vaddr_, _paddr_), all'interno della entry corrispondente alla vittima corrente (che a sua volta può essere una entry valida o meno), utilizzando la funzione _tlb_write_; la posizione della vittima è ricavata attraverso la funzione _vm_tlb_get_victim_round_robin_, che incrementa di un'unità (in modo circolare) l'indice della vittima, per poi ritornare quella corrente, eseguendo di fatto l'algoritmo di replacement; è invocata in seguito ad una TLB miss, in assenza di altri errori. Inoltre, se l'indirizzo virtuale appartiene ad una pagina con permesso di scrittura, viene settato il _dirty bit_, il quale (nel TLB di os161) indica se la entry corrispondente contiene l'indirizzo di una pagina _writable_.
 
 Le funzioni _tlb_read_ e _tlb_write_ sono implementate direttamente in linguaggio assembly e i loro prototipi sono definiti nel file _mips/tlb.h_.
 
@@ -476,7 +393,7 @@ Il modulo _vmstats.c_ (con il relativo header file) contiene le strutture dati e
 
 #### Strutture dati
 
-Le strutture dati sono definite in _vmstats.c_, per poter implementare _information hiding_, accedendovi soltanto con funzioni esposte all'esterno. Esse sono:
+Le strutture utilizzate dal modulo sono dichiarate in `vmstats.c` (per favorire l'information hiding) e servono a registrare diversi contatori relativi al sottosistema di memoria. In particolare:
 
 ```C
 bool vmstats_active = false;
@@ -500,12 +417,12 @@ static const char *vmstats_names[VMSTATS_NUM] = {
 
 nell'ordine:
 
-- _vmstats_active_: flag per indicare se il modulo è attivo (ovvero i contatori sono stati inizializzati opportunamente);
-- _vmstats_lock_: spinlock per l'accesso in mutua esclusione, necessario in quanto tale modulo (con le sue strutture dati) è condiviso a tutti i processi e richiede che gli incrementi siano indipendenti;
-- _vmstats_counts_: vettore di contatori, uno per ogni statistica;
-- _vmstats_names_: vettore di stringhe, contenenti i nomi delle statistiche da collezionare, utile in fase di stampa.
+- `vmstats_active`: flag che indica se la raccolta delle statistiche è attiva (i contatori sono stati inizializzati);
+- _`vmstats_lock`_: spinlock per l'accesso in mutua esclusione, necessario in quanto tale modulo (con le sue strutture dati) è condiviso a tutti i processi e richiede che gli incrementi siano indipendenti;
+- _`vmstats_counts`_: vettore di contatori, uno per ogni statistica definita;
+- _`vmstats_names`_: vettore di stringhe, contenenti i nomi delle statistiche da collezionare, utile in fase di stampa.
 
-Nell'header file (_vmstats.h_) sono invece definiti:
+Nell'header (`vmstats.h`) sono inoltre definiti il numero di statistiche (`VMSTATS_NUM`) e l'enumerazione degli indici (`VMSTAT_*`) che devono corrispondere all'ordine di `vmstats_names`.
 
 ```C
 #define VMSTATS_NUM 10
@@ -526,8 +443,8 @@ enum vmstats_counters {
 
 ovvero:
 
-- _VMSTATS_NUM_: il numero di statistiche da collezionare;
-- _vmstats_counters_: i nomi delle statistiche da collezionare, utilizzati come indice in _vmstats_counts_ e _vmstats_names_, esposti all'esterno per poter essere utilizzati nell'invocazione della funzione di incremento
+- _`VMSTATS_NUM`_: il numero di statistiche da collezionare;
+- _`vmstats_counters`_: i nomi delle statistiche da collezionare, utilizzati come indice in _`vmstats_counts`_ e _`vmstats_names`_, esposti all'esterno per poter essere utilizzati nell'invocazione della funzione di incremento
 
 #### Implementazione
 
@@ -541,15 +458,19 @@ void vmstats_show(void);
 
 Esse svolgono i compiti seguenti:
 
-- _vmstats_init_: inizializza il flag _vmstats_active_, dopo aver azzerato tutti i contatori in _vmstats_counts_; viene invocata al bootstrap del gestore della memoria virtuale;
-- _vmstats_increment_: incrementa di un'unità la statistica associata all'indice fornito come parametro, effettuando il conteggio;
-- _vmstats_show_: stampa, per ogni statistica, il valore di conteggio associato, mostrando eventuali messaggi di warning qualora le relazioni presenti tra le statistiche non fossero rispettate; viene invocata allo shutdown del gestore della memoria virtuale.
+- _`vmstats_init`_: inizializza il flag _`vmstats_active`_, dopo aver azzerato tutti i contatori in _`vmstats_counts`_; viene invocata al bootstrap del gestore della memoria virtuale;
+- _`vmstats_increment`_: incrementa di un'unità la statistica associata all'indice fornito come parametro, effettuando il conteggio;
+- _`vmstats_show`_: stampa, per ogni statistica, il valore di conteggio associato, mostrando eventuali messaggi di warning qualora le relazioni presenti tra le statistiche non fossero rispettate; viene invocata allo shutdown del gestore della memoria virtuale.
 
-Ogni operazione effettuata all'interno delle funzioni di inizializzazione e incremento è protetta da spinlock, in quanto richiede accesso in mutua esclusione, poiché si realizzano scritture su dati condivisi; la funzione di stampa effettua solo letture, pertanto non richiede l'utilizzo di forme di locking.
+Le operazioni di inizializzazione e incremento sono protette dal `vmstats_lock` perché scrivono su dati condivisi. Anche la stampa legge dati condivisi: per ottenere uno snapshot coerente dei contatori la stampa dovrebbe acquisire il lock (o copiare i valori sotto lock e poi procedere alla stampa), così da evitare letture inconsistenti se altri thread stanno aggiornando i contatori contemporaneamente.
 
 ### Coremap
 
-La coremap è una componente fondamentale per la gestione della memoria fisica all'interno del sistema di memoria virtuale. Questa struttura dati tiene traccia dello stato di ogni pagina in memoria fisica, consentendo al sistema di sapere quali pagine sono attualmente in uso, quali sono libere e quali devono essere sostituite o recuperate dal disco. La coremap gestisce sia le pagine utilizzate dal kernel che quelle utilizzate dai processi utente, facilitando la gestione dinamica della memoria in base alle esigenze del sistema.
+La coremap è una componente fondamentale per la gestione della memoria fisica all'interno del sistema di memoria virtuale. Funziona come un registro: ogni frame ha un proprio record che ne descrive lo stato, l'indirizzo virtuale associato e, nel caso delle pagine utente, il processo proprietario.
+
+Questa struttura dati, quindi, permette di tenere traccia dello stato di ogni pagina in memoria fisica, quindi consentendo al sistema di sapere quali pagine sono in uso, quali sono libere e quali dovranno essere sostituite o recuperate dal disco.
+
+Quando la memoria si esaurisce, la coremap guida la scelta di una pagina vittima (`current_victim_page`) da liberare o spostare su disco tramite meccanismi di swapping. In questo modo, kernel e processi utente condividono la memoria fisica in maniera controllata ed efficiente.
 
 #### Strutture dati
 
@@ -558,19 +479,19 @@ La struttura dati utilizzata per la gestione della coremap è definita in corema
 ```C
 struct coremap_entry {
     coremap_entry_state entry_type; 
-    unsigned long allocation_size;    
+    unsigned long allocation_size;  
   
     unsigned long previous_allocated;   
     unsigned long next_allocated;   
   
-    vaddr_t virtual_address;              
-    addrspace_t *address_space;            
+    vaddr_t virtual_address;          
+    addrspace_t *address_space;        
 };
 ```
 
 Questa struttura serve a rappresentare lo stato e le proprietà di una singola pagina di memoria fisica. Ogni campo ha un ruolo specifico:
 
-- _entry_type_: indica lo stato attuale della pagina, utilizzando la enum _coremap_entry_state_. Può assumere lo stato:
+- _entry_type_: indica lo stato attuale della pagina (occupata, non tracciata, libera), utilizzando la enum _coremap_entry_state_. Può assumere lo stato:
 
   * COREMAP_BUSY_KERNEL: la pagina è allocata per l'uso del kernel.
   * COREMAP_BUSY_USER: la pagina è allocata per l'uso utente.
@@ -585,13 +506,11 @@ Questa struttura serve a rappresentare lo stato e le proprietà di una singola p
 
 L'implementazione della coremap è fondamentale per la gestione della memoria all'interno del sistema operativo. I seguenti prototipi sono definiti per gestire l'inizializzazione, l'allocazione, la deallocazione e lo shutdown della coremap:
 
-&nbsp;
-
-&nbsp;
+&nbsp;&nbsp;
 
 ```C
-void coremap_init(void);        
-void coremap_shutdown(void);    
+void coremap_init(void);    
+void coremap_shutdown(void);  
 vaddr_t alloc_kpages(unsigned npages); 
 void free_kpages(vaddr_t addr);   
 paddr_t alloc_user_page(vaddr_t vaddr); 
@@ -600,23 +519,25 @@ void free_user_page(paddr_t paddr);
 
 ##### Inizializzazione e Terminazione
 
-- _coremap_init()_: funzione che inizializza la coremap, allocando la memoria necessaria per gestire tutte le pagine di memoria fisica disponibili. Imposta ogni entry inizialmente come COREMAP_UNTRACKED, indicando che le pagine non sono ancora gestite.
-- _coremap_shutdown()_: funzione responsabile dell'arresto e della pulizia della coremap, liberando la memoria allocata e disattivando la coremap quando il sistema non ne ha più bisogno.
+- _`coremap_init()`_: funzione che inizializza la coremap, allocando la memoria necessaria per gestire tutte le pagine di memoria fisica disponibili. Imposta l'entry_type come `COREMAP_UNTRACKED`, indicando che le pagine non sono ancora gestite, e tutte gli altri elementi della coremap_entry a un valore di default.
+- _`coremap_shutdown()`_: funzione responsabile dell'arresto e della pulizia della coremap, liberando la memoria allocata e disattivando la coremap quando il sistema non ne ha più bisogno.
 
 ##### Allocazione e Deallocazione pagine - Kernel
 
-- _alloc_kpages(unsigned npages)_: funzione che gestisce l'allocazione delle pagine per il kernel. Tenta di allocare _npages_ contigue, restituendo l'indirizzo virtuale del primo blocco. Se non ci sono pagine libere sufficienti, il sistema tenta di "rubare" memoria richiamando la funzione _ram_stealmem()_, fornita di default da os161 in ram.c, la quale ritorna l'indirizzo fisico di un frame che non è stato ancora utilizzato.
-- _free_kpages(vaddr_t addr)_: funzione che libera le pagine allocate al kernel, segnandole come COREMAP_FREED nella coremap, rendendole disponibili per future allocazioni.
+- _`alloc_kpages(unsigned npages)`_: funzione che gestisce l'allocazione delle pagine per il kernel. Tenta di allocare _npages_ contigue, restituendo l'indirizzo virtuale del primo blocco. Se non ci sono pagine libere sufficienti, il sistema tenta di "rubare" memoria richiamando la funzione _ram_stealmem()_, fornita di default da os161 in ram.c, la quale ritorna l'indirizzo fisico di un frame che non è stato ancora utilizzato.
+- _`free_kpages(vaddr_t addr)`_: funzione che libera una serie di pagine allocate al kernel a partire dall'indirizzo che viene passato, segnandole come COREMAP_FREED nella coremap, rendendole disponibili per future allocazioni.
 
 ##### Allocazione e Deallocazione pagine - Processi utente
 
-- _alloc_user_page(vaddr_t vaddr)_: funzione che gestisce l'allocazione delle pagine per i processi utente. Cerca prima di utilizzare pagine libere e, se necessario, sostituisce una pagina esistente usando una strategia di sostituzione FIFO. Se una pagina viene sostituita, la funzione interagisce con lo swapfile per gestire il trasferimento della pagina vittima al disco. Inoltre è fondamentale, dal punto di vista implementativo, identificare il segmento che contiene la pagina selezionata come vittima. Questo passaggio è essenziale per poter marcare come "swapped" l'entry della corretta page table corrispondente all'indirizzo virtuale e per salvare l'offset dello swapfile dove la pagina è stata memorizzata. La ricerca del segmento viene effettuata tramite la funzione
+- _`alloc_user_page(vaddr_t vaddr)`_: funzione che gestisce l'allocazione delle pagine per i processi utente. Cerca prima di utilizzare pagine libere e, se necessario, sostituisce una pagina esistente usando una strategia di sostituzione FIFO. Se una pagina viene sostituita, la funzione interagisce con lo swapfile per gestire il trasferimento della pagina vittima al disco. Inoltre è fondamentale, dal punto di vista implementativo, identificare il segmento che contiene la pagina selezionata come "vittima". Questo passaggio è essenziale per poter marcare come "swapped" l'entry della corretta page table corrispondente all'indirizzo virtuale e per salvare l'offset dello swapfile dove la pagina è stata memorizzata. La ricerca del segmento viene effettuata tramite la funzione
   `ps_t *as_find_segment_coarse(addrspace_t *as, vaddr_t vaddr)` definita in _addrspace.h_.
-- _free_user_page(paddr_t paddr)_: funzione che libera le pagine allocate ai processi utente, rimuovendo la pagina dalla coda di allocazione e segnandola come COREMAP_FREED nella coremap.
+- _`free_user_page(paddr_t paddr)`_: funzione che libera le pagine allocate ai processi utente, rimuovendo la pagina dalla coda di allocazione e segnandola come COREMAP_FREED nella coremap.
 
 ### Swapfile
 
-Lo swapfile è un componente essenziale per estendere la capacità di memoria fisica del sistema, permettendo al sistema operativo di gestire più processi di quanti possano essere contenuti nella memoria fisica disponibile. Quando la memoria RAM è piena, lo swapfile permette di spostare temporaneamente le pagine su disco, liberando memoria per altri processi.
+Lo swapfile è un'area del disco che il sistema operativo utilizza come estensione della memoria fisica del sistema. Quando per esempio la memoria RAM è piena e, ad esempio, serve spazio per nuove pagine, il sistema può spostare (swap out) alcune pagine dalla memoria al disco, all'interno del file di swap (swapfile), liberando così della memoria. Le pagine inserite all'interno dello swapfile possono poi essere recuperate tramite operazioni di swap in. 
+
+La gestione tramite swapfile è efficace poiché permette di estendere la memoria disponibile senza interrompere l’esecuzione dei processi. Internamente, il sistema utilizza una bitmap per tenere traccia degli slot liberi e occupati nello swapfile, così da sapere dove memorizzare o recuperare una pagina.
 
 #### Implementazione
 
@@ -632,17 +553,17 @@ void swap_shutdown(void);
 
 ##### Inizializzazione
 
-- _swap_init()_: funzione che inizializza lo swapfile e la bitmap utile a tracciare lo stato di utilizzo delle pagine nel file di swap.
+- _`swap_init()`_: funzione che inizializza lo swapfile e crea una bitmap utilizzata per tracciare quali slot di swap sono liberi o occupati. La bitmap contiene un bit per ogni pagina che può essere memorizzata nello swapfile, quindi il numero totale di bit corrisponde al numero di page-slot disponibili.
 
 ##### Operazioni di swapping
 
-- _swap_out(paddr_t page_paddr, off_t *ret_offset)_: funzione che scrive una pagina dalla memoria fisica al file di swap. Il parametro _page_paddr_ indica l'indirizzo fisico della pagina da spostare su disco. La funzione restituisce l'offset nel file di swap dove la pagina è stata memorizzata, permettendo di recuperarla in seguito.
-- _swap_in(paddr_t page_paddr, off_t swap_offset)_: funzione che legge una pagina dal file di swap e la ripristina nella memoria fisica. Il parametro _swap_offset_ indica l'offset nel file di swap da cui recuperare la pagina.
+- _`swap_out(paddr_t page_paddr, off_t *ret_offset)`_: funzione che scrive una pagina dalla memoria fisica al file di swap. Il parametro _page_paddr_ indica l'indirizzo fisico della pagina da spostare su disco. La funzione restituisce l'offset nel file di swap dove la pagina è stata memorizzata, permettendo di recuperarla in seguito. 
+- _`swap_in(paddr_t page_paddr, off_t swap_offset)`_: funzione che legge una pagina dal file di swap e la ripristina nella memoria fisica. Il parametro _swap_offset_ indica l'offset nel file di swap da cui recuperare la pagina.
 
 ##### Pulizia e Terminazione
 
-- _swap_free(off_t swap_offset)_: funzione che libera lo spazio nel file di swap associato ad una pagina che non è più necessaria. Il parametro _swap_offset_ specifica l'offset della pagina nel file di swap da liberare.
-- _swap_shutdown()_: funzione che chiude e libera le risorse associate allo swapfile quando il sistema non ne ha più bisogno. Chiude il file di swap e rilascia la memoria utilizzata dalla bitmap.
+- _`swap_free(off_t swap_offset)`_: funzione che libera lo spazio nel file di swap associato ad una pagina che non è più necessaria. Il parametro _swap_offset_ specifica l'offset della pagina nel file di swap da liberare.
+- _`swap_shutdown()`_: funzione che chiude e libera le risorse associate allo swapfile quando il sistema non ne ha più bisogno. Chiude il file di swap e rilascia la memoria utilizzata dalla bitmap.
 
 ### Modifiche ad altri file
 
