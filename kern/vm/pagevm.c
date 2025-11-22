@@ -19,12 +19,13 @@
 #include <kern/errno.h>
 #include "opt-paging.h"
 
-/*
- * Check if we're in a context that can sleep. While most of the
- * operations in pagevm don't in fact sleep, in a real VM system many
- * of them would. In those, assert that sleeping is ok. This helps
- * avoid the situation where syscall-layer code that works ok with
- * pagevm starts blowing up during the VM assignment.
+/**
+ * Mark that the VM subsystem is allowed to sleep in the current
+ *        context.
+ *
+ * Used to coordinate VM operations that may block (e.g., disk I/O
+ * for swap) with other parts of the kernel that assume non-blocking
+ * behaviour.
  */
 
 void pagevm_can_sleep(void)
@@ -38,11 +39,11 @@ void pagevm_can_sleep(void)
 	}
 }
 
-/* Chiamata alla fine del processo di avvio per inizializzare 
- * le strutture dati necessarie per pagevm.
- * 
- * Called at the end of the boot process to initialize 
- * required data structures for pagevm.
+/**
+ * Initialize the demand-paging VM subsystem.
+ *
+ * Called once during kernel startup. Initializes the coremap, swap
+ * subsystem, TLB management and VM statistics.
  */
 void vm_bootstrap(void)
 {
@@ -53,9 +54,11 @@ void vm_bootstrap(void)
 }
 
 
-/* Spegne il sistema VM, rilasciando risorse e stampando statistiche.
- * 
- * Shuts down the VM system, releasing resources and printing statistics.
+/**
+ * Shut down the VM subsystem and print final statistics.
+ *
+ * Invoked during kernel shutdown to release VM resources (coremap,
+ * swapfile) and dump collected statistics.
  */
 void vm_shutdown(void)
 {
@@ -64,9 +67,19 @@ void vm_shutdown(void)
     vmstats_show();
 }
 
-/* 
- * Handles TLB misses. Called when a page is in the page table 
- * but not in the TLB or needs to be loaded from disk.
+/**
+ * Handle a page fault for the current process.
+ *
+ * Resolves translation faults by locating the segment containing
+ * @p faultaddress, allocating a new frame if needed or loading the page
+ * from swap, and finally updating the TLB entry.
+ *
+ * @param faulttype    Type of VM fault (VM_FAULT_READ, VM_FAULT_WRITE,
+ *                     VM_FAULT_READONLY).
+ * @param faultaddress Faulting virtual address.
+ *
+ * @return 0 on success, or an error code on failure (e.g., EFAULT if
+ *         the address does not belong to any segment).
  */
 int vm_fault(int faulttype, vaddr_t faultaddress)
 {
