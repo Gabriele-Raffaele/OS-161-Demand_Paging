@@ -14,7 +14,13 @@
 #include <segment.h>
 
 /**
- * Creates a new segment, with zeroed fields
+ * @brief Creates a new segment.
+ * 
+ * Allocates the necessary memory using kmalloc and zeroes all fields.
+ * Called during the creation of an address space by the functions
+ * as_define_stack() and as_define_region() in addrspace.c.
+ *
+ * @return Pointer to the newly created segment.
  */
 ps_t *seg_create(void) {
 
@@ -45,8 +51,25 @@ ps_t *seg_create(void) {
 }
 
 /**
- * Defines the values of all the fields of a given segments
- * Not used for stack, which has special values
+ * @brief Defines the fields of a segment using parameters from the caller.
+ * 
+ * This function sets the values of the segment structure fields based on the
+ * arguments passed by as_define_region(). It does not set up the page table,
+ * which is handled separately. This function is intended only for code and
+ * data regions, not for the stack.
+ *
+ * @param proc_seg Pointer to the segment to define.
+ * @param seg_size_bytes Size of the segment in bytes.
+ * @param file_offset Offset in the file associated with the segment.
+ * @param base_vaddr Base virtual address of the segment.
+ * @param num_pages Number of pages in the segment.
+ * @param seg_size_words Size of the segment in words.
+ * @param elf_vnode Pointer to the vnode representing the ELF file.
+ * @param read Indicates if the segment is readable (must be true).
+ * @param write Indicates if the segment is writable.
+ * @param execute Indicates if the segment is executable.
+ * 
+ * @return 0 on success.
  */
 int seg_define(ps_t *proc_seg, size_t seg_size_bytes, off_t file_offset, vaddr_t base_vaddr,
                 size_t num_pages, size_t seg_size_words, struct vnode *elf_vnode, char read, char write, char execute) {
@@ -77,7 +100,24 @@ int seg_define(ps_t *proc_seg, size_t seg_size_bytes, off_t file_offset, vaddr_t
 }
 
 /**
- * Defines the values of all the fields for a stack segment
+ * @brief Defines a stack segment and allocates its page table.
+ * 
+ * Similar to seg_define(), but specifically for the stack and invoked by
+ * as_define_stack(). Since the stack does not exist in a file:
+ * - File offset and file size fields are set to 0.
+ * - Number of pages is defined by PAGEVM_STACKPAGES (18 pages).
+ * - Memory size in words is calculated as num_pages * PAGE_SIZE.
+ * - elf_vnode pointer is NULL, as no file loading is needed for the stack.
+ * 
+ * Unlike other segments, seg_prepare() is not called for the stack.
+ * Therefore, the page table is created and initialized directly in this function
+ * via pt_create(), maintaining consistency with the DUMBVM setup.
+ *
+ * @param proc_seg Pointer to the segment to define.
+ * @param base_vaddr Base virtual address of the stack.
+ * @param num_pages Number of pages for the stack segment.
+ *
+ * @return 0 on success, ENOMEM if page table allocation fails.
  */
 int seg_define_stack(ps_t *proc_seg, vaddr_t base_vaddr, size_t num_pages) {
 
@@ -110,8 +150,15 @@ int seg_define_stack(ps_t *proc_seg, vaddr_t base_vaddr, size_t num_pages) {
 }
 
 /**
- * Segment preparation, that is page table creation
- * Invoked only for text and data segments, not for stack
+ * @brief Allocates and initializes the page table for a segment.
+ * 
+ * Used for code and data segments only, and invoked once per segment
+ * inside as_prepare_load(). The page table is created using pt_create()
+ * based on the number of pages and base virtual address of the segment.
+ *
+ * @param proc_seg Pointer to the segment whose page table is to be created.
+ *
+ * @return 0 on success, ENOMEM if page table allocation fails.
  */
 int seg_prepare(ps_t *proc_seg) {
 
@@ -133,7 +180,24 @@ int seg_prepare(ps_t *proc_seg) {
 }
 
 /**
- * Copies a given segment into another one, which is newly created here
+ * @brief Performs a deep copy of a segment into a destination segment.
+ * 
+ * Invoked in _as_copy_, the function follows these steps:
+ * 1. Creates a new segment using seg_create().
+ * 2. Defines the segment structure depending on the type:
+ *    - For code/data segments, calls seg_define().
+ *    - For the stack segment, calls seg_define_stack().
+ * 3. Prepares the page table (via seg_prepare()) only for code and data segments,
+ *    following the initialization pattern used in as_prepare_load().
+ * 
+ * The actual page table contents are copied by the page table module (pt),
+ * ensuring consistent replication of virtual-to-physical mappings.
+ *
+ * @param src Pointer to the source segment to copy.
+ * @param dest Pointer to the destination segment pointer, which will be set
+ *             to point to the newly created copy.
+ *
+ * @return 0 on success, ENOMEM if memory allocation or segment definition fails.
  */
 int seg_copy(ps_t *src, ps_t **dest) {
 
@@ -188,8 +252,16 @@ int seg_copy(ps_t *src, ps_t **dest) {
 }
 
 /**
- * Retrieves physical address of the page to which the given virtual address belongs
- * Sort of wrapper for pt_get_entry, except for some checks
+ * @brief Retrieves the physical address of a memory page for a given virtual address.
+ * 
+ * Invoked by _vm_fault_ after a TLB miss. The function uses pt_get_entry()
+ * from the page table module (_pt_) to find the corresponding entry
+ * and return its physical address.
+ *
+ * @param proc_seg Pointer to the segment containing the page table.
+ * @param vaddr Virtual address that caused the TLB miss.
+ *
+ * @return Physical address corresponding to the given virtual address.
  */
 paddr_t seg_get_paddr(ps_t *proc_seg, vaddr_t vaddr) {
 
@@ -204,8 +276,15 @@ paddr_t seg_get_paddr(ps_t *proc_seg, vaddr_t vaddr) {
 }
 
 /**
- * Inserts a new entry (page virtual address, physical address) to page table.
- * Sort of wrapper for pt_add_entry, except for some checks
+ * @brief Adds a virtual-to-physical address mapping to a segment's page table.
+ * 
+ * Invoked by _vm_fault_ after a TLB miss. Uses pt_add_entry() from the
+ * page table module (_pt_) to insert the (virtual address, physical address)
+ * pair into the segment's page table.
+ *
+ * @param proc_seg Pointer to the segment whose page table will be updated.
+ * @param vaddr Virtual address to map.
+ * @param paddr Physical address corresponding to the virtual address.
  */
 void seg_add_pt_entry(ps_t *proc_seg, vaddr_t vaddr, paddr_t paddr) {
 
@@ -216,10 +295,28 @@ void seg_add_pt_entry(ps_t *proc_seg, vaddr_t vaddr, paddr_t paddr) {
 }
 
 /**
- * Physically loads a new page in memory: it consists in a read operation from ELF file.
- * Invoked only for text and data segment, not stack, and only if page has never been loaded before;
- * in other cases, it is only swapped in, using the proper function seg_swap_in, from the swapfile.
- * No operations on the page table are performed here.
+ * @brief Dynamically loads a page from the executable into memory.
+ * 
+ * Given a segment and a virtual address, this function loads the corresponding
+ * page into a provided physical address if the page is not already resident
+ * or swapped out. It handles first, last, and intermediate pages differently
+ * due to possible offsets and partial page usage.
+ * 
+ * The function computes:
+ * - load_paddr: the physical address where the page should be loaded.
+ * - load_len_bytes: the number of bytes to read from the ELF file.
+ * - elf_offset: offset in the ELF file to start reading from.
+ * 
+ * The memory area for the page is zeroed before reading. The actual reading
+ * is performed via uio_kinit() and VOP_READ(). Page fault statistics are updated
+ * depending on whether the page is zeroed or read from the executable.
+ *
+ * @param proc_seg Pointer to the segment containing the page.
+ * @param vaddr Virtual address of the page to load.
+ * @param paddr Physical address where the page will be loaded.
+ *
+ * @return 0 on success, or an error code if reading from the executable fails
+ *         or is truncated.
  */
 int seg_load_page(ps_t *proc_seg, vaddr_t vaddr, paddr_t paddr) {
 
@@ -388,7 +485,15 @@ int seg_load_page(ps_t *proc_seg, vaddr_t vaddr, paddr_t paddr) {
 }
 
 /**
- * Wrapper for pt_swap_out, except for some checks.
+ * @brief Marks a page of a segment as swapped out.
+ * 
+ * Invoked by the coremap module, specifically by getppage_user().
+ * Internally calls pt_swap_out() from the page table module (_pt_) to update
+ * the segment's page table and record the swap file offset for the given page.
+ *
+ * @param proc_seg Pointer to the segment containing the page.
+ * @param swapfile_offset Offset in the swap file where the page is stored.
+ * @param vaddr Virtual address of the page to mark as swapped out.
  */
 void seg_swap_out(ps_t *proc_seg, off_t swapfile_offset, vaddr_t vaddr) {
 
@@ -399,9 +504,20 @@ void seg_swap_out(ps_t *proc_seg, off_t swapfile_offset, vaddr_t vaddr) {
 }
 
 /**
- * Performs swap in of the page corresponding to the given virtual address, known
- * the physical address where to store it. This operation is performed both at
- * swapfile and at page table layer.
+ * @brief Performs a swap-in operation for a page marked as swapped out.
+ * 
+ * Given a virtual address and a physical frame to hold the page, the function:
+ * 1. Retrieves the swap file offset for the page using pt_get_swap_offset(),
+ *    consulting the segment's page table.
+ * 2. Transfers the page data from the swap file to main memory via swap_in().
+ * 3. Updates the page table using pt_swap_in() to mark the page as resident
+ *    and map the virtual address to the physical address.
+ *
+ * This restores the page in RAM, making it accessible again to the requesting process.
+ *
+ * @param proc_seg Pointer to the segment containing the page.
+ * @param vaddr Virtual address of the page to swap in.
+ * @param paddr Physical address of the frame where the page will be loaded.
  */
 void seg_swap_in(ps_t *proc_seg, vaddr_t vaddr, paddr_t paddr){
 
@@ -424,7 +540,19 @@ void seg_swap_in(ps_t *proc_seg, vaddr_t vaddr, paddr_t paddr){
 }
 
 /**
- * Destroys segment, freeing all associated memory resources
+ * @brief Destroys the given segment, freeing all associated resources.
+ * 
+ * The function performs the following steps:
+ * - Checks that the segment pointer (_proc_seg_) is valid.
+ * - If the segment has a page table, clears its contents using pt_clear_content(),
+ *   freeing any physical or swapped pages associated with the segment.
+ * - Calls pt_destroy() to deallocate the page table structure itself.
+ * - Frees the memory occupied by the segment structure using kfree().
+ * 
+ * This function is called during the destruction of an address space
+ * by as_destroy().
+ *
+ * @param proc_seg Pointer to the segment to destroy.
  */
 void seg_destroy(ps_t *proc_seg){
 
