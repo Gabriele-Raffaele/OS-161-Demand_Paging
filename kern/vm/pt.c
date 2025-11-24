@@ -1,5 +1,5 @@
 /** 
- * Authors: Gabriele Raffaele - 2025
+ * Author: Gabriele Raffaele - 2025
  * Page table handling module
  */
 
@@ -12,7 +12,16 @@
 #include <pt.h>
 
 /**
- * Performs page buffer copy from a page table to another
+ * @brief Copies the page_buffer contents from a source page table to a destination page table.
+ *
+ * This function iterates over all entries in the source page table's
+ * page_buffer and replicates them into the destination page table.
+ * It is used internally by pt_copy() to perform a full duplication
+ * of a page table, including its buffered page metadata.
+ *
+ * @param src Pointer to the source page table.
+ * @param dest Pointer to the destination page table, whose page_buffer
+ *             will be overwritten with the copied contents.
  */
 static void pt_page_buffer_copy(pt_t *src, pt_t *dest) {
     unsigned long i;
@@ -23,7 +32,18 @@ static void pt_page_buffer_copy(pt_t *src, pt_t *dest) {
 }
 
 /**
- * Retrieves entry index, given virtual address
+ * @brief Computes the page table index corresponding to a given virtual address.
+ *
+ * Each entry in the page table represents a page of the segment. The function:
+ * 1. Aligns the virtual address to the page frame.
+ * 2. Computes the index relative to the segment by subtracting the
+ *    segment's base address and dividing by the page size.
+ * 3. Asserts that the resulting index is within the bounds of the page table.
+ *
+ * @param pt Pointer to the page table.
+ * @param vaddr Virtual address to convert.
+ *
+ * @return Index in the page table corresponding to the page containing vaddr.
  */
 static unsigned long pt_get_entry_index(pt_t *pt, vaddr_t vaddr) {
 
@@ -46,7 +66,19 @@ static unsigned long pt_get_entry_index(pt_t *pt, vaddr_t vaddr) {
 
 
 /**
- * Creates a new page table and initializes all its entries to empty
+ * @brief Creates and initializes a new page table for a segment.
+ *
+ * The function:
+ * 1. Allocates a pt_t structure and its page_buffer.
+ * 2. Sets num_pages and base_vaddr.
+ * 3. Initializes all page_buffer entries to PT_EMPTY_ENTRY.
+ *
+ * The resulting table is ready to track resident or swapped pages.
+ *
+ * @param num_pages   Number of pages in the segment.
+ * @param base_address Base virtual address of the segment.
+ *
+ * @return Pointer to the new page table, or NULL on allocation failure.
  */
 pt_t *pt_create(unsigned long num_pages, vaddr_t base_address) {
 
@@ -84,9 +116,21 @@ pt_t *pt_create(unsigned long num_pages, vaddr_t base_address) {
     
     return page_table;
 }
-
 /**
- * Copies a page table into another one
+ * @brief Creates a copy of an existing page table.
+    *
+ * The function performs the following operations:
+ * 1. Validates the input parameters @p src and @p dest.
+ * 2. Allocates and initializes an empty page table via pt_create().
+ * 3. Copies all entries of the source page table into the newly created
+ *    one through pt_page_buffer_copy().
+ * 4. Assigns the resulting page table to @p dest.
+ *
+ *
+ * @param src Pointer to the source page table.
+ * @param dest Output parameter set to the newly created page table.
+ *
+ * @return 0 on success, or ENOMEM if allocation fails.
  */
 int pt_copy(pt_t *src, pt_t **dest){
 
@@ -117,7 +161,19 @@ int pt_copy(pt_t *src, pt_t **dest){
 }
 
 /**
- * Retrieves physical address from virtual address
+ * @brief Retrieves the physical address of a page from a virtual address.
+ *
+ * Returns special constants depending on the page state:
+ * - PT_EMPTY_ENTRY: if the virtual address corresponds to a page neither
+ *   stored in memory nor swapped out.
+ * - PT_SWAPPED_ENTRY: if the virtual address corresponds to a page that
+ *   is currently swapped out.
+ * - Otherwise, returns the physical address of the resident page.
+ *
+ * @param pt Pointer to the page table containing the page.
+ * @param vaddr Virtual address of the page to query.
+ *
+ * @return Physical address of the page, or PT_EMPTY_ENTRY / PT_SWAPPED_ENTRY.
  */
 paddr_t pt_get_entry(pt_t *pt, vaddr_t vaddr) {
 
@@ -152,7 +208,15 @@ paddr_t pt_get_entry(pt_t *pt, vaddr_t vaddr) {
 }
 
 /**
- * Inserts a new entry (virtual page address, physical address) into page table
+ * @brief Inserts a physical address into the page table entry corresponding to a virtual address.
+ *
+ * The physical address must be precomputed and provided by the caller.
+ * The function ensures that the entry is either empty or marked as swapped
+ * before inserting the new physical address.
+ *
+ * @param pt Pointer to the page table to update.
+ * @param vaddr Virtual address whose entry will be updated.
+ * @param paddr Physical address to insert into the page table.
  */
 void pt_add_entry(pt_t *pt, vaddr_t vaddr, paddr_t paddr) {
 
@@ -172,7 +236,17 @@ void pt_add_entry(pt_t *pt, vaddr_t vaddr, paddr_t paddr) {
 }
 
 /**
- * Clears the content of page table, basing on the content of each entry
+ * @brief Clears all resources associated with a page table.
+ *
+ * This function frees all memory and swapfile space linked to the page table.
+ * For each entry in the page_buffer:
+ * - Swapped pages: releases the corresponding swapfile space using swap_free().
+ * - Resident pages: frees the physical memory frame using free_user_page().
+ * - Empty entries: no action is performed.
+ *
+ * Typically called by seg_destroy() when an address space is destroyed.
+ *
+ * @param pt Pointer to the page table to clear.
  */
 void pt_clear_content(pt_t *pt) {
 
@@ -197,8 +271,24 @@ void pt_clear_content(pt_t *pt) {
 }
 
 /**
- * Marks as swapped the entry of the page corresponding to the given
- * virtual address, and saves the swapfile offset of the page in its entry
+ * @brief Marks a page in the page table as swapped out.
+ *
+ * This function updates the page table entry corresponding to the given
+ * virtual address to indicate that the page has been written to the swapfile.
+ * 
+ * Steps performed:
+ * 1. Computes the page table index for vaddr using pt_get_entry_index().
+ * 2. Checks that the page is currently resident in memory:
+ *    - entry is not PT_EMPTY_ENTRY
+ *    - entry is not already marked as PT_SWAPPED_ENTRY
+ * 3. Stores the swapfile offset in the entry combined with PT_SWAPPED_MASK.
+ *
+ * This allows the system to later swap the page back into memory when needed.
+ * Typically called by seg_swap_out().
+ *
+ * @param pt Pointer to the page table.
+ * @param swapfile_offset Offset in the swapfile where the page is stored.
+ * @param vaddr Virtual address of the page to mark as swapped out.
  */
 void pt_swap_out(pt_t *pt, off_t swapfile_offset, vaddr_t vaddr) {
 
@@ -220,15 +310,36 @@ void pt_swap_out(pt_t *pt, off_t swapfile_offset, vaddr_t vaddr) {
 }
 
 /**
- * Dual of pt_swap_out, it is a wrapper of pt_add_entry
+ * @brief Marks a previously swapped-out page as resident in memory.
+ *
+ * This function updates the page table entry for the given virtual address
+ * with the provided physical address, effectively reversing pt_swap_out().
+ * It is implemented as a simple wrapper around pt_add_entry().
+ *
+ * Typically called by seg_swap_in().
+ *
+ * @param pt Pointer to the page table.
+ * @param vaddr Virtual address of the page being swapped in.
+ * @param paddr Physical address where the page is now resident.
  */
 void pt_swap_in(pt_t *pt, vaddr_t vaddr, paddr_t paddr) {
     pt_add_entry(pt, vaddr, paddr);
 }
 
 /**
- * Retrieves swapfile offset from the entry corresponding to the given
- * virtual address
+ * @brief Retrieves the swapfile offset for a page marked as swapped out.
+ *
+ * This function computes the page table index for the given virtual address,
+ * verifies that the page is currently swapped out, and extracts the offset
+ * in the swapfile by masking out PT_SWAPPED_MASK.
+ *
+ * It is typically used during swap-in operations and called by seg_swap_in()
+ * to determine from where in the swapfile to load the page.
+ *
+ * @param pt Pointer to the page table.
+ * @param vaddr Virtual address of the swapped page.
+ *
+ * @return Offset in the swapfile corresponding to the page.
  */
 off_t pt_get_swap_offset(pt_t *pt, vaddr_t vaddr) {
 
@@ -251,7 +362,13 @@ off_t pt_get_swap_offset(pt_t *pt, vaddr_t vaddr) {
 }
 
 /**
- * Destroys the given page table, freeing all memory resources
+ * @brief Releases all memory resources held by a page table.
+ *
+ * This function frees the memory allocated for the page table structure
+ * as well as its internal page_buffer using kfree(). It is typically
+ * called during address space destruction and invoked by seg_destroy().
+ *
+ * @param pt Pointer to the page table to destroy.
  */
 void pt_destroy(pt_t *pt) {
 

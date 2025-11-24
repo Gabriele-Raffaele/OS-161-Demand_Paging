@@ -1,5 +1,5 @@
 /*
- * Authors: Gabriele Raffaele - 2025
+ * Author: Gabriele Raffaele - 2025
  * Page table handling 
  */
 
@@ -32,41 +32,42 @@ typedef struct {
     paddr_t *page_buffer;
 } pt_t;
 
-/**
- * Functions description
- * 
- * PT_create: creates and initializes a new page table.
- * 
- * PT_copy: copies the content of a given page table into a newly created one.
- * 
- * PT_get_entry: retrieves the phyisical address of the page to which the given
- * virtual address belongs.
- * 
- * PT_add_entry: inserts a new entry corresponding to a binding between virtual
- * and physical address given.
- * 
- * PT_clear_content: clears the content of the page table, including side effects
- * on swapfile or physical memory.
- * 
- * PT_swap_out: marks as swapped the entry corresponding to the virtual address given.
- * 
- * PT_swap_in: dual operation of swap out, wrapper of add entry.
- * 
- * PT_get_swap_offset: retrieves the swapfile offset of the page corresponding to
- * the given virtual address.
- *  
- * PT_destroy: destroys page table, freeing all memory resources.
- * 
- */
 
+/**
+ * @brief Creates and initializes a new page table for a segment.
+ */
 pt_t *pt_create(unsigned long num_pages, vaddr_t base_address);
+/**
+ * @brief Creates a copy of an existing page table.
+ */
 int pt_copy(pt_t *src, pt_t **dest);
+/**
+ * @brief Retrieves the physical address of a page from a virtual address.
+ */
 paddr_t pt_get_entry(pt_t *pt, vaddr_t vaddr);
+/**
+ * @brief Inserts a physical address into the page table entry corresponding to a virtual address.
+ */
 void pt_add_entry(pt_t *pt, vaddr_t vaddr, paddr_t paddr);
+/**
+ * @brief Clears all resources associated with a page table.
+ */
 void pt_clear_content(pt_t *pt);
+/**
+ * @brief Marks a page in the page table as swapped out.
+ */
 void pt_swap_out(pt_t *pt, off_t swapfile_offset, vaddr_t vaddr);
+/**
+ * @brief Marks a previously swapped-out page as resident in memory.
+ */
 void pt_swap_in(pt_t *pt, vaddr_t vaddr, paddr_t paddr);
+/**
+ * @brief Retrieves the swapfile offset for a page marked as swapped out.
+ */
 off_t pt_get_swap_offset(pt_t *pt, vaddr_t vaddr);
+/**
+ * @brief Releases all memory resources held by a page table.
+ */
 void pt_destroy(pt_t *pt);
 
 #endif  /* _PT_H_ */

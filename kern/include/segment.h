@@ -40,48 +40,51 @@ typedef struct  {
     pt_t *page_table;
 } ps_t;
 
-/**
- * Functions description
- * 
- * SEG_create: creates a new segment, with zeroed values.
- * 
- * SEG_define: fills all the fields of a newly created segment with proper values.
- * Used only for text and data segment, not stack.
- * 
- * SEG_define_stack: same as segment definition, but with special values for stack
- * It includes the functionalities implemented in segment preparation.
- * 
- * SEG_prepare: creates and initializes page table for a segment. Used only for text
- * and data segment, not stack, after segment definition.
- * 
- * SEG_copy: copies a given segment into another one, which is created inside.
- * 
- * SEG_get_paddr: wrapper for pt_get_entry, except for some checks. 
- * 
- * SEG_add_pt_entry: wrapper for pt_add_entry, except for some checks.
- * 
- * SEG_load_page: physically loads a new page in memory, by reading its content from ELF file.
- * 
- * SEG_swap_out: wrapper for pt_swap_out, except for some checks.
- * 
- * SEG_swap_in: performs both actual and page-table layer swap in, after having computed the
- * page offset in the swapfile.
- * 
- * SEG_destroy: destroys the segment, freeing all memory resources.
- * 
- */
 
+ /**
+ * @brief Creates a new segment.
+ */
 ps_t *seg_create(void);
+/**
+ * @brief Defines the fields of a segment using parameters from the caller.
+ */
 int seg_define(ps_t *proc_seg, size_t seg_size_bytes, off_t file_offset, vaddr_t base_vaddr,
                 size_t num_pages, size_t seg_size_words, struct vnode *elf_vnode, char read, char write, char execute);
+/**
+ * @brief Defines a stack segment and allocates its page table.
+ */
 int seg_define_stack(ps_t *proc_seg, vaddr_t base_vaddr, size_t num_pages);
+/**
+ * @brief Allocates and initializes the page table for a segment.
+ */
 int seg_prepare(ps_t *proc_seg);
+/**
+ * @brief Performs a deep copy of a segment into a destination segment.
+ */
 int seg_copy(ps_t *src, ps_t **dest);
+/**
+ * @brief Retrieves the physical address of a memory page for a given virtual address.
+ */
 paddr_t seg_get_paddr(ps_t *proc_seg, vaddr_t vaddr);
+/**
+ * @brief Adds a virtual-to-physical address mapping to a segment's page table.
+ */
 void seg_add_pt_entry(ps_t *proc_seg, vaddr_t vaddr, paddr_t paddr);
+/**
+ * @brief Dynamically loads a page from the executable into memory.
+ */
 int seg_load_page(ps_t *proc_seg, vaddr_t vaddr, paddr_t paddr);
+/**
+ * @brief Marks a page of a segment as swapped out.
+ */
 void seg_swap_out(ps_t *proc_seg, off_t swapfile_offset, vaddr_t vaddr);
+/**
+ * @brief Performs a swap-in operation for a page marked as swapped out.
+ */
 void seg_swap_in(ps_t *proc_seg, vaddr_t vaddr, paddr_t paddr);
+/**
+ * @brief Destroys the given segment, freeing all associated resources.
+ */
 void seg_destroy(ps_t *proc_seg);
 
 #endif  /* _SEGMENT_H_ */
