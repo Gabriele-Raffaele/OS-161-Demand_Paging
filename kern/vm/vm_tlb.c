@@ -15,8 +15,14 @@
 static unsigned int current_victim;
 
 /**
- * Round-robin replacement algorithm execution: current victim is
- * selected, and algorithm parameter is modified
+ * @brief Implements round-robin replacement policy for the TLB.
+ *
+ * Returns the index of the current TLB victim entry, which will be
+ * overwritten on a TLB miss. After returning the index, the function
+ * updates the current victim pointer by incrementing it modulo NUM_TLB,
+ * cycling through all TLB entries.
+ *
+ * @return Index of the TLB entry selected as victim.
  */
 static unsigned int vm_tlb_get_victim_round_robin() {
 
@@ -29,7 +35,13 @@ static unsigned int vm_tlb_get_victim_round_robin() {
 }
 
 /**
- * Invalidates all TLB entries
+ * @brief Invalidates all entries in the TLB.
+ *
+ * This function iterates over the entire TLB and writes invalid entries
+ * using predefined masks from mips/tlb.h. It ensures that no stale
+ * virtual-to-physical mappings remain from previous address spaces.
+ *
+ * Typically called by as_activate at process start and during context switches.
  */
 void vm_tlb_invalidate_entries() {
     unsigned long i;
@@ -40,14 +52,28 @@ void vm_tlb_invalidate_entries() {
 }
 
 /**
- * Initializes (or resets) replacement algorithm parameter
+ * @brief Resets the current victim index used by the TLB round-robin replacement algorithm.
+ *
+ * This function sets the victim pointer to 0, initializing the TLB replacement
+ * policy at system bootstrap.
+ *
+ * Typically called by vm_bootstrap() during OS initialization.
  */
 void vm_tlb_reset_current_victim() {
     current_victim = 0;
 }
 
 /**
- * Retrieves current victim without replacing it
+ * @brief Reads the content of the current TLB victim entry.
+ *
+ * This function retrieves the TLB entry at the index indicated by the
+ * current victim pointer using tlb_read, and combines the high and low
+ * parts into a single 64-bit value.
+ *
+ * It is used primarily for statistical checks to determine whether the
+ * current victim entry is valid after a TLB miss.
+ *
+ * @return 64-bit value representing the content of the victim TLB entry.
  */
 uint64_t vm_tlb_peek_victim() {
     uint64_t victim_content = 0;
@@ -62,8 +88,18 @@ uint64_t vm_tlb_peek_victim() {
 }
 
 /**
- * Writes a TLB entry to the victim position and advances.
- * Dirty bit is used to mark the entry as writable page.
+ * @brief Writes a virtual-to-physical mapping into the TLB.
+ *
+ * This function writes the (vaddr, paddr) pair into the TLB entry selected
+ * by the current victim, using the round-robin replacement policy implemented
+ * by vm_tlb_get_victim_round_robin(). If the page is writable (dirty = 1),
+ * the TLB entry's dirty bit is set to indicate write permission in OS/161.
+ *
+ * Typically invoked after a TLB miss when no other errors occur.
+ *
+ * @param vaddr Virtual address to map.
+ * @param paddr Physical address corresponding to vaddr.
+ * @param dirty Non-zero if the page is writable; zero otherwise.
  */
 void vm_tlb_write(vaddr_t vaddr, paddr_t paddr, unsigned char dirty) {
 
@@ -83,9 +119,8 @@ void vm_tlb_write(vaddr_t vaddr, paddr_t paddr, unsigned char dirty) {
     tlb_write(entry_hi, entry_lo, index);
 }
 
-/* Gestisce le richieste di tlb shutdown, che non sono utilizzate in questa implementazione.
- * 
- * Handles TLB shootdown requests, which are not used in this implementation.
+/** 
+ * @brief Handles TLB shootdown requests, which are not used in this implementation.
  */
 void vm_tlbshootdown(const struct tlbshootdown *ts)
 {
