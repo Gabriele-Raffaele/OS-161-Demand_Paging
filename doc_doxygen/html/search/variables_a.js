@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['total_5fram_5fframes_0',['total_ram_frames',['../coremap_8c.html#a556223aa7b75aeb339cc5b76b25c8c1f',1,'coremap.c']]]
+  ['refs_0',['refs',['../structpagerefpage.html#aad62c6f18271e7ff0f14ddb1b5b4c2c5',1,'pagerefpage']]]
 ];

@@ -97,33 +97,37 @@ $(function(){initNavTree('segment_8c.html','',''); });
 <code>#include &lt;kern/errno.h&gt;</code><br />
 <code>#include &lt;uio.h&gt;</code><br />
 <code>#include &lt;vnode.h&gt;</code><br />
-<code>#include &lt;swapfile.h&gt;</code><br />
-<code>#include &lt;vmstats.h&gt;</code><br />
-<code>#include &lt;segment.h&gt;</code><br />
+<code>#include &lt;<a class="el" href="swapfile_8h_source.html">swapfile.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="vmstats_8h_source.html">vmstats.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="segment_8h_source.html">segment.h</a>&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for segment.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="segment_8c__incl.png" border="0" usemap="#akern_2vm_2segment_8c" loading="lazy" alt=""/></div>
 <map name="akern_2vm_2segment_8c" id="akern_2vm_2segment_8c">
-<area shape="rect" title=" " alt="" coords="310,5,443,31"/>
-<area shape="rect" title=" " alt="" coords="5,79,70,105"/>
-<area shape="poly" title=" " alt="" coords="312,34,85,81,84,76,310,29"/>
-<area shape="rect" title=" " alt="" coords="94,79,139,105"/>
-<area shape="poly" title=" " alt="" coords="327,34,155,81,153,76,326,29"/>
-<area shape="rect" title=" " alt="" coords="163,79,213,105"/>
-<area shape="poly" title=" " alt="" coords="345,34,229,78,227,73,343,29"/>
-<area shape="rect" title=" " alt="" coords="238,79,328,105"/>
-<area shape="poly" title=" " alt="" coords="362,34,312,72,309,67,359,29"/>
-<area shape="rect" title=" " alt="" coords="352,79,401,105"/>
-<area shape="poly" title=" " alt="" coords="379,31,379,63,374,63,374,31"/>
-<area shape="rect" title=" " alt="" coords="425,79,492,105"/>
-<area shape="poly" title=" " alt="" coords="392,30,435,67,432,71,388,34"/>
-<area shape="rect" title=" " alt="" coords="516,79,596,105"/>
-<area shape="poly" title=" " alt="" coords="408,29,512,70,510,75,406,34"/>
-<area shape="rect" title=" " alt="" coords="620,79,700,105"/>
-<area shape="poly" title=" " alt="" coords="425,29,606,74,605,79,424,34"/>
-<area shape="rect" title=" " alt="" coords="724,79,807,105"/>
-<area shape="poly" title=" " alt="" coords="444,28,710,76,709,81,443,33"/>
+<area shape="rect" title=" " alt="" coords="239,5,372,31"/>
+<area shape="rect" title=" " alt="" coords="604,226,668,252"/>
+<area shape="poly" title=" " alt="" coords="238,26,174,33,106,43,48,59,27,69,13,81,8,92,13,103,29,119,52,133,114,159,191,181,277,198,453,221,589,233,588,238,452,227,277,203,190,186,112,164,50,138,26,123,9,106,3,92,9,77,24,65,46,54,105,38,173,27,238,21"/>
+<area shape="rect" title=" " alt="" coords="23,79,68,105"/>
+<area shape="poly" title=" " alt="" coords="257,34,84,81,82,76,255,29"/>
+<area shape="rect" title=" " alt="" coords="92,79,143,105"/>
+<area shape="poly" title=" " alt="" coords="274,34,158,78,156,73,273,29"/>
+<area shape="rect" title=" " alt="" coords="167,79,257,105"/>
+<area shape="poly" title=" " alt="" coords="291,34,241,72,238,67,288,29"/>
+<area shape="rect" title=" " alt="" coords="281,79,330,105"/>
+<area shape="poly" title=" " alt="" coords="308,31,308,63,303,63,303,31"/>
+<area shape="rect" title=" " alt="" coords="354,79,422,105"/>
+<area shape="poly" title=" " alt="" coords="321,30,364,67,361,71,318,34"/>
+<area shape="rect" href="swapfile_8h.html" title=" " alt="" coords="445,79,526,105"/>
+<area shape="poly" title=" " alt="" coords="337,29,442,70,440,75,335,34"/>
+<area shape="rect" href="vmstats_8h.html" title=" " alt="" coords="550,79,629,105"/>
+<area shape="poly" title=" " alt="" coords="354,29,535,74,534,79,353,34"/>
+<area shape="rect" href="segment_8h.html" title=" " alt="" coords="654,79,736,105"/>
+<area shape="poly" title=" " alt="" coords="373,28,639,76,638,81,372,33"/>
+<area shape="poly" title=" " alt="" coords="689,106,664,154,645,212,640,211,659,152,685,104"/>
+<area shape="rect" href="pt_8h.html" title=" " alt="" coords="673,153,716,178"/>
+<area shape="poly" title=" " alt="" coords="697,105,697,137,692,137,692,105"/>
+<area shape="poly" title=" " alt="" coords="687,180,658,216,653,213,683,177"/>
 </map>
 </div>
 </div>
@@ -131,17 +135,28 @@ Include dependency graph for segment.c:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a76d35656fe7ae7594426849cb1d9228d" id="r_a76d35656fe7ae7594426849cb1d9228d"><td class="memItemLeft" align="right" valign="top">ps_t *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a76d35656fe7ae7594426849cb1d9228d">seg_create</a> (void)</td></tr>
-<tr class="memitem:ad4b79ef1b6f596dbcbcce0d3a01e21df" id="r_ad4b79ef1b6f596dbcbcce0d3a01e21df"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad4b79ef1b6f596dbcbcce0d3a01e21df">seg_define</a> (ps_t *proc_seg, size_t seg_size_bytes, off_t file_offset, vaddr_t base_vaddr, size_t num_pages, size_t seg_size_words, struct vnode *elf_vnode, char read, char write, char execute)</td></tr>
-<tr class="memitem:af937af1fcc98521e39ae52004c676f44" id="r_af937af1fcc98521e39ae52004c676f44"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af937af1fcc98521e39ae52004c676f44">seg_define_stack</a> (ps_t *proc_seg, vaddr_t base_vaddr, size_t num_pages)</td></tr>
-<tr class="memitem:aa77a15ca58c255c01474d54a8c1a6738" id="r_aa77a15ca58c255c01474d54a8c1a6738"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa77a15ca58c255c01474d54a8c1a6738">seg_prepare</a> (ps_t *proc_seg)</td></tr>
-<tr class="memitem:a0839619eeb1ad182b7ad8fa857807c7b" id="r_a0839619eeb1ad182b7ad8fa857807c7b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0839619eeb1ad182b7ad8fa857807c7b">seg_copy</a> (ps_t *src, ps_t **dest)</td></tr>
-<tr class="memitem:a116fbd9abf7940694c4a5e653574cff0" id="r_a116fbd9abf7940694c4a5e653574cff0"><td class="memItemLeft" align="right" valign="top">paddr_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a116fbd9abf7940694c4a5e653574cff0">seg_get_paddr</a> (ps_t *proc_seg, vaddr_t vaddr)</td></tr>
-<tr class="memitem:a35ae7faafe04077935329ca737473ded" id="r_a35ae7faafe04077935329ca737473ded"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a35ae7faafe04077935329ca737473ded">seg_add_pt_entry</a> (ps_t *proc_seg, vaddr_t vaddr, paddr_t paddr)</td></tr>
-<tr class="memitem:a3f88b71380e64ee6dad1595e8d6598ba" id="r_a3f88b71380e64ee6dad1595e8d6598ba"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3f88b71380e64ee6dad1595e8d6598ba">seg_load_page</a> (ps_t *proc_seg, vaddr_t vaddr, paddr_t paddr)</td></tr>
-<tr class="memitem:af1d394fbb006295e18d7d083357930ba" id="r_af1d394fbb006295e18d7d083357930ba"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af1d394fbb006295e18d7d083357930ba">seg_swap_out</a> (ps_t *proc_seg, off_t swapfile_offset, vaddr_t vaddr)</td></tr>
-<tr class="memitem:afcd3faf1422363142f9b94664629889d" id="r_afcd3faf1422363142f9b94664629889d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afcd3faf1422363142f9b94664629889d">seg_swap_in</a> (ps_t *proc_seg, vaddr_t vaddr, paddr_t paddr)</td></tr>
-<tr class="memitem:a0ace4264a97a30146480814b9bc5da5a" id="r_a0ace4264a97a30146480814b9bc5da5a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0ace4264a97a30146480814b9bc5da5a">seg_destroy</a> (ps_t *proc_seg)</td></tr>
+<tr class="memitem:a76d35656fe7ae7594426849cb1d9228d" id="r_a76d35656fe7ae7594426849cb1d9228d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structps__t.html">ps_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a76d35656fe7ae7594426849cb1d9228d">seg_create</a> (void)</td></tr>
+<tr class="memdesc:a76d35656fe7ae7594426849cb1d9228d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a new segment.  <br /></td></tr>
+<tr class="memitem:ad4b79ef1b6f596dbcbcce0d3a01e21df" id="r_ad4b79ef1b6f596dbcbcce0d3a01e21df"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad4b79ef1b6f596dbcbcce0d3a01e21df">seg_define</a> (<a class="el" href="structps__t.html">ps_t</a> *proc_seg, size_t seg_size_bytes, off_t file_offset, vaddr_t base_vaddr, size_t num_pages, size_t seg_size_words, struct vnode *elf_vnode, char read, char write, char execute)</td></tr>
+<tr class="memdesc:ad4b79ef1b6f596dbcbcce0d3a01e21df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines the fields of a segment using parameters from the caller.  <br /></td></tr>
+<tr class="memitem:af937af1fcc98521e39ae52004c676f44" id="r_af937af1fcc98521e39ae52004c676f44"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af937af1fcc98521e39ae52004c676f44">seg_define_stack</a> (<a class="el" href="structps__t.html">ps_t</a> *proc_seg, vaddr_t base_vaddr, size_t num_pages)</td></tr>
+<tr class="memdesc:af937af1fcc98521e39ae52004c676f44"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines a stack segment and allocates its page table.  <br /></td></tr>
+<tr class="memitem:aa77a15ca58c255c01474d54a8c1a6738" id="r_aa77a15ca58c255c01474d54a8c1a6738"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa77a15ca58c255c01474d54a8c1a6738">seg_prepare</a> (<a class="el" href="structps__t.html">ps_t</a> *proc_seg)</td></tr>
+<tr class="memdesc:aa77a15ca58c255c01474d54a8c1a6738"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates and initializes the page table for a segment.  <br /></td></tr>
+<tr class="memitem:a0839619eeb1ad182b7ad8fa857807c7b" id="r_a0839619eeb1ad182b7ad8fa857807c7b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0839619eeb1ad182b7ad8fa857807c7b">seg_copy</a> (<a class="el" href="structps__t.html">ps_t</a> *src, <a class="el" href="structps__t.html">ps_t</a> **dest)</td></tr>
+<tr class="memdesc:a0839619eeb1ad182b7ad8fa857807c7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs a deep copy of a segment into a destination segment.  <br /></td></tr>
+<tr class="memitem:a116fbd9abf7940694c4a5e653574cff0" id="r_a116fbd9abf7940694c4a5e653574cff0"><td class="memItemLeft" align="right" valign="top">paddr_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a116fbd9abf7940694c4a5e653574cff0">seg_get_paddr</a> (<a class="el" href="structps__t.html">ps_t</a> *proc_seg, vaddr_t vaddr)</td></tr>
+<tr class="memdesc:a116fbd9abf7940694c4a5e653574cff0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieves the physical address of a memory page for a given virtual address.  <br /></td></tr>
+<tr class="memitem:a35ae7faafe04077935329ca737473ded" id="r_a35ae7faafe04077935329ca737473ded"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a35ae7faafe04077935329ca737473ded">seg_add_pt_entry</a> (<a class="el" href="structps__t.html">ps_t</a> *proc_seg, vaddr_t vaddr, paddr_t paddr)</td></tr>
+<tr class="memdesc:a35ae7faafe04077935329ca737473ded"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a virtual-to-physical address mapping to a segment's page table.  <br /></td></tr>
+<tr class="memitem:a3f88b71380e64ee6dad1595e8d6598ba" id="r_a3f88b71380e64ee6dad1595e8d6598ba"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3f88b71380e64ee6dad1595e8d6598ba">seg_load_page</a> (<a class="el" href="structps__t.html">ps_t</a> *proc_seg, vaddr_t vaddr, paddr_t paddr)</td></tr>
+<tr class="memdesc:a3f88b71380e64ee6dad1595e8d6598ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dynamically loads a page from the executable into memory.  <br /></td></tr>
+<tr class="memitem:af1d394fbb006295e18d7d083357930ba" id="r_af1d394fbb006295e18d7d083357930ba"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af1d394fbb006295e18d7d083357930ba">seg_swap_out</a> (<a class="el" href="structps__t.html">ps_t</a> *proc_seg, off_t swapfile_offset, vaddr_t vaddr)</td></tr>
+<tr class="memdesc:af1d394fbb006295e18d7d083357930ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks a page of a segment as swapped out.  <br /></td></tr>
+<tr class="memitem:afcd3faf1422363142f9b94664629889d" id="r_afcd3faf1422363142f9b94664629889d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afcd3faf1422363142f9b94664629889d">seg_swap_in</a> (<a class="el" href="structps__t.html">ps_t</a> *proc_seg, vaddr_t vaddr, paddr_t paddr)</td></tr>
+<tr class="memdesc:afcd3faf1422363142f9b94664629889d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs a swap-in operation for a page marked as swapped out.  <br /></td></tr>
+<tr class="memitem:a0ace4264a97a30146480814b9bc5da5a" id="r_a0ace4264a97a30146480814b9bc5da5a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0ace4264a97a30146480814b9bc5da5a">seg_destroy</a> (<a class="el" href="structps__t.html">ps_t</a> *proc_seg)</td></tr>
+<tr class="memdesc:a0ace4264a97a30146480814b9bc5da5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys the given segment, freeing all associated resources.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a35ae7faafe04077935329ca737473ded" name="a35ae7faafe04077935329ca737473ded"></a>
@@ -153,7 +168,7 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname">void seg_add_pt_entry </td>
           <td>(</td>
-          <td class="paramtype">ps_t *</td>          <td class="paramname"><span class="paramname"><em>proc_seg</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structps__t.html">ps_t</a> *</td>          <td class="paramname"><span class="paramname"><em>proc_seg</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -167,28 +182,39 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Inserts a new entry (page virtual address, physical address) to page table. Sort of wrapper for pt_add_entry, except for some checks </p>
 
-<p class="definition">Definition at line <a class="el" href="segment_8c_source.html#l00210">210</a> of file <a class="el" href="segment_8c_source.html">segment.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  210</span>                                                                    {</div>
-<div class="line"><span class="lineno">  211</span> </div>
-<div class="line"><span class="lineno">  212</span>    KASSERT(proc_seg != NULL);</div>
-<div class="line"><span class="lineno">  213</span>    KASSERT(proc_seg-&gt;page_table != NULL);</div>
-<div class="line"><span class="lineno">  214</span> </div>
-<div class="line"><span class="lineno">  215</span>    <a class="code hl_function" href="pt_8c.html#ac51437edc2eb39f0f6e9164edf9a9696">pt_add_entry</a>(proc_seg-&gt;page_table, vaddr, paddr);</div>
-<div class="line"><span class="lineno">  216</span>}</div>
-<div class="ttc" id="apt_8c_html_ac51437edc2eb39f0f6e9164edf9a9696"><div class="ttname"><a href="pt_8c.html#ac51437edc2eb39f0f6e9164edf9a9696">pt_add_entry</a></div><div class="ttdeci">void pt_add_entry(pt_t *pt, vaddr_t vaddr, paddr_t paddr)</div><div class="ttdef"><b>Definition</b> <a href="pt_8c_source.html#l00157">pt.c:157</a></div></div>
+<p>Adds a virtual-to-physical address mapping to a segment's page table. </p>
+<p>Invoked by <em>vm_fault</em> after a TLB miss. Uses <a class="el" href="pt_8c.html#ac51437edc2eb39f0f6e9164edf9a9696" title="Inserts a physical address into the page table entry corresponding to a virtual address.">pt_add_entry()</a> from the page table module (<em>pt</em>) to insert the (virtual address, physical address) pair into the segment's page table.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">proc_seg</td><td>Pointer to the segment whose page table will be updated. </td></tr>
+    <tr><td class="paramname">vaddr</td><td>Virtual address to map. </td></tr>
+    <tr><td class="paramname">paddr</td><td>Physical address corresponding to the virtual address. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="segment_8c_source.html#l00289">289</a> of file <a class="el" href="segment_8c_source.html">segment.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  289</span>                                                                    {</div>
+<div class="line"><span class="lineno">  290</span> </div>
+<div class="line"><span class="lineno">  291</span>    KASSERT(proc_seg != NULL);</div>
+<div class="line"><span class="lineno">  292</span>    KASSERT(proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a518205ff88cb6892ce90a6f5ee393ee2">page_table</a> != NULL);</div>
+<div class="line"><span class="lineno">  293</span> </div>
+<div class="line"><span class="lineno">  294</span>    <a class="code hl_function" href="pt_8c.html#ac51437edc2eb39f0f6e9164edf9a9696">pt_add_entry</a>(proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a518205ff88cb6892ce90a6f5ee393ee2">page_table</a>, vaddr, paddr);</div>
+<div class="line"><span class="lineno">  295</span>}</div>
+<div class="ttc" id="apt_8c_html_ac51437edc2eb39f0f6e9164edf9a9696"><div class="ttname"><a href="pt_8c.html#ac51437edc2eb39f0f6e9164edf9a9696">pt_add_entry</a></div><div class="ttdeci">void pt_add_entry(pt_t *pt, vaddr_t vaddr, paddr_t paddr)</div><div class="ttdoc">Inserts a physical address into the page table entry corresponding to a virtual address.</div><div class="ttdef"><b>Definition</b> <a href="pt_8c_source.html#l00221">pt.c:221</a></div></div>
+<div class="ttc" id="astructps__t_html_a518205ff88cb6892ce90a6f5ee393ee2"><div class="ttname"><a href="structps__t.html#a518205ff88cb6892ce90a6f5ee393ee2">ps_t::page_table</a></div><div class="ttdeci">pt_t * page_table</div><div class="ttdef"><b>Definition</b> <a href="segment_8h_source.html#l00040">segment.h:40</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="pt_8c_source.html#l00157">pt_add_entry()</a>.</p>
+<p class="reference">References <a class="el" href="segment_8h_source.html#l00040">ps_t::page_table</a>, and <a class="el" href="pt_8c_source.html#l00221">pt_add_entry()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="segment_8c_a35ae7faafe04077935329ca737473ded_cgraph.png" border="0" usemap="#asegment_8c_a35ae7faafe04077935329ca737473ded_cgraph" loading="lazy" alt=""/></div>
 <map name="asegment_8c_a35ae7faafe04077935329ca737473ded_cgraph" id="asegment_8c_a35ae7faafe04077935329ca737473ded_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,130,31"/>
-<area shape="rect" href="pt_8c.html#ac51437edc2eb39f0f6e9164edf9a9696" title=" " alt="" coords="178,5,274,31"/>
+<area shape="rect" title="Adds a virtual&#45;to&#45;physical address mapping to a segment&#39;s page table." alt="" coords="5,5,130,31"/>
+<area shape="rect" href="pt_8c.html#ac51437edc2eb39f0f6e9164edf9a9696" title="Inserts a physical address into the page table entry corresponding to a virtual address." alt="" coords="178,5,274,31"/>
 <area shape="poly" title=" " alt="" coords="130,16,162,16,162,21,130,21"/>
-<area shape="rect" href="pt_8c.html#a2737376ccdeaaf8b57b69fb5e4186cd5" title=" " alt="" coords="322,5,453,31"/>
+<area shape="rect" href="pt_8c.html#a2737376ccdeaaf8b57b69fb5e4186cd5" title="Computes the page table index corresponding to a given virtual address." alt="" coords="322,5,453,31"/>
 <area shape="poly" title=" " alt="" coords="274,16,307,16,307,21,274,21"/>
 </map>
 </div>
@@ -197,7 +223,7 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="segment_8c_a35ae7faafe04077935329ca737473ded_icgraph.png" border="0" usemap="#asegment_8c_a35ae7faafe04077935329ca737473ded_icgraph" loading="lazy" alt=""/></div>
 <map name="asegment_8c_a35ae7faafe04077935329ca737473ded_icgraph" id="asegment_8c_a35ae7faafe04077935329ca737473ded_icgraph">
-<area shape="rect" title=" " alt="" coords="125,5,249,31"/>
+<area shape="rect" title="Adds a virtual&#45;to&#45;physical address mapping to a segment&#39;s page table." alt="" coords="125,5,249,31"/>
 <area shape="rect" href="pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606" title=" " alt="" coords="5,5,77,31"/>
 <area shape="poly" title=" " alt="" coords="109,21,77,21,77,16,109,16"/>
 </map>
@@ -214,88 +240,118 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">int seg_copy </td>
           <td>(</td>
-          <td class="paramtype">ps_t *</td>          <td class="paramname"><span class="paramname"><em>src</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structps__t.html">ps_t</a> *</td>          <td class="paramname"><span class="paramname"><em>src</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">ps_t **</td>          <td class="paramname"><span class="paramname"><em>dest</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="structps__t.html">ps_t</a> **</td>          <td class="paramname"><span class="paramname"><em>dest</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Copies a given segment into another one, which is newly created here </p>
 
-<p class="definition">Definition at line <a class="el" href="segment_8c_source.html#l00138">138</a> of file <a class="el" href="segment_8c_source.html">segment.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  138</span>                                     {</div>
-<div class="line"><span class="lineno">  139</span> </div>
-<div class="line"><span class="lineno">  140</span>    ps_t *new_seg;</div>
-<div class="line"><span class="lineno">  141</span>    <span class="keywordtype">int</span> seg_define_result;</div>
-<div class="line"><span class="lineno">  142</span>    <span class="keywordtype">char</span> writable, executable;</div>
-<div class="line"><span class="lineno">  143</span> </div>
-<div class="line"><span class="lineno">  144</span>    KASSERT(dest != NULL);</div>
-<div class="line"><span class="lineno">  145</span>    KASSERT(src != NULL);</div>
-<div class="line"><span class="lineno">  146</span>    KASSERT(src-&gt;page_table != NULL);</div>
-<div class="line"><span class="lineno">  147</span>    KASSERT(src-&gt;permissions == PAGE_STACK || src-&gt;elf_vnode != NULL);  <span class="comment">/* vnode pointer NULL is allowed only for stack */</span></div>
-<div class="line"><span class="lineno">  148</span> </div>
-<div class="line"><span class="lineno">  149</span>    <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">  150</span><span class="comment">     * Segment creation</span></div>
-<div class="line"><span class="lineno">  151</span><span class="comment">     */</span></div>
-<div class="line"><span class="lineno">  152</span>    new_seg = <a class="code hl_function" href="#a76d35656fe7ae7594426849cb1d9228d">seg_create</a>();</div>
-<div class="line"><span class="lineno">  153</span> </div>
-<div class="line"><span class="lineno">  154</span>    <span class="keywordflow">if</span> (new_seg == NULL) {</div>
-<div class="line"><span class="lineno">  155</span>        <span class="keywordflow">return</span> ENOMEM;</div>
-<div class="line"><span class="lineno">  156</span>    }</div>
-<div class="line"><span class="lineno">  157</span> </div>
-<div class="line"><span class="lineno">  158</span>    <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">  159</span><span class="comment">     * Segment definition: discrimination between stack and other segments</span></div>
-<div class="line"><span class="lineno">  160</span><span class="comment">     */</span></div>
-<div class="line"><span class="lineno">  161</span>    <span class="keywordflow">if</span> (src-&gt;permissions != PAGE_STACK) {</div>
-<div class="line"><span class="lineno">  162</span>        writable = (src-&gt;permissions == PAGE_RW) ? 1 : 0;</div>
-<div class="line"><span class="lineno">  163</span>        executable = (src-&gt;permissions == PAGE_EXE) ? 1 : 0;</div>
-<div class="line"><span class="lineno">  164</span>        seg_define_result = <a class="code hl_function" href="#ad4b79ef1b6f596dbcbcce0d3a01e21df">seg_define</a>(</div>
-<div class="line"><span class="lineno">  165</span>            new_seg, src-&gt;seg_size_bytes, src-&gt;file_offset, src-&gt;base_vaddr, </div>
-<div class="line"><span class="lineno">  166</span>            src-&gt;num_pages, src-&gt;seg_size_words, src-&gt;elf_vnode, 1, writable, executable</div>
-<div class="line"><span class="lineno">  167</span>        );</div>
-<div class="line"><span class="lineno">  168</span>    }</div>
-<div class="line"><span class="lineno">  169</span>    <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  170</span>        seg_define_result = <a class="code hl_function" href="#af937af1fcc98521e39ae52004c676f44">seg_define_stack</a>(new_seg, src-&gt;base_vaddr, src-&gt;num_pages);</div>
-<div class="line"><span class="lineno">  171</span>    }</div>
-<div class="line"><span class="lineno">  172</span> </div>
-<div class="line"><span class="lineno">  173</span>    <span class="keywordflow">if</span> (seg_define_result) {</div>
-<div class="line"><span class="lineno">  174</span>        <span class="keywordflow">return</span> ENOMEM;</div>
-<div class="line"><span class="lineno">  175</span>    }</div>
-<div class="line"><span class="lineno">  176</span> </div>
-<div class="line"><span class="lineno">  177</span>    <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">  178</span><span class="comment">     * Segment preparation (page table creation) for text and data segment</span></div>
-<div class="line"><span class="lineno">  179</span><span class="comment">     * Similar to the pattern used in address space definition and preparation</span></div>
-<div class="line"><span class="lineno">  180</span><span class="comment">     */</span></div>
-<div class="line"><span class="lineno">  181</span>    <span class="keywordflow">if</span> (src-&gt;permissions != PAGE_STACK) {</div>
-<div class="line"><span class="lineno">  182</span>        <a class="code hl_function" href="#aa77a15ca58c255c01474d54a8c1a6738">seg_prepare</a>(new_seg);</div>
-<div class="line"><span class="lineno">  183</span>    }</div>
-<div class="line"><span class="lineno">  184</span>    </div>
-<div class="line"><span class="lineno">  185</span>    *dest = new_seg;</div>
-<div class="line"><span class="lineno">  186</span> </div>
-<div class="line"><span class="lineno">  187</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  188</span>}</div>
-<div class="ttc" id="asegment_8c_html_a76d35656fe7ae7594426849cb1d9228d"><div class="ttname"><a href="#a76d35656fe7ae7594426849cb1d9228d">seg_create</a></div><div class="ttdeci">ps_t * seg_create(void)</div><div class="ttdef"><b>Definition</b> <a href="segment_8c_source.html#l00019">segment.c:19</a></div></div>
-<div class="ttc" id="asegment_8c_html_aa77a15ca58c255c01474d54a8c1a6738"><div class="ttname"><a href="#aa77a15ca58c255c01474d54a8c1a6738">seg_prepare</a></div><div class="ttdeci">int seg_prepare(ps_t *proc_seg)</div><div class="ttdef"><b>Definition</b> <a href="segment_8c_source.html#l00116">segment.c:116</a></div></div>
-<div class="ttc" id="asegment_8c_html_ad4b79ef1b6f596dbcbcce0d3a01e21df"><div class="ttname"><a href="#ad4b79ef1b6f596dbcbcce0d3a01e21df">seg_define</a></div><div class="ttdeci">int seg_define(ps_t *proc_seg, size_t seg_size_bytes, off_t file_offset, vaddr_t base_vaddr, size_t num_pages, size_t seg_size_words, struct vnode *elf_vnode, char read, char write, char execute)</div><div class="ttdef"><b>Definition</b> <a href="segment_8c_source.html#l00051">segment.c:51</a></div></div>
-<div class="ttc" id="asegment_8c_html_af937af1fcc98521e39ae52004c676f44"><div class="ttname"><a href="#af937af1fcc98521e39ae52004c676f44">seg_define_stack</a></div><div class="ttdeci">int seg_define_stack(ps_t *proc_seg, vaddr_t base_vaddr, size_t num_pages)</div><div class="ttdef"><b>Definition</b> <a href="segment_8c_source.html#l00082">segment.c:82</a></div></div>
+<p>Performs a deep copy of a segment into a destination segment. </p>
+<p>Invoked in <em>as_copy</em>, the function follows these steps:</p><ol type="1">
+<li>Creates a new segment using <a class="el" href="#a76d35656fe7ae7594426849cb1d9228d" title="Creates a new segment.">seg_create()</a>.</li>
+<li>Defines the segment structure depending on the type:<ul>
+<li>For code/data segments, calls <a class="el" href="#ad4b79ef1b6f596dbcbcce0d3a01e21df" title="Defines the fields of a segment using parameters from the caller.">seg_define()</a>.</li>
+<li>For the stack segment, calls <a class="el" href="#af937af1fcc98521e39ae52004c676f44" title="Defines a stack segment and allocates its page table.">seg_define_stack()</a>.</li>
+</ul>
+</li>
+<li>Prepares the page table (via <a class="el" href="#aa77a15ca58c255c01474d54a8c1a6738" title="Allocates and initializes the page table for a segment.">seg_prepare()</a>) only for code and data segments, following the initialization pattern used in <a class="el" href="addrspace_8c.html#adfafc791395b81f6b800c9c5d3009d0f">as_prepare_load()</a>.</li>
+</ol>
+<p>The actual page table contents are copied by the page table module (pt), ensuring consistent replication of virtual-to-physical mappings.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">src</td><td>Pointer to the source segment to copy. </td></tr>
+    <tr><td class="paramname">dest</td><td>Pointer to the destination segment pointer, which will be set to point to the newly created copy.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, ENOMEM if memory allocation or segment definition fails. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="segment_8c_source.html#l00202">202</a> of file <a class="el" href="segment_8c_source.html">segment.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  202</span>                                     {</div>
+<div class="line"><span class="lineno">  203</span> </div>
+<div class="line"><span class="lineno">  204</span>    <a class="code hl_struct" href="structps__t.html">ps_t</a> *new_seg;</div>
+<div class="line"><span class="lineno">  205</span>    <span class="keywordtype">int</span> seg_define_result;</div>
+<div class="line"><span class="lineno">  206</span>    <span class="keywordtype">char</span> writable, executable;</div>
+<div class="line"><span class="lineno">  207</span> </div>
+<div class="line"><span class="lineno">  208</span>    KASSERT(dest != NULL);</div>
+<div class="line"><span class="lineno">  209</span>    KASSERT(src != NULL);</div>
+<div class="line"><span class="lineno">  210</span>    KASSERT(src-&gt;<a class="code hl_variable" href="structps__t.html#a518205ff88cb6892ce90a6f5ee393ee2">page_table</a> != NULL);</div>
+<div class="line"><span class="lineno">  211</span>    KASSERT(src-&gt;<a class="code hl_variable" href="structps__t.html#a0d0d7a2f6f0f48129554d9f5209f4bb1">permissions</a> == <a class="code hl_enumvalue" href="segment_8h.html#a4e8ed593758476019bc8915616ea7547a3103812ecf1d9d1aca927dd1aa010e8b">PAGE_STACK</a> || src-&gt;<a class="code hl_variable" href="structps__t.html#a3cc52a094e61240dcc35bc9c5298b674">elf_vnode</a> != NULL);  <span class="comment">/* vnode pointer NULL is allowed only for stack */</span></div>
+<div class="line"><span class="lineno">  212</span> </div>
+<div class="line"><span class="lineno">  213</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  214</span><span class="comment">     * Segment creation</span></div>
+<div class="line"><span class="lineno">  215</span><span class="comment">     */</span></div>
+<div class="line"><span class="lineno">  216</span>    new_seg = <a class="code hl_function" href="#a76d35656fe7ae7594426849cb1d9228d">seg_create</a>();</div>
+<div class="line"><span class="lineno">  217</span> </div>
+<div class="line"><span class="lineno">  218</span>    <span class="keywordflow">if</span> (new_seg == NULL) {</div>
+<div class="line"><span class="lineno">  219</span>        <span class="keywordflow">return</span> ENOMEM;</div>
+<div class="line"><span class="lineno">  220</span>    }</div>
+<div class="line"><span class="lineno">  221</span> </div>
+<div class="line"><span class="lineno">  222</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  223</span><span class="comment">     * Segment definition: discrimination between stack and other segments</span></div>
+<div class="line"><span class="lineno">  224</span><span class="comment">     */</span></div>
+<div class="line"><span class="lineno">  225</span>    <span class="keywordflow">if</span> (src-&gt;<a class="code hl_variable" href="structps__t.html#a0d0d7a2f6f0f48129554d9f5209f4bb1">permissions</a> != <a class="code hl_enumvalue" href="segment_8h.html#a4e8ed593758476019bc8915616ea7547a3103812ecf1d9d1aca927dd1aa010e8b">PAGE_STACK</a>) {</div>
+<div class="line"><span class="lineno">  226</span>        writable = (src-&gt;<a class="code hl_variable" href="structps__t.html#a0d0d7a2f6f0f48129554d9f5209f4bb1">permissions</a> == <a class="code hl_enumvalue" href="segment_8h.html#a4e8ed593758476019bc8915616ea7547a0e92aa1b5476d7f05fbdf6fe3acfeed6">PAGE_RW</a>) ? 1 : 0;</div>
+<div class="line"><span class="lineno">  227</span>        executable = (src-&gt;<a class="code hl_variable" href="structps__t.html#a0d0d7a2f6f0f48129554d9f5209f4bb1">permissions</a> == <a class="code hl_enumvalue" href="segment_8h.html#a4e8ed593758476019bc8915616ea7547a91026315c9a10152f7c54dfc0331d9d9">PAGE_EXE</a>) ? 1 : 0;</div>
+<div class="line"><span class="lineno">  228</span>        seg_define_result = <a class="code hl_function" href="#ad4b79ef1b6f596dbcbcce0d3a01e21df">seg_define</a>(</div>
+<div class="line"><span class="lineno">  229</span>            new_seg, src-&gt;<a class="code hl_variable" href="structps__t.html#a67e0e8477efa50498d66dd865f901280">seg_size_bytes</a>, src-&gt;<a class="code hl_variable" href="structps__t.html#a553d0de9d0199e755fcd83a02add9d81">file_offset</a>, src-&gt;<a class="code hl_variable" href="structps__t.html#a758b15a9974bdebf6f7e829cfdb72eb2">base_vaddr</a>, </div>
+<div class="line"><span class="lineno">  230</span>            src-&gt;<a class="code hl_variable" href="structps__t.html#a56f0594253137778c977e5f0a0bcb5f8">num_pages</a>, src-&gt;<a class="code hl_variable" href="structps__t.html#a83429a73268c63b62d44aac198e991a4">seg_size_words</a>, src-&gt;<a class="code hl_variable" href="structps__t.html#a3cc52a094e61240dcc35bc9c5298b674">elf_vnode</a>, 1, writable, executable</div>
+<div class="line"><span class="lineno">  231</span>        );</div>
+<div class="line"><span class="lineno">  232</span>    }</div>
+<div class="line"><span class="lineno">  233</span>    <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  234</span>        seg_define_result = <a class="code hl_function" href="#af937af1fcc98521e39ae52004c676f44">seg_define_stack</a>(new_seg, src-&gt;<a class="code hl_variable" href="structps__t.html#a758b15a9974bdebf6f7e829cfdb72eb2">base_vaddr</a>, src-&gt;<a class="code hl_variable" href="structps__t.html#a56f0594253137778c977e5f0a0bcb5f8">num_pages</a>);</div>
+<div class="line"><span class="lineno">  235</span>    }</div>
+<div class="line"><span class="lineno">  236</span> </div>
+<div class="line"><span class="lineno">  237</span>    <span class="keywordflow">if</span> (seg_define_result) {</div>
+<div class="line"><span class="lineno">  238</span>        <span class="keywordflow">return</span> ENOMEM;</div>
+<div class="line"><span class="lineno">  239</span>    }</div>
+<div class="line"><span class="lineno">  240</span> </div>
+<div class="line"><span class="lineno">  241</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  242</span><span class="comment">     * Segment preparation (page table creation) for text and data segment</span></div>
+<div class="line"><span class="lineno">  243</span><span class="comment">     * Similar to the pattern used in address space definition and preparation</span></div>
+<div class="line"><span class="lineno">  244</span><span class="comment">     */</span></div>
+<div class="line"><span class="lineno">  245</span>    <span class="keywordflow">if</span> (src-&gt;<a class="code hl_variable" href="structps__t.html#a0d0d7a2f6f0f48129554d9f5209f4bb1">permissions</a> != <a class="code hl_enumvalue" href="segment_8h.html#a4e8ed593758476019bc8915616ea7547a3103812ecf1d9d1aca927dd1aa010e8b">PAGE_STACK</a>) {</div>
+<div class="line"><span class="lineno">  246</span>        <a class="code hl_function" href="#aa77a15ca58c255c01474d54a8c1a6738">seg_prepare</a>(new_seg);</div>
+<div class="line"><span class="lineno">  247</span>    }</div>
+<div class="line"><span class="lineno">  248</span>    </div>
+<div class="line"><span class="lineno">  249</span>    *dest = new_seg;</div>
+<div class="line"><span class="lineno">  250</span> </div>
+<div class="line"><span class="lineno">  251</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  252</span>}</div>
+<div class="ttc" id="asegment_8c_html_a76d35656fe7ae7594426849cb1d9228d"><div class="ttname"><a href="#a76d35656fe7ae7594426849cb1d9228d">seg_create</a></div><div class="ttdeci">ps_t * seg_create(void)</div><div class="ttdoc">Creates a new segment.</div><div class="ttdef"><b>Definition</b> <a href="segment_8c_source.html#l00025">segment.c:25</a></div></div>
+<div class="ttc" id="asegment_8c_html_aa77a15ca58c255c01474d54a8c1a6738"><div class="ttname"><a href="#aa77a15ca58c255c01474d54a8c1a6738">seg_prepare</a></div><div class="ttdeci">int seg_prepare(ps_t *proc_seg)</div><div class="ttdoc">Allocates and initializes the page table for a segment.</div><div class="ttdef"><b>Definition</b> <a href="segment_8c_source.html#l00163">segment.c:163</a></div></div>
+<div class="ttc" id="asegment_8c_html_ad4b79ef1b6f596dbcbcce0d3a01e21df"><div class="ttname"><a href="#ad4b79ef1b6f596dbcbcce0d3a01e21df">seg_define</a></div><div class="ttdeci">int seg_define(ps_t *proc_seg, size_t seg_size_bytes, off_t file_offset, vaddr_t base_vaddr, size_t num_pages, size_t seg_size_words, struct vnode *elf_vnode, char read, char write, char execute)</div><div class="ttdoc">Defines the fields of a segment using parameters from the caller.</div><div class="ttdef"><b>Definition</b> <a href="segment_8c_source.html#l00074">segment.c:74</a></div></div>
+<div class="ttc" id="asegment_8c_html_af937af1fcc98521e39ae52004c676f44"><div class="ttname"><a href="#af937af1fcc98521e39ae52004c676f44">seg_define_stack</a></div><div class="ttdeci">int seg_define_stack(ps_t *proc_seg, vaddr_t base_vaddr, size_t num_pages)</div><div class="ttdoc">Defines a stack segment and allocates its page table.</div><div class="ttdef"><b>Definition</b> <a href="segment_8c_source.html#l00122">segment.c:122</a></div></div>
+<div class="ttc" id="asegment_8h_html_a4e8ed593758476019bc8915616ea7547a0e92aa1b5476d7f05fbdf6fe3acfeed6"><div class="ttname"><a href="segment_8h.html#a4e8ed593758476019bc8915616ea7547a0e92aa1b5476d7f05fbdf6fe3acfeed6">PAGE_RW</a></div><div class="ttdeci">@ PAGE_RW</div><div class="ttdef"><b>Definition</b> <a href="segment_8h_source.html#l00015">segment.h:15</a></div></div>
+<div class="ttc" id="asegment_8h_html_a4e8ed593758476019bc8915616ea7547a3103812ecf1d9d1aca927dd1aa010e8b"><div class="ttname"><a href="segment_8h.html#a4e8ed593758476019bc8915616ea7547a3103812ecf1d9d1aca927dd1aa010e8b">PAGE_STACK</a></div><div class="ttdeci">@ PAGE_STACK</div><div class="ttdef"><b>Definition</b> <a href="segment_8h_source.html#l00017">segment.h:17</a></div></div>
+<div class="ttc" id="asegment_8h_html_a4e8ed593758476019bc8915616ea7547a91026315c9a10152f7c54dfc0331d9d9"><div class="ttname"><a href="segment_8h.html#a4e8ed593758476019bc8915616ea7547a91026315c9a10152f7c54dfc0331d9d9">PAGE_EXE</a></div><div class="ttdeci">@ PAGE_EXE</div><div class="ttdef"><b>Definition</b> <a href="segment_8h_source.html#l00016">segment.h:16</a></div></div>
+<div class="ttc" id="astructps__t_html"><div class="ttname"><a href="structps__t.html">ps_t</a></div><div class="ttdef"><b>Definition</b> <a href="segment_8h_source.html#l00032">segment.h:32</a></div></div>
+<div class="ttc" id="astructps__t_html_a0d0d7a2f6f0f48129554d9f5209f4bb1"><div class="ttname"><a href="structps__t.html#a0d0d7a2f6f0f48129554d9f5209f4bb1">ps_t::permissions</a></div><div class="ttdeci">seg_permissions_t permissions</div><div class="ttdef"><b>Definition</b> <a href="segment_8h_source.html#l00033">segment.h:33</a></div></div>
+<div class="ttc" id="astructps__t_html_a3cc52a094e61240dcc35bc9c5298b674"><div class="ttname"><a href="structps__t.html#a3cc52a094e61240dcc35bc9c5298b674">ps_t::elf_vnode</a></div><div class="ttdeci">struct vnode * elf_vnode</div><div class="ttdef"><b>Definition</b> <a href="segment_8h_source.html#l00039">segment.h:39</a></div></div>
+<div class="ttc" id="astructps__t_html_a553d0de9d0199e755fcd83a02add9d81"><div class="ttname"><a href="structps__t.html#a553d0de9d0199e755fcd83a02add9d81">ps_t::file_offset</a></div><div class="ttdeci">off_t file_offset</div><div class="ttdef"><b>Definition</b> <a href="segment_8h_source.html#l00035">segment.h:35</a></div></div>
+<div class="ttc" id="astructps__t_html_a56f0594253137778c977e5f0a0bcb5f8"><div class="ttname"><a href="structps__t.html#a56f0594253137778c977e5f0a0bcb5f8">ps_t::num_pages</a></div><div class="ttdeci">size_t num_pages</div><div class="ttdef"><b>Definition</b> <a href="segment_8h_source.html#l00037">segment.h:37</a></div></div>
+<div class="ttc" id="astructps__t_html_a67e0e8477efa50498d66dd865f901280"><div class="ttname"><a href="structps__t.html#a67e0e8477efa50498d66dd865f901280">ps_t::seg_size_bytes</a></div><div class="ttdeci">size_t seg_size_bytes</div><div class="ttdef"><b>Definition</b> <a href="segment_8h_source.html#l00034">segment.h:34</a></div></div>
+<div class="ttc" id="astructps__t_html_a758b15a9974bdebf6f7e829cfdb72eb2"><div class="ttname"><a href="structps__t.html#a758b15a9974bdebf6f7e829cfdb72eb2">ps_t::base_vaddr</a></div><div class="ttdeci">vaddr_t base_vaddr</div><div class="ttdef"><b>Definition</b> <a href="segment_8h_source.html#l00036">segment.h:36</a></div></div>
+<div class="ttc" id="astructps__t_html_a83429a73268c63b62d44aac198e991a4"><div class="ttname"><a href="structps__t.html#a83429a73268c63b62d44aac198e991a4">ps_t::seg_size_words</a></div><div class="ttdeci">size_t seg_size_words</div><div class="ttdef"><b>Definition</b> <a href="segment_8h_source.html#l00038">segment.h:38</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="segment_8c_source.html#l00019">seg_create()</a>, <a class="el" href="segment_8c_source.html#l00051">seg_define()</a>, <a class="el" href="segment_8c_source.html#l00082">seg_define_stack()</a>, and <a class="el" href="segment_8c_source.html#l00116">seg_prepare()</a>.</p>
+<p class="reference">References <a class="el" href="segment_8h_source.html#l00036">ps_t::base_vaddr</a>, <a class="el" href="segment_8h_source.html#l00039">ps_t::elf_vnode</a>, <a class="el" href="segment_8h_source.html#l00035">ps_t::file_offset</a>, <a class="el" href="segment_8h_source.html#l00037">ps_t::num_pages</a>, <a class="el" href="segment_8h_source.html#l00016">PAGE_EXE</a>, <a class="el" href="segment_8h_source.html#l00015">PAGE_RW</a>, <a class="el" href="segment_8h_source.html#l00017">PAGE_STACK</a>, <a class="el" href="segment_8h_source.html#l00040">ps_t::page_table</a>, <a class="el" href="segment_8h_source.html#l00033">ps_t::permissions</a>, <a class="el" href="segment_8c_source.html#l00025">seg_create()</a>, <a class="el" href="segment_8c_source.html#l00074">seg_define()</a>, <a class="el" href="segment_8c_source.html#l00122">seg_define_stack()</a>, <a class="el" href="segment_8c_source.html#l00163">seg_prepare()</a>, <a class="el" href="segment_8h_source.html#l00034">ps_t::seg_size_bytes</a>, and <a class="el" href="segment_8h_source.html#l00038">ps_t::seg_size_words</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="segment_8c_a0839619eeb1ad182b7ad8fa857807c7b_cgraph.png" border="0" usemap="#asegment_8c_a0839619eeb1ad182b7ad8fa857807c7b_cgraph" loading="lazy" alt=""/></div>
 <map name="asegment_8c_a0839619eeb1ad182b7ad8fa857807c7b_cgraph" id="asegment_8c_a0839619eeb1ad182b7ad8fa857807c7b_cgraph">
-<area shape="rect" title=" " alt="" coords="5,69,83,95"/>
-<area shape="rect" href="segment_8c.html#a76d35656fe7ae7594426849cb1d9228d" title=" " alt="" coords="302,19,387,44"/>
+<area shape="rect" title="Performs a deep copy of a segment into a destination segment." alt="" coords="5,69,83,95"/>
+<area shape="rect" href="segment_8c.html#a76d35656fe7ae7594426849cb1d9228d" title="Creates a new segment." alt="" coords="302,19,387,44"/>
 <area shape="poly" title=" " alt="" coords="60,67,91,46,130,29,170,21,212,18,287,21,286,26,212,23,171,26,131,34,94,51,63,71"/>
-<area shape="rect" href="segment_8c.html#ad4b79ef1b6f596dbcbcce0d3a01e21df" title=" " alt="" coords="150,44,234,70"/>
+<area shape="rect" href="segment_8c.html#ad4b79ef1b6f596dbcbcce0d3a01e21df" title="Defines the fields of a segment using parameters from the caller." alt="" coords="150,44,234,70"/>
 <area shape="poly" title=" " alt="" coords="83,73,134,64,135,69,84,78"/>
-<area shape="rect" href="segment_8c.html#af937af1fcc98521e39ae52004c676f44" title=" " alt="" coords="131,93,254,119"/>
+<area shape="rect" href="segment_8c.html#af937af1fcc98521e39ae52004c676f44" title="Defines a stack segment and allocates its page table." alt="" coords="131,93,254,119"/>
 <area shape="poly" title=" " alt="" coords="84,86,116,91,115,96,83,91"/>
-<area shape="rect" href="segment_8c.html#aa77a15ca58c255c01474d54a8c1a6738" title=" " alt="" coords="146,143,238,168"/>
+<area shape="rect" href="segment_8c.html#aa77a15ca58c255c01474d54a8c1a6738" title="Allocates and initializes the page table for a segment." alt="" coords="146,143,238,168"/>
 <area shape="poly" title=" " alt="" coords="68,93,132,129,142,134,140,139,129,134,65,98"/>
 <area shape="rect" href="kmalloc_8c.html#abcadc9c338f26c6c02616608dc6d81d3" title=" " alt="" coords="435,69,502,95"/>
 <area shape="poly" title=" " alt="" coords="379,42,422,60,420,65,377,47"/>
@@ -329,7 +385,7 @@ Here is the call graph for this function:</div>
 <area shape="rect" href="coremap_8c.html#aba4a1060ed4793459b5e886f938c16ff" title=" " alt="" coords="1399,157,1485,183"/>
 <area shape="poly" title=" " alt="" coords="1125,135,1385,162,1384,167,1125,140"/>
 <area shape="poly" title=" " alt="" coords="1474,154,1576,111,1578,116,1476,159"/>
-<area shape="rect" href="pt_8c.html#a5cdf67adcc4642bdbe46b80109fdcfe3" title=" " alt="" coords="307,93,382,119"/>
+<area shape="rect" href="pt_8c.html#a5cdf67adcc4642bdbe46b80109fdcfe3" title="Creates and initializes a new page table for a segment." alt="" coords="307,93,382,119"/>
 <area shape="poly" title=" " alt="" coords="255,104,292,104,292,109,255,109"/>
 <area shape="poly" title=" " alt="" coords="382,96,420,89,421,94,383,102"/>
 <area shape="poly" title=" " alt="" coords="234,139,291,121,293,126,235,145"/>
@@ -340,7 +396,7 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="segment_8c_a0839619eeb1ad182b7ad8fa857807c7b_icgraph.png" border="0" usemap="#asegment_8c_a0839619eeb1ad182b7ad8fa857807c7b_icgraph" loading="lazy" alt=""/></div>
 <map name="asegment_8c_a0839619eeb1ad182b7ad8fa857807c7b_icgraph" id="asegment_8c_a0839619eeb1ad182b7ad8fa857807c7b_icgraph">
-<area shape="rect" title=" " alt="" coords="124,5,201,31"/>
+<area shape="rect" title="Performs a deep copy of a segment into a destination segment." alt="" coords="124,5,201,31"/>
 <area shape="rect" href="addrspace_8c.html#abb34eec3d9a85e6f6c877654863ff4e6" title=" " alt="" coords="5,5,76,31"/>
 <area shape="poly" title=" " alt="" coords="108,21,76,21,76,16,108,16"/>
 </map>
@@ -355,52 +411,56 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">ps_t * seg_create </td>
+          <td class="memname"><a class="el" href="structps__t.html">ps_t</a> * seg_create </td>
           <td>(</td>
           <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Authors: Gabriele Raffaele - 2025 Segments handling, used to distinguish among code, data, stack Creates a new segment, with zeroed fields </p>
 
-<p class="definition">Definition at line <a class="el" href="segment_8c_source.html#l00019">19</a> of file <a class="el" href="segment_8c_source.html">segment.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   19</span>                       {</div>
-<div class="line"><span class="lineno">   20</span> </div>
-<div class="line"><span class="lineno">   21</span>    ps_t *proc_segment;</div>
-<div class="line"><span class="lineno">   22</span> </div>
-<div class="line"><span class="lineno">   23</span>    <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">   24</span><span class="comment">     * Memory allocation</span></div>
-<div class="line"><span class="lineno">   25</span><span class="comment">     */</span></div>
-<div class="line"><span class="lineno">   26</span>    proc_segment = (ps_t *)<a class="code hl_function" href="kmalloc_8c.html#abcadc9c338f26c6c02616608dc6d81d3">kmalloc</a>(<span class="keyword">sizeof</span>(ps_t));</div>
-<div class="line"><span class="lineno">   27</span> </div>
-<div class="line"><span class="lineno">   28</span>    <span class="keywordflow">if</span> (proc_segment == NULL) {</div>
-<div class="line"><span class="lineno">   29</span>        <span class="keywordflow">return</span> (ps_t *)NULL;</div>
-<div class="line"><span class="lineno">   30</span>    }</div>
-<div class="line"><span class="lineno">   31</span> </div>
-<div class="line"><span class="lineno">   32</span>    <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">   33</span><span class="comment">     * Zeroing of all fields</span></div>
-<div class="line"><span class="lineno">   34</span><span class="comment">     */</span></div>
-<div class="line"><span class="lineno">   35</span>    proc_segment-&gt;permissions = 0;</div>
-<div class="line"><span class="lineno">   36</span>    proc_segment-&gt;seg_size_bytes = 0;</div>
-<div class="line"><span class="lineno">   37</span>    proc_segment-&gt;file_offset = 0;</div>
-<div class="line"><span class="lineno">   38</span>    proc_segment-&gt;base_vaddr = 0;</div>
-<div class="line"><span class="lineno">   39</span>    proc_segment-&gt;num_pages = 0;</div>
-<div class="line"><span class="lineno">   40</span>    proc_segment-&gt;seg_size_words = 0;</div>
-<div class="line"><span class="lineno">   41</span>    proc_segment-&gt;elf_vnode = NULL;</div>
-<div class="line"><span class="lineno">   42</span>    proc_segment-&gt;page_table = NULL;</div>
-<div class="line"><span class="lineno">   43</span> </div>
-<div class="line"><span class="lineno">   44</span>    <span class="keywordflow">return</span> proc_segment;</div>
-<div class="line"><span class="lineno">   45</span>}</div>
+<p>Creates a new segment. </p>
+<p>Authors: Gabriele Raffaele - 2025 Segments handling, used to distinguish among code, data, stack </p>
+<p>Allocates the necessary memory using kmalloc and zeroes all fields. Called during the creation of an address space by the functions <a class="el" href="addrspace_8c.html#a471c1d9932aee8b4c2a5143acd6cd2e7">as_define_stack()</a> and <a class="el" href="addrspace_8c.html#a7794f4fcffa1bda363e708cc60b95d88">as_define_region()</a> in <a class="el" href="addrspace_8c.html">addrspace.c</a>.</p>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to the newly created segment. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="segment_8c_source.html#l00025">25</a> of file <a class="el" href="segment_8c_source.html">segment.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   25</span>                       {</div>
+<div class="line"><span class="lineno">   26</span> </div>
+<div class="line"><span class="lineno">   27</span>    <a class="code hl_struct" href="structps__t.html">ps_t</a> *proc_segment;</div>
+<div class="line"><span class="lineno">   28</span> </div>
+<div class="line"><span class="lineno">   29</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">   30</span><span class="comment">     * Memory allocation</span></div>
+<div class="line"><span class="lineno">   31</span><span class="comment">     */</span></div>
+<div class="line"><span class="lineno">   32</span>    proc_segment = (<a class="code hl_struct" href="structps__t.html">ps_t</a> *)<a class="code hl_function" href="kmalloc_8c.html#abcadc9c338f26c6c02616608dc6d81d3">kmalloc</a>(<span class="keyword">sizeof</span>(<a class="code hl_struct" href="structps__t.html">ps_t</a>));</div>
+<div class="line"><span class="lineno">   33</span> </div>
+<div class="line"><span class="lineno">   34</span>    <span class="keywordflow">if</span> (proc_segment == NULL) {</div>
+<div class="line"><span class="lineno">   35</span>        <span class="keywordflow">return</span> (<a class="code hl_struct" href="structps__t.html">ps_t</a> *)NULL;</div>
+<div class="line"><span class="lineno">   36</span>    }</div>
+<div class="line"><span class="lineno">   37</span> </div>
+<div class="line"><span class="lineno">   38</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">   39</span><span class="comment">     * Zeroing of all fields</span></div>
+<div class="line"><span class="lineno">   40</span><span class="comment">     */</span></div>
+<div class="line"><span class="lineno">   41</span>    proc_segment-&gt;<a class="code hl_variable" href="structps__t.html#a0d0d7a2f6f0f48129554d9f5209f4bb1">permissions</a> = 0;</div>
+<div class="line"><span class="lineno">   42</span>    proc_segment-&gt;<a class="code hl_variable" href="structps__t.html#a67e0e8477efa50498d66dd865f901280">seg_size_bytes</a> = 0;</div>
+<div class="line"><span class="lineno">   43</span>    proc_segment-&gt;<a class="code hl_variable" href="structps__t.html#a553d0de9d0199e755fcd83a02add9d81">file_offset</a> = 0;</div>
+<div class="line"><span class="lineno">   44</span>    proc_segment-&gt;<a class="code hl_variable" href="structps__t.html#a758b15a9974bdebf6f7e829cfdb72eb2">base_vaddr</a> = 0;</div>
+<div class="line"><span class="lineno">   45</span>    proc_segment-&gt;<a class="code hl_variable" href="structps__t.html#a56f0594253137778c977e5f0a0bcb5f8">num_pages</a> = 0;</div>
+<div class="line"><span class="lineno">   46</span>    proc_segment-&gt;<a class="code hl_variable" href="structps__t.html#a83429a73268c63b62d44aac198e991a4">seg_size_words</a> = 0;</div>
+<div class="line"><span class="lineno">   47</span>    proc_segment-&gt;<a class="code hl_variable" href="structps__t.html#a3cc52a094e61240dcc35bc9c5298b674">elf_vnode</a> = NULL;</div>
+<div class="line"><span class="lineno">   48</span>    proc_segment-&gt;<a class="code hl_variable" href="structps__t.html#a518205ff88cb6892ce90a6f5ee393ee2">page_table</a> = NULL;</div>
+<div class="line"><span class="lineno">   49</span> </div>
+<div class="line"><span class="lineno">   50</span>    <span class="keywordflow">return</span> proc_segment;</div>
+<div class="line"><span class="lineno">   51</span>}</div>
 <div class="ttc" id="akmalloc_8c_html_abcadc9c338f26c6c02616608dc6d81d3"><div class="ttname"><a href="kmalloc_8c.html#abcadc9c338f26c6c02616608dc6d81d3">kmalloc</a></div><div class="ttdeci">void * kmalloc(size_t sz)</div><div class="ttdef"><b>Definition</b> <a href="kmalloc_8c_source.html#l01170">kmalloc.c:1170</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="kmalloc_8c_source.html#l01170">kmalloc()</a>.</p>
+<p class="reference">References <a class="el" href="segment_8h_source.html#l00036">ps_t::base_vaddr</a>, <a class="el" href="segment_8h_source.html#l00039">ps_t::elf_vnode</a>, <a class="el" href="segment_8h_source.html#l00035">ps_t::file_offset</a>, <a class="el" href="kmalloc_8c_source.html#l01170">kmalloc()</a>, <a class="el" href="segment_8h_source.html#l00037">ps_t::num_pages</a>, <a class="el" href="segment_8h_source.html#l00040">ps_t::page_table</a>, <a class="el" href="segment_8h_source.html#l00033">ps_t::permissions</a>, <a class="el" href="segment_8h_source.html#l00034">ps_t::seg_size_bytes</a>, and <a class="el" href="segment_8h_source.html#l00038">ps_t::seg_size_words</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="segment_8c_a76d35656fe7ae7594426849cb1d9228d_cgraph.png" border="0" usemap="#asegment_8c_a76d35656fe7ae7594426849cb1d9228d_cgraph" loading="lazy" alt=""/></div>
 <map name="asegment_8c_a76d35656fe7ae7594426849cb1d9228d_cgraph" id="asegment_8c_a76d35656fe7ae7594426849cb1d9228d_cgraph">
-<area shape="rect" title=" " alt="" coords="5,81,91,107"/>
+<area shape="rect" title="Creates a new segment." alt="" coords="5,81,91,107"/>
 <area shape="rect" href="kmalloc_8c.html#abcadc9c338f26c6c02616608dc6d81d3" title=" " alt="" coords="139,81,205,107"/>
 <area shape="poly" title=" " alt="" coords="91,92,123,92,123,97,91,97"/>
 <area shape="rect" href="coremap_8c.html#afc1a189c35c382a24cd5876d86c862c0" title=" " alt="" coords="733,56,830,82"/>
@@ -440,10 +500,10 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="segment_8c_a76d35656fe7ae7594426849cb1d9228d_icgraph.png" border="0" usemap="#asegment_8c_a76d35656fe7ae7594426849cb1d9228d_icgraph" loading="lazy" alt=""/></div>
 <map name="asegment_8c_a76d35656fe7ae7594426849cb1d9228d_icgraph" id="asegment_8c_a76d35656fe7ae7594426849cb1d9228d_icgraph">
-<area shape="rect" title=" " alt="" coords="288,31,373,56"/>
+<area shape="rect" title="Creates a new segment." alt="" coords="288,31,373,56"/>
 <area shape="rect" href="addrspace_8c.html#a471c1d9932aee8b4c2a5143acd6cd2e7" title=" " alt="" coords="124,5,240,31"/>
 <area shape="poly" title=" " alt="" coords="272,36,240,31,241,25,273,31"/>
-<area shape="rect" href="segment_8c.html#a0839619eeb1ad182b7ad8fa857807c7b" title=" " alt="" coords="143,55,220,80"/>
+<area shape="rect" href="segment_8c.html#a0839619eeb1ad182b7ad8fa857807c7b" title="Performs a deep copy of a segment into a destination segment." alt="" coords="143,55,220,80"/>
 <area shape="poly" title=" " alt="" coords="273,55,221,64,221,59,272,50"/>
 <area shape="rect" href="addrspace_8c.html#abb34eec3d9a85e6f6c877654863ff4e6" title=" " alt="" coords="5,55,76,80"/>
 <area shape="poly" title=" " alt="" coords="127,70,76,70,76,65,127,65"/>
@@ -461,7 +521,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">int seg_define </td>
           <td>(</td>
-          <td class="paramtype">ps_t *</td>          <td class="paramname"><span class="paramname"><em>proc_seg</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structps__t.html">ps_t</a> *</td>          <td class="paramname"><span class="paramname"><em>proc_seg</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -510,42 +570,63 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Defines the values of all the fields of a given segments Not used for stack, which has special values </p>
 
-<p class="definition">Definition at line <a class="el" href="segment_8c_source.html#l00051">51</a> of file <a class="el" href="segment_8c_source.html">segment.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   52</span>                                                                                                                       {</div>
-<div class="line"><span class="lineno">   53</span>    </div>
-<div class="line"><span class="lineno">   54</span>    KASSERT(read);                              <span class="comment">/* Read operation should be always allowed */</span></div>
-<div class="line"><span class="lineno">   55</span>    KASSERT(proc_seg != NULL);</div>
-<div class="line"><span class="lineno">   56</span>    KASSERT(elf_vnode != NULL);</div>
-<div class="line"><span class="lineno">   57</span>    KASSERT(proc_seg-&gt;page_table == NULL);</div>
-<div class="line"><span class="lineno">   58</span>    </div>
-<div class="line"><span class="lineno">   59</span>    <span class="keywordflow">if</span> (write) {</div>
-<div class="line"><span class="lineno">   60</span>        proc_seg-&gt;permissions = PAGE_RW;</div>
-<div class="line"><span class="lineno">   61</span>    }</div>
-<div class="line"><span class="lineno">   62</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span> (execute) {</div>
-<div class="line"><span class="lineno">   63</span>        proc_seg-&gt;permissions = PAGE_EXE;</div>
-<div class="line"><span class="lineno">   64</span>    }</div>
-<div class="line"><span class="lineno">   65</span>    <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">   66</span>        proc_seg-&gt;permissions = PAGE_RONLY;</div>
-<div class="line"><span class="lineno">   67</span>    }</div>
-<div class="line"><span class="lineno">   68</span> </div>
-<div class="line"><span class="lineno">   69</span>    proc_seg-&gt;seg_size_bytes = seg_size_bytes;</div>
-<div class="line"><span class="lineno">   70</span>    proc_seg-&gt;file_offset = file_offset;</div>
-<div class="line"><span class="lineno">   71</span>    proc_seg-&gt;base_vaddr = base_vaddr;</div>
-<div class="line"><span class="lineno">   72</span>    proc_seg-&gt;num_pages = num_pages;</div>
-<div class="line"><span class="lineno">   73</span>    proc_seg-&gt;seg_size_words = seg_size_words;</div>
-<div class="line"><span class="lineno">   74</span>    proc_seg-&gt;elf_vnode = elf_vnode;</div>
-<div class="line"><span class="lineno">   75</span> </div>
-<div class="line"><span class="lineno">   76</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">   77</span>}</div>
-</div><!-- fragment --><div class="dynheader">
+<p>Defines the fields of a segment using parameters from the caller. </p>
+<p>This function sets the values of the segment structure fields based on the arguments passed by <a class="el" href="addrspace_8c.html#a7794f4fcffa1bda363e708cc60b95d88">as_define_region()</a>. It does not set up the page table, which is handled separately. This function is intended only for code and data regions, not for the stack.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">proc_seg</td><td>Pointer to the segment to define. </td></tr>
+    <tr><td class="paramname">seg_size_bytes</td><td>Size of the segment in bytes. </td></tr>
+    <tr><td class="paramname">file_offset</td><td>Offset in the file associated with the segment. </td></tr>
+    <tr><td class="paramname">base_vaddr</td><td>Base virtual address of the segment. </td></tr>
+    <tr><td class="paramname">num_pages</td><td>Number of pages in the segment. </td></tr>
+    <tr><td class="paramname">seg_size_words</td><td>Size of the segment in words. </td></tr>
+    <tr><td class="paramname">elf_vnode</td><td>Pointer to the vnode representing the ELF file. </td></tr>
+    <tr><td class="paramname">read</td><td>Indicates if the segment is readable (must be true). </td></tr>
+    <tr><td class="paramname">write</td><td>Indicates if the segment is writable. </td></tr>
+    <tr><td class="paramname">execute</td><td>Indicates if the segment is executable.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 on success. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="segment_8c_source.html#l00074">74</a> of file <a class="el" href="segment_8c_source.html">segment.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   75</span>                                                                                                                       {</div>
+<div class="line"><span class="lineno">   76</span>    </div>
+<div class="line"><span class="lineno">   77</span>    KASSERT(read);                              <span class="comment">/* Read operation should be always allowed */</span></div>
+<div class="line"><span class="lineno">   78</span>    KASSERT(proc_seg != NULL);</div>
+<div class="line"><span class="lineno">   79</span>    KASSERT(elf_vnode != NULL);</div>
+<div class="line"><span class="lineno">   80</span>    KASSERT(proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a518205ff88cb6892ce90a6f5ee393ee2">page_table</a> == NULL);</div>
+<div class="line"><span class="lineno">   81</span>    </div>
+<div class="line"><span class="lineno">   82</span>    <span class="keywordflow">if</span> (write) {</div>
+<div class="line"><span class="lineno">   83</span>        proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a0d0d7a2f6f0f48129554d9f5209f4bb1">permissions</a> = <a class="code hl_enumvalue" href="segment_8h.html#a4e8ed593758476019bc8915616ea7547a0e92aa1b5476d7f05fbdf6fe3acfeed6">PAGE_RW</a>;</div>
+<div class="line"><span class="lineno">   84</span>    }</div>
+<div class="line"><span class="lineno">   85</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span> (execute) {</div>
+<div class="line"><span class="lineno">   86</span>        proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a0d0d7a2f6f0f48129554d9f5209f4bb1">permissions</a> = <a class="code hl_enumvalue" href="segment_8h.html#a4e8ed593758476019bc8915616ea7547a91026315c9a10152f7c54dfc0331d9d9">PAGE_EXE</a>;</div>
+<div class="line"><span class="lineno">   87</span>    }</div>
+<div class="line"><span class="lineno">   88</span>    <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">   89</span>        proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a0d0d7a2f6f0f48129554d9f5209f4bb1">permissions</a> = <a class="code hl_enumvalue" href="segment_8h.html#a4e8ed593758476019bc8915616ea7547a98066c13fd40a19a3a2c1d562893f6cb">PAGE_RONLY</a>;</div>
+<div class="line"><span class="lineno">   90</span>    }</div>
+<div class="line"><span class="lineno">   91</span> </div>
+<div class="line"><span class="lineno">   92</span>    proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a67e0e8477efa50498d66dd865f901280">seg_size_bytes</a> = seg_size_bytes;</div>
+<div class="line"><span class="lineno">   93</span>    proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a553d0de9d0199e755fcd83a02add9d81">file_offset</a> = file_offset;</div>
+<div class="line"><span class="lineno">   94</span>    proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a758b15a9974bdebf6f7e829cfdb72eb2">base_vaddr</a> = base_vaddr;</div>
+<div class="line"><span class="lineno">   95</span>    proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a56f0594253137778c977e5f0a0bcb5f8">num_pages</a> = num_pages;</div>
+<div class="line"><span class="lineno">   96</span>    proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a83429a73268c63b62d44aac198e991a4">seg_size_words</a> = seg_size_words;</div>
+<div class="line"><span class="lineno">   97</span>    proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a3cc52a094e61240dcc35bc9c5298b674">elf_vnode</a> = elf_vnode;</div>
+<div class="line"><span class="lineno">   98</span> </div>
+<div class="line"><span class="lineno">   99</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  100</span>}</div>
+<div class="ttc" id="asegment_8h_html_a4e8ed593758476019bc8915616ea7547a98066c13fd40a19a3a2c1d562893f6cb"><div class="ttname"><a href="segment_8h.html#a4e8ed593758476019bc8915616ea7547a98066c13fd40a19a3a2c1d562893f6cb">PAGE_RONLY</a></div><div class="ttdeci">@ PAGE_RONLY</div><div class="ttdef"><b>Definition</b> <a href="segment_8h_source.html#l00014">segment.h:14</a></div></div>
+</div><!-- fragment -->
+<p class="reference">References <a class="el" href="segment_8h_source.html#l00036">ps_t::base_vaddr</a>, <a class="el" href="segment_8h_source.html#l00039">ps_t::elf_vnode</a>, <a class="el" href="segment_8h_source.html#l00035">ps_t::file_offset</a>, <a class="el" href="segment_8h_source.html#l00037">ps_t::num_pages</a>, <a class="el" href="segment_8h_source.html#l00016">PAGE_EXE</a>, <a class="el" href="segment_8h_source.html#l00014">PAGE_RONLY</a>, <a class="el" href="segment_8h_source.html#l00015">PAGE_RW</a>, <a class="el" href="segment_8h_source.html#l00040">ps_t::page_table</a>, <a class="el" href="segment_8h_source.html#l00033">ps_t::permissions</a>, <a class="el" href="segment_8h_source.html#l00034">ps_t::seg_size_bytes</a>, and <a class="el" href="segment_8h_source.html#l00038">ps_t::seg_size_words</a>.</p>
+<div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="segment_8c_ad4b79ef1b6f596dbcbcce0d3a01e21df_icgraph.png" border="0" usemap="#asegment_8c_ad4b79ef1b6f596dbcbcce0d3a01e21df_icgraph" loading="lazy" alt=""/></div>
 <map name="asegment_8c_ad4b79ef1b6f596dbcbcce0d3a01e21df_icgraph" id="asegment_8c_ad4b79ef1b6f596dbcbcce0d3a01e21df_icgraph">
-<area shape="rect" title=" " alt="" coords="249,5,333,31"/>
-<area shape="rect" href="segment_8c.html#a0839619eeb1ad182b7ad8fa857807c7b" title=" " alt="" coords="124,5,201,31"/>
+<area shape="rect" title="Defines the fields of a segment using parameters from the caller." alt="" coords="249,5,333,31"/>
+<area shape="rect" href="segment_8c.html#a0839619eeb1ad182b7ad8fa857807c7b" title="Performs a deep copy of a segment into a destination segment." alt="" coords="124,5,201,31"/>
 <area shape="poly" title=" " alt="" coords="233,21,202,21,202,16,233,16"/>
 <area shape="rect" href="addrspace_8c.html#abb34eec3d9a85e6f6c877654863ff4e6" title=" " alt="" coords="5,5,76,31"/>
 <area shape="poly" title=" " alt="" coords="108,21,76,21,76,16,108,16"/>
@@ -563,7 +644,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">int seg_define_stack </td>
           <td>(</td>
-          <td class="paramtype">ps_t *</td>          <td class="paramname"><span class="paramname"><em>proc_seg</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structps__t.html">ps_t</a> *</td>          <td class="paramname"><span class="paramname"><em>proc_seg</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -577,48 +658,66 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Defines the values of all the fields for a stack segment </p>
 
-<p class="definition">Definition at line <a class="el" href="segment_8c_source.html#l00082">82</a> of file <a class="el" href="segment_8c_source.html">segment.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   82</span>                                                                           {</div>
-<div class="line"><span class="lineno">   83</span> </div>
-<div class="line"><span class="lineno">   84</span>    pt_t *page_table;</div>
-<div class="line"><span class="lineno">   85</span> </div>
-<div class="line"><span class="lineno">   86</span>    KASSERT(proc_seg != NULL);</div>
-<div class="line"><span class="lineno">   87</span>    KASSERT(proc_seg-&gt;page_table == NULL);</div>
-<div class="line"><span class="lineno">   88</span>    KASSERT(num_pages &gt; 0);     <span class="comment">/* Stack cannot have 0 pages */</span></div>
-<div class="line"><span class="lineno">   89</span> </div>
-<div class="line"><span class="lineno">   90</span>    proc_seg-&gt;permissions = PAGE_STACK;</div>
-<div class="line"><span class="lineno">   91</span>    proc_seg-&gt;seg_size_bytes = 0;</div>
-<div class="line"><span class="lineno">   92</span>    proc_seg-&gt;file_offset = 0;</div>
-<div class="line"><span class="lineno">   93</span>    proc_seg-&gt;base_vaddr = base_vaddr;</div>
-<div class="line"><span class="lineno">   94</span>    proc_seg-&gt;num_pages = num_pages;</div>
-<div class="line"><span class="lineno">   95</span>    proc_seg-&gt;seg_size_words = num_pages * PAGE_SIZE;</div>
-<div class="line"><span class="lineno">   96</span>    proc_seg-&gt;elf_vnode = NULL;     <span class="comment">/* Not necessary since there are no stack pages to load from disk */</span></div>
-<div class="line"><span class="lineno">   97</span> </div>
-<div class="line"><span class="lineno">   98</span>    <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">   99</span><span class="comment">     * For stack, seg_prepare is not invoked -&gt; Page table initialization is done here</span></div>
-<div class="line"><span class="lineno">  100</span><span class="comment">     */</span></div>
-<div class="line"><span class="lineno">  101</span>    page_table = <a class="code hl_function" href="pt_8c.html#a5cdf67adcc4642bdbe46b80109fdcfe3">pt_create</a>(proc_seg-&gt;num_pages, proc_seg-&gt;base_vaddr);</div>
-<div class="line"><span class="lineno">  102</span> </div>
-<div class="line"><span class="lineno">  103</span>    <span class="keywordflow">if</span> (page_table == NULL) {</div>
-<div class="line"><span class="lineno">  104</span>        <span class="keywordflow">return</span> ENOMEM;</div>
-<div class="line"><span class="lineno">  105</span>    }</div>
-<div class="line"><span class="lineno">  106</span> </div>
-<div class="line"><span class="lineno">  107</span>    proc_seg-&gt;page_table = page_table;</div>
-<div class="line"><span class="lineno">  108</span> </div>
-<div class="line"><span class="lineno">  109</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  110</span>}</div>
-<div class="ttc" id="apt_8c_html_a5cdf67adcc4642bdbe46b80109fdcfe3"><div class="ttname"><a href="pt_8c.html#a5cdf67adcc4642bdbe46b80109fdcfe3">pt_create</a></div><div class="ttdeci">pt_t * pt_create(unsigned long num_pages, vaddr_t base_address)</div><div class="ttdef"><b>Definition</b> <a href="pt_8c_source.html#l00051">pt.c:51</a></div></div>
+<p>Defines a stack segment and allocates its page table. </p>
+<p>Similar to <a class="el" href="#ad4b79ef1b6f596dbcbcce0d3a01e21df" title="Defines the fields of a segment using parameters from the caller.">seg_define()</a>, but specifically for the stack and invoked by <a class="el" href="addrspace_8c.html#a471c1d9932aee8b4c2a5143acd6cd2e7">as_define_stack()</a>. Since the stack does not exist in a file:</p><ul>
+<li>File offset and file size fields are set to 0.</li>
+<li>Number of pages is defined by PAGEVM_STACKPAGES (18 pages).</li>
+<li>Memory size in words is calculated as num_pages * PAGE_SIZE.</li>
+<li>elf_vnode pointer is NULL, as no file loading is needed for the stack.</li>
+</ul>
+<p>Unlike other segments, <a class="el" href="#aa77a15ca58c255c01474d54a8c1a6738" title="Allocates and initializes the page table for a segment.">seg_prepare()</a> is not called for the stack. Therefore, the page table is created and initialized directly in this function via <a class="el" href="pt_8c.html#a5cdf67adcc4642bdbe46b80109fdcfe3" title="Creates and initializes a new page table for a segment.">pt_create()</a>, maintaining consistency with the DUMBVM setup.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">proc_seg</td><td>Pointer to the segment to define. </td></tr>
+    <tr><td class="paramname">base_vaddr</td><td>Base virtual address of the stack. </td></tr>
+    <tr><td class="paramname">num_pages</td><td>Number of pages for the stack segment.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, ENOMEM if page table allocation fails. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="segment_8c_source.html#l00122">122</a> of file <a class="el" href="segment_8c_source.html">segment.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  122</span>                                                                           {</div>
+<div class="line"><span class="lineno">  123</span> </div>
+<div class="line"><span class="lineno">  124</span>    <a class="code hl_struct" href="structpt__t.html">pt_t</a> *page_table;</div>
+<div class="line"><span class="lineno">  125</span> </div>
+<div class="line"><span class="lineno">  126</span>    KASSERT(proc_seg != NULL);</div>
+<div class="line"><span class="lineno">  127</span>    KASSERT(proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a518205ff88cb6892ce90a6f5ee393ee2">page_table</a> == NULL);</div>
+<div class="line"><span class="lineno">  128</span>    KASSERT(num_pages &gt; 0);     <span class="comment">/* Stack cannot have 0 pages */</span></div>
+<div class="line"><span class="lineno">  129</span> </div>
+<div class="line"><span class="lineno">  130</span>    proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a0d0d7a2f6f0f48129554d9f5209f4bb1">permissions</a> = <a class="code hl_enumvalue" href="segment_8h.html#a4e8ed593758476019bc8915616ea7547a3103812ecf1d9d1aca927dd1aa010e8b">PAGE_STACK</a>;</div>
+<div class="line"><span class="lineno">  131</span>    proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a67e0e8477efa50498d66dd865f901280">seg_size_bytes</a> = 0;</div>
+<div class="line"><span class="lineno">  132</span>    proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a553d0de9d0199e755fcd83a02add9d81">file_offset</a> = 0;</div>
+<div class="line"><span class="lineno">  133</span>    proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a758b15a9974bdebf6f7e829cfdb72eb2">base_vaddr</a> = base_vaddr;</div>
+<div class="line"><span class="lineno">  134</span>    proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a56f0594253137778c977e5f0a0bcb5f8">num_pages</a> = num_pages;</div>
+<div class="line"><span class="lineno">  135</span>    proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a83429a73268c63b62d44aac198e991a4">seg_size_words</a> = num_pages * PAGE_SIZE;</div>
+<div class="line"><span class="lineno">  136</span>    proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a3cc52a094e61240dcc35bc9c5298b674">elf_vnode</a> = NULL;     <span class="comment">/* Not necessary since there are no stack pages to load from disk */</span></div>
+<div class="line"><span class="lineno">  137</span> </div>
+<div class="line"><span class="lineno">  138</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  139</span><span class="comment">     * For stack, seg_prepare is not invoked -&gt; Page table initialization is done here</span></div>
+<div class="line"><span class="lineno">  140</span><span class="comment">     */</span></div>
+<div class="line"><span class="lineno">  141</span>    page_table = <a class="code hl_function" href="pt_8c.html#a5cdf67adcc4642bdbe46b80109fdcfe3">pt_create</a>(proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a56f0594253137778c977e5f0a0bcb5f8">num_pages</a>, proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a758b15a9974bdebf6f7e829cfdb72eb2">base_vaddr</a>);</div>
+<div class="line"><span class="lineno">  142</span> </div>
+<div class="line"><span class="lineno">  143</span>    <span class="keywordflow">if</span> (page_table == NULL) {</div>
+<div class="line"><span class="lineno">  144</span>        <span class="keywordflow">return</span> ENOMEM;</div>
+<div class="line"><span class="lineno">  145</span>    }</div>
+<div class="line"><span class="lineno">  146</span> </div>
+<div class="line"><span class="lineno">  147</span>    proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a518205ff88cb6892ce90a6f5ee393ee2">page_table</a> = page_table;</div>
+<div class="line"><span class="lineno">  148</span> </div>
+<div class="line"><span class="lineno">  149</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  150</span>}</div>
+<div class="ttc" id="apt_8c_html_a5cdf67adcc4642bdbe46b80109fdcfe3"><div class="ttname"><a href="pt_8c.html#a5cdf67adcc4642bdbe46b80109fdcfe3">pt_create</a></div><div class="ttdeci">pt_t * pt_create(unsigned long num_pages, vaddr_t base_address)</div><div class="ttdoc">Creates and initializes a new page table for a segment.</div><div class="ttdef"><b>Definition</b> <a href="pt_8c_source.html#l00083">pt.c:83</a></div></div>
+<div class="ttc" id="astructpt__t_html"><div class="ttname"><a href="structpt__t.html">pt_t</a></div><div class="ttdef"><b>Definition</b> <a href="pt_8h_source.html#l00029">pt.h:29</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="pt_8c_source.html#l00051">pt_create()</a>.</p>
+<p class="reference">References <a class="el" href="segment_8h_source.html#l00036">ps_t::base_vaddr</a>, <a class="el" href="segment_8h_source.html#l00039">ps_t::elf_vnode</a>, <a class="el" href="segment_8h_source.html#l00035">ps_t::file_offset</a>, <a class="el" href="segment_8h_source.html#l00037">ps_t::num_pages</a>, <a class="el" href="segment_8h_source.html#l00017">PAGE_STACK</a>, <a class="el" href="segment_8h_source.html#l00040">ps_t::page_table</a>, <a class="el" href="segment_8h_source.html#l00033">ps_t::permissions</a>, <a class="el" href="pt_8c_source.html#l00083">pt_create()</a>, <a class="el" href="segment_8h_source.html#l00034">ps_t::seg_size_bytes</a>, and <a class="el" href="segment_8h_source.html#l00038">ps_t::seg_size_words</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="segment_8c_af937af1fcc98521e39ae52004c676f44_cgraph.png" border="0" usemap="#asegment_8c_af937af1fcc98521e39ae52004c676f44_cgraph" loading="lazy" alt=""/></div>
 <map name="asegment_8c_af937af1fcc98521e39ae52004c676f44_cgraph" id="asegment_8c_af937af1fcc98521e39ae52004c676f44_cgraph">
-<area shape="rect" title=" " alt="" coords="5,81,129,107"/>
-<area shape="rect" href="pt_8c.html#a5cdf67adcc4642bdbe46b80109fdcfe3" title=" " alt="" coords="177,81,252,107"/>
+<area shape="rect" title="Defines a stack segment and allocates its page table." alt="" coords="5,81,129,107"/>
+<area shape="rect" href="pt_8c.html#a5cdf67adcc4642bdbe46b80109fdcfe3" title="Creates and initializes a new page table for a segment." alt="" coords="177,81,252,107"/>
 <area shape="poly" title=" " alt="" coords="129,92,161,92,161,97,129,97"/>
 <area shape="rect" href="kmalloc_8c.html#abcadc9c338f26c6c02616608dc6d81d3" title=" " alt="" coords="300,81,366,107"/>
 <area shape="poly" title=" " alt="" coords="252,92,284,92,284,97,252,97"/>
@@ -659,10 +758,10 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="segment_8c_af937af1fcc98521e39ae52004c676f44_icgraph.png" border="0" usemap="#asegment_8c_af937af1fcc98521e39ae52004c676f44_icgraph" loading="lazy" alt=""/></div>
 <map name="asegment_8c_af937af1fcc98521e39ae52004c676f44_icgraph" id="asegment_8c_af937af1fcc98521e39ae52004c676f44_icgraph">
-<area shape="rect" title=" " alt="" coords="288,31,411,56"/>
+<area shape="rect" title="Defines a stack segment and allocates its page table." alt="" coords="288,31,411,56"/>
 <area shape="rect" href="addrspace_8c.html#a471c1d9932aee8b4c2a5143acd6cd2e7" title=" " alt="" coords="124,5,240,31"/>
 <area shape="poly" title=" " alt="" coords="272,35,240,30,241,24,273,29"/>
-<area shape="rect" href="segment_8c.html#a0839619eeb1ad182b7ad8fa857807c7b" title=" " alt="" coords="143,55,220,80"/>
+<area shape="rect" href="segment_8c.html#a0839619eeb1ad182b7ad8fa857807c7b" title="Performs a deep copy of a segment into a destination segment." alt="" coords="143,55,220,80"/>
 <area shape="poly" title=" " alt="" coords="273,57,222,65,221,59,273,52"/>
 <area shape="rect" href="addrspace_8c.html#abb34eec3d9a85e6f6c877654863ff4e6" title=" " alt="" coords="5,55,76,80"/>
 <area shape="poly" title=" " alt="" coords="127,70,76,70,76,65,127,65"/>
@@ -680,44 +779,58 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">void seg_destroy </td>
           <td>(</td>
-          <td class="paramtype">ps_t *</td>          <td class="paramname"><span class="paramname"><em>proc_seg</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="structps__t.html">ps_t</a> *</td>          <td class="paramname"><span class="paramname"><em>proc_seg</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Destroys segment, freeing all associated memory resources </p>
 
-<p class="definition">Definition at line <a class="el" href="segment_8c_source.html#l00429">429</a> of file <a class="el" href="segment_8c_source.html">segment.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  429</span>                                {</div>
-<div class="line"><span class="lineno">  430</span> </div>
-<div class="line"><span class="lineno">  431</span>    KASSERT(proc_seg != NULL);</div>
-<div class="line"><span class="lineno">  432</span> </div>
-<div class="line"><span class="lineno">  433</span>    <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">  434</span><span class="comment">     * Page table clearing and destruction</span></div>
-<div class="line"><span class="lineno">  435</span><span class="comment">     */</span></div>
-<div class="line"><span class="lineno">  436</span>    <span class="keywordflow">if</span> (proc_seg-&gt;page_table != NULL) {</div>
-<div class="line"><span class="lineno">  437</span>        <a class="code hl_function" href="pt_8c.html#ad880827e5a1957fa82992cd570137dde">pt_clear_content</a>(proc_seg-&gt;page_table);</div>
-<div class="line"><span class="lineno">  438</span>        <a class="code hl_function" href="pt_8c.html#a723dda7c1673258af1d2adee614b0e96">pt_destroy</a>(proc_seg-&gt;page_table);</div>
-<div class="line"><span class="lineno">  439</span>    }</div>
-<div class="line"><span class="lineno">  440</span> </div>
-<div class="line"><span class="lineno">  441</span>    <a class="code hl_function" href="kmalloc_8c.html#a069f85a5001d71bc44d8be6532a4e432">kfree</a>(proc_seg);</div>
-<div class="line"><span class="lineno">  442</span>}</div>
+<p>Destroys the given segment, freeing all associated resources. </p>
+<p>The function performs the following steps:</p><ul>
+<li>Checks that the segment pointer (<em>proc_seg</em>) is valid.</li>
+<li>If the segment has a page table, clears its contents using <a class="el" href="pt_8c.html#ad880827e5a1957fa82992cd570137dde" title="Clears all resources associated with a page table.">pt_clear_content()</a>, freeing any physical or swapped pages associated with the segment.</li>
+<li>Calls <a class="el" href="pt_8c.html#a723dda7c1673258af1d2adee614b0e96" title="Releases all memory resources held by a page table.">pt_destroy()</a> to deallocate the page table structure itself.</li>
+<li>Frees the memory occupied by the segment structure using <a class="el" href="kmalloc_8c.html#a069f85a5001d71bc44d8be6532a4e432">kfree()</a>.</li>
+</ul>
+<p>This function is called during the destruction of an address space by <a class="el" href="addrspace_8c.html#a0fe3a41e0fff1baaa9840c0f98d4c3a5">as_destroy()</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">proc_seg</td><td>Pointer to the segment to destroy. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="segment_8c_source.html#l00557">557</a> of file <a class="el" href="segment_8c_source.html">segment.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  557</span>                                {</div>
+<div class="line"><span class="lineno">  558</span> </div>
+<div class="line"><span class="lineno">  559</span>    KASSERT(proc_seg != NULL);</div>
+<div class="line"><span class="lineno">  560</span> </div>
+<div class="line"><span class="lineno">  561</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  562</span><span class="comment">     * Page table clearing and destruction</span></div>
+<div class="line"><span class="lineno">  563</span><span class="comment">     */</span></div>
+<div class="line"><span class="lineno">  564</span>    <span class="keywordflow">if</span> (proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a518205ff88cb6892ce90a6f5ee393ee2">page_table</a> != NULL) {</div>
+<div class="line"><span class="lineno">  565</span>        <a class="code hl_function" href="pt_8c.html#ad880827e5a1957fa82992cd570137dde">pt_clear_content</a>(proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a518205ff88cb6892ce90a6f5ee393ee2">page_table</a>);</div>
+<div class="line"><span class="lineno">  566</span>        <a class="code hl_function" href="pt_8c.html#a723dda7c1673258af1d2adee614b0e96">pt_destroy</a>(proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a518205ff88cb6892ce90a6f5ee393ee2">page_table</a>);</div>
+<div class="line"><span class="lineno">  567</span>    }</div>
+<div class="line"><span class="lineno">  568</span> </div>
+<div class="line"><span class="lineno">  569</span>    <a class="code hl_function" href="kmalloc_8c.html#a069f85a5001d71bc44d8be6532a4e432">kfree</a>(proc_seg);</div>
+<div class="line"><span class="lineno">  570</span>}</div>
 <div class="ttc" id="akmalloc_8c_html_a069f85a5001d71bc44d8be6532a4e432"><div class="ttname"><a href="kmalloc_8c.html#a069f85a5001d71bc44d8be6532a4e432">kfree</a></div><div class="ttdeci">void kfree(void *ptr)</div><div class="ttdef"><b>Definition</b> <a href="kmalloc_8c_source.html#l01212">kmalloc.c:1212</a></div></div>
-<div class="ttc" id="apt_8c_html_a723dda7c1673258af1d2adee614b0e96"><div class="ttname"><a href="pt_8c.html#a723dda7c1673258af1d2adee614b0e96">pt_destroy</a></div><div class="ttdeci">void pt_destroy(pt_t *pt)</div><div class="ttdef"><b>Definition</b> <a href="pt_8c_source.html#l00256">pt.c:256</a></div></div>
-<div class="ttc" id="apt_8c_html_ad880827e5a1957fa82992cd570137dde"><div class="ttname"><a href="pt_8c.html#ad880827e5a1957fa82992cd570137dde">pt_clear_content</a></div><div class="ttdeci">void pt_clear_content(pt_t *pt)</div><div class="ttdef"><b>Definition</b> <a href="pt_8c_source.html#l00177">pt.c:177</a></div></div>
+<div class="ttc" id="apt_8c_html_a723dda7c1673258af1d2adee614b0e96"><div class="ttname"><a href="pt_8c.html#a723dda7c1673258af1d2adee614b0e96">pt_destroy</a></div><div class="ttdeci">void pt_destroy(pt_t *pt)</div><div class="ttdoc">Releases all memory resources held by a page table.</div><div class="ttdef"><b>Definition</b> <a href="pt_8c_source.html#l00373">pt.c:373</a></div></div>
+<div class="ttc" id="apt_8c_html_ad880827e5a1957fa82992cd570137dde"><div class="ttname"><a href="pt_8c.html#ad880827e5a1957fa82992cd570137dde">pt_clear_content</a></div><div class="ttdeci">void pt_clear_content(pt_t *pt)</div><div class="ttdoc">Clears all resources associated with a page table.</div><div class="ttdef"><b>Definition</b> <a href="pt_8c_source.html#l00251">pt.c:251</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="kmalloc_8c_source.html#l01212">kfree()</a>, <a class="el" href="pt_8c_source.html#l00177">pt_clear_content()</a>, and <a class="el" href="pt_8c_source.html#l00256">pt_destroy()</a>.</p>
+<p class="reference">References <a class="el" href="kmalloc_8c_source.html#l01212">kfree()</a>, <a class="el" href="segment_8h_source.html#l00040">ps_t::page_table</a>, <a class="el" href="pt_8c_source.html#l00251">pt_clear_content()</a>, and <a class="el" href="pt_8c_source.html#l00373">pt_destroy()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="segment_8c_a0ace4264a97a30146480814b9bc5da5a_cgraph.png" border="0" usemap="#asegment_8c_a0ace4264a97a30146480814b9bc5da5a_cgraph" loading="lazy" alt=""/></div>
 <map name="asegment_8c_a0ace4264a97a30146480814b9bc5da5a_cgraph" id="asegment_8c_a0ace4264a97a30146480814b9bc5da5a_cgraph">
-<area shape="rect" title=" " alt="" coords="5,116,98,142"/>
+<area shape="rect" title="Destroys the given segment, freeing all associated resources." alt="" coords="5,116,98,142"/>
 <area shape="rect" href="kmalloc_8c.html#a069f85a5001d71bc44d8be6532a4e432" title=" " alt="" coords="310,65,360,91"/>
 <area shape="poly" title=" " alt="" coords="97,113,145,101,224,88,294,79,294,85,225,93,146,106,98,118"/>
-<area shape="rect" href="pt_8c.html#ad880827e5a1957fa82992cd570137dde" title=" " alt="" coords="276,200,393,226"/>
+<area shape="rect" href="pt_8c.html#ad880827e5a1957fa82992cd570137dde" title="Clears all resources associated with a page table." alt="" coords="276,200,393,226"/>
 <area shape="poly" title=" " alt="" coords="99,140,275,192,273,198,97,145"/>
-<area shape="rect" href="pt_8c.html#a723dda7c1673258af1d2adee614b0e96" title=" " alt="" coords="146,116,228,142"/>
+<area shape="rect" href="pt_8c.html#a723dda7c1673258af1d2adee614b0e96" title="Releases all memory resources held by a page table." alt="" coords="146,116,228,142"/>
 <area shape="poly" title=" " alt="" coords="98,126,130,126,130,132,98,132"/>
 <area shape="rect" href="coremap_8c.html#aab791f4b91ed9ad7b7fb668e93d88c53" title=" " alt="" coords="609,5,701,31"/>
 <area shape="poly" title=" " alt="" coords="360,69,441,50,593,24,594,29,442,55,361,74"/>
@@ -751,7 +864,7 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="segment_8c_a0ace4264a97a30146480814b9bc5da5a_icgraph.png" border="0" usemap="#asegment_8c_a0ace4264a97a30146480814b9bc5da5a_icgraph" loading="lazy" alt=""/></div>
 <map name="asegment_8c_a0ace4264a97a30146480814b9bc5da5a_icgraph" id="asegment_8c_a0ace4264a97a30146480814b9bc5da5a_icgraph">
-<area shape="rect" title=" " alt="" coords="257,5,349,31"/>
+<area shape="rect" title="Destroys the given segment, freeing all associated resources." alt="" coords="257,5,349,31"/>
 <area shape="rect" href="addrspace_8c.html#abb34eec3d9a85e6f6c877654863ff4e6" title=" " alt="" coords="5,5,76,31"/>
 <area shape="poly" title=" " alt="" coords="241,21,76,21,76,16,241,16"/>
 <area shape="rect" href="addrspace_8c.html#a0fe3a41e0fff1baaa9840c0f98d4c3a5" title=" " alt="" coords="124,31,209,56"/>
@@ -771,7 +884,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">paddr_t seg_get_paddr </td>
           <td>(</td>
-          <td class="paramtype">ps_t *</td>          <td class="paramname"><span class="paramname"><em>proc_seg</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structps__t.html">ps_t</a> *</td>          <td class="paramname"><span class="paramname"><em>proc_seg</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -780,32 +893,42 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Retrieves physical address of the page to which the given virtual address belongs Sort of wrapper for pt_get_entry, except for some checks </p>
 
-<p class="definition">Definition at line <a class="el" href="segment_8c_source.html#l00194">194</a> of file <a class="el" href="segment_8c_source.html">segment.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  194</span>                                                     {</div>
-<div class="line"><span class="lineno">  195</span> </div>
-<div class="line"><span class="lineno">  196</span>    paddr_t paddr;</div>
-<div class="line"><span class="lineno">  197</span> </div>
-<div class="line"><span class="lineno">  198</span>    KASSERT(proc_seg != NULL);</div>
-<div class="line"><span class="lineno">  199</span>    KASSERT(proc_seg-&gt;page_table != NULL);</div>
-<div class="line"><span class="lineno">  200</span> </div>
-<div class="line"><span class="lineno">  201</span>    paddr = <a class="code hl_function" href="pt_8c.html#af5760b47a5aa1e3affd079390288e74a">pt_get_entry</a>(proc_seg-&gt;page_table, vaddr);</div>
-<div class="line"><span class="lineno">  202</span> </div>
-<div class="line"><span class="lineno">  203</span>    <span class="keywordflow">return</span> paddr;</div>
-<div class="line"><span class="lineno">  204</span>}</div>
-<div class="ttc" id="apt_8c_html_af5760b47a5aa1e3affd079390288e74a"><div class="ttname"><a href="pt_8c.html#af5760b47a5aa1e3affd079390288e74a">pt_get_entry</a></div><div class="ttdeci">paddr_t pt_get_entry(pt_t *pt, vaddr_t vaddr)</div><div class="ttdef"><b>Definition</b> <a href="pt_8c_source.html#l00122">pt.c:122</a></div></div>
+<p>Retrieves the physical address of a memory page for a given virtual address. </p>
+<p>Invoked by <em>vm_fault</em> after a TLB miss. The function uses <a class="el" href="pt_8c.html#af5760b47a5aa1e3affd079390288e74a" title="Retrieves the physical address of a page from a virtual address.">pt_get_entry()</a> from the page table module (<em>pt</em>) to find the corresponding entry and return its physical address.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">proc_seg</td><td>Pointer to the segment containing the page table. </td></tr>
+    <tr><td class="paramname">vaddr</td><td>Virtual address that caused the TLB miss.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Physical address corresponding to the given virtual address. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="segment_8c_source.html#l00266">266</a> of file <a class="el" href="segment_8c_source.html">segment.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  266</span>                                                     {</div>
+<div class="line"><span class="lineno">  267</span> </div>
+<div class="line"><span class="lineno">  268</span>    paddr_t paddr;</div>
+<div class="line"><span class="lineno">  269</span> </div>
+<div class="line"><span class="lineno">  270</span>    KASSERT(proc_seg != NULL);</div>
+<div class="line"><span class="lineno">  271</span>    KASSERT(proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a518205ff88cb6892ce90a6f5ee393ee2">page_table</a> != NULL);</div>
+<div class="line"><span class="lineno">  272</span> </div>
+<div class="line"><span class="lineno">  273</span>    paddr = <a class="code hl_function" href="pt_8c.html#af5760b47a5aa1e3affd079390288e74a">pt_get_entry</a>(proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a518205ff88cb6892ce90a6f5ee393ee2">page_table</a>, vaddr);</div>
+<div class="line"><span class="lineno">  274</span> </div>
+<div class="line"><span class="lineno">  275</span>    <span class="keywordflow">return</span> paddr;</div>
+<div class="line"><span class="lineno">  276</span>}</div>
+<div class="ttc" id="apt_8c_html_af5760b47a5aa1e3affd079390288e74a"><div class="ttname"><a href="pt_8c.html#af5760b47a5aa1e3affd079390288e74a">pt_get_entry</a></div><div class="ttdeci">paddr_t pt_get_entry(pt_t *pt, vaddr_t vaddr)</div><div class="ttdoc">Retrieves the physical address of a page from a virtual address.</div><div class="ttdef"><b>Definition</b> <a href="pt_8c_source.html#l00178">pt.c:178</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="pt_8c_source.html#l00122">pt_get_entry()</a>.</p>
+<p class="reference">References <a class="el" href="segment_8h_source.html#l00040">ps_t::page_table</a>, and <a class="el" href="pt_8c_source.html#l00178">pt_get_entry()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="segment_8c_a116fbd9abf7940694c4a5e653574cff0_cgraph.png" border="0" usemap="#asegment_8c_a116fbd9abf7940694c4a5e653574cff0_cgraph" loading="lazy" alt=""/></div>
 <map name="asegment_8c_a116fbd9abf7940694c4a5e653574cff0_cgraph" id="asegment_8c_a116fbd9abf7940694c4a5e653574cff0_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,112,31"/>
-<area shape="rect" href="pt_8c.html#af5760b47a5aa1e3affd079390288e74a" title=" " alt="" coords="160,5,253,31"/>
+<area shape="rect" title="Retrieves the physical address of a memory page for a given virtual address." alt="" coords="5,5,112,31"/>
+<area shape="rect" href="pt_8c.html#af5760b47a5aa1e3affd079390288e74a" title="Retrieves the physical address of a page from a virtual address." alt="" coords="160,5,253,31"/>
 <area shape="poly" title=" " alt="" coords="112,16,144,16,144,21,112,21"/>
-<area shape="rect" href="pt_8c.html#a2737376ccdeaaf8b57b69fb5e4186cd5" title=" " alt="" coords="301,5,432,31"/>
+<area shape="rect" href="pt_8c.html#a2737376ccdeaaf8b57b69fb5e4186cd5" title="Computes the page table index corresponding to a given virtual address." alt="" coords="301,5,432,31"/>
 <area shape="poly" title=" " alt="" coords="253,16,285,16,285,21,253,21"/>
 </map>
 </div>
@@ -814,7 +937,7 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="segment_8c_a116fbd9abf7940694c4a5e653574cff0_icgraph.png" border="0" usemap="#asegment_8c_a116fbd9abf7940694c4a5e653574cff0_icgraph" loading="lazy" alt=""/></div>
 <map name="asegment_8c_a116fbd9abf7940694c4a5e653574cff0_icgraph" id="asegment_8c_a116fbd9abf7940694c4a5e653574cff0_icgraph">
-<area shape="rect" title=" " alt="" coords="125,5,231,31"/>
+<area shape="rect" title="Retrieves the physical address of a memory page for a given virtual address." alt="" coords="125,5,231,31"/>
 <area shape="rect" href="pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606" title=" " alt="" coords="5,5,77,31"/>
 <area shape="poly" title=" " alt="" coords="109,21,77,21,77,16,109,16"/>
 </map>
@@ -831,7 +954,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">int seg_load_page </td>
           <td>(</td>
-          <td class="paramtype">ps_t *</td>          <td class="paramname"><span class="paramname"><em>proc_seg</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structps__t.html">ps_t</a> *</td>          <td class="paramname"><span class="paramname"><em>proc_seg</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -845,183 +968,203 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Physically loads a new page in memory: it consists in a read operation from ELF file. Invoked only for text and data segment, not stack, and only if page has never been loaded before; in other cases, it is only swapped in, using the proper function seg_swap_in, from the swapfile. No operations on the page table are performed here. </p>
 
-<p class="definition">Definition at line <a class="el" href="segment_8c_source.html#l00224">224</a> of file <a class="el" href="segment_8c_source.html">segment.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  224</span>                                                                {</div>
-<div class="line"><span class="lineno">  225</span> </div>
-<div class="line"><span class="lineno">  226</span>    vaddr_t page_seg_base_vaddr, seg_base_offset_in_page, previous_pages_offset;</div>
-<div class="line"><span class="lineno">  227</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> index;</div>
-<div class="line"><span class="lineno">  228</span>    paddr_t load_paddr;</div>
-<div class="line"><span class="lineno">  229</span>    <span class="keywordtype">size_t</span> load_len_bytes;</div>
-<div class="line"><span class="lineno">  230</span>    off_t elf_offset;</div>
-<div class="line"><span class="lineno">  231</span>    <span class="keyword">struct </span>iovec iovec;</div>
-<div class="line"><span class="lineno">  232</span>    <span class="keyword">struct </span>uio uio;</div>
-<div class="line"><span class="lineno">  233</span>    <span class="keywordtype">int</span> result;</div>
-<div class="line"><span class="lineno">  234</span> </div>
-<div class="line"><span class="lineno">  235</span>    KASSERT(proc_seg != NULL);</div>
-<div class="line"><span class="lineno">  236</span>    KASSERT(proc_seg-&gt;elf_vnode != NULL);</div>
-<div class="line"><span class="lineno">  237</span>    </div>
-<div class="line"><span class="lineno">  238</span>    <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">  239</span><span class="comment">     * Segment start virtual address, page aligned. Used</span></div>
-<div class="line"><span class="lineno">  240</span><span class="comment">     * to compute index of entry in page table.</span></div>
-<div class="line"><span class="lineno">  241</span><span class="comment">     */</span></div>
-<div class="line"><span class="lineno">  242</span>    page_seg_base_vaddr = proc_seg-&gt;base_vaddr &amp; PAGE_FRAME;</div>
-<div class="line"><span class="lineno">  243</span>    index = (vaddr - page_seg_base_vaddr) / PAGE_SIZE;</div>
-<div class="line"><span class="lineno">  244</span> </div>
-<div class="line"><span class="lineno">  245</span>    KASSERT(index &lt; proc_seg-&gt;num_pages);</div>
-<div class="line"><span class="lineno">  246</span> </div>
-<div class="line"><span class="lineno">  247</span>    <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">  248</span><span class="comment">     *  Offset of segment start virtual address in its first page</span></div>
-<div class="line"><span class="lineno">  249</span><span class="comment">     */</span>  </div>
-<div class="line"><span class="lineno">  250</span>    seg_base_offset_in_page = proc_seg-&gt;base_vaddr &amp; (~PAGE_FRAME);</div>
-<div class="line"><span class="lineno">  251</span> </div>
-<div class="line"><span class="lineno">  252</span>    <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">  253</span><span class="comment">     * Faulty virtual address is in first page. Segment virtual space could</span></div>
-<div class="line"><span class="lineno">  254</span><span class="comment">     * begin with an internal page offset: page loading must start from begin of</span></div>
-<div class="line"><span class="lineno">  255</span><span class="comment">     * segment for needed length, zeroing the starting (and final, if needed)</span></div>
-<div class="line"><span class="lineno">  256</span><span class="comment">     * portion of the physical frame.</span></div>
-<div class="line"><span class="lineno">  257</span><span class="comment">     */</span></div>
-<div class="line"><span class="lineno">  258</span>    <span class="keywordflow">if</span> (index == 0) {</div>
-<div class="line"><span class="lineno">  259</span>        <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">  260</span><span class="comment">         * Physical frame is filled as it was in the ELF file</span></div>
-<div class="line"><span class="lineno">  261</span><span class="comment">         */</span></div>
-<div class="line"><span class="lineno">  262</span>        load_paddr = paddr + seg_base_offset_in_page;</div>
-<div class="line"><span class="lineno">  263</span> </div>
-<div class="line"><span class="lineno">  264</span>        <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">  265</span><span class="comment">         * Loading starts from the beginning of the segment virtual space</span></div>
-<div class="line"><span class="lineno">  266</span><span class="comment">         */</span></div>
-<div class="line"><span class="lineno">  267</span>        elf_offset = proc_seg-&gt;file_offset;</div>
-<div class="line"><span class="lineno">  268</span> </div>
-<div class="line"><span class="lineno">  269</span>        <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">  270</span><span class="comment">         * If the number of bytes to load is limited to the current page, all</span></div>
-<div class="line"><span class="lineno">  271</span><span class="comment">         * segment is loaded, otherwise only the portion in the current page</span></div>
-<div class="line"><span class="lineno">  272</span><span class="comment">         * is loaded</span></div>
-<div class="line"><span class="lineno">  273</span><span class="comment">         */</span></div>
-<div class="line"><span class="lineno">  274</span>        <span class="keywordflow">if</span> (proc_seg-&gt;seg_size_bytes &gt; PAGE_SIZE - seg_base_offset_in_page) {</div>
-<div class="line"><span class="lineno">  275</span>            load_len_bytes = PAGE_SIZE - seg_base_offset_in_page;</div>
-<div class="line"><span class="lineno">  276</span>        }</div>
-<div class="line"><span class="lineno">  277</span>        <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  278</span>            load_len_bytes = proc_seg-&gt;seg_size_bytes;</div>
-<div class="line"><span class="lineno">  279</span>        }</div>
-<div class="line"><span class="lineno">  280</span>    }</div>
-<div class="line"><span class="lineno">  281</span>    <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">  282</span><span class="comment">     * Faulty virtual address is in last page. Loading point is at page beginning,</span></div>
-<div class="line"><span class="lineno">  283</span><span class="comment">     * number of bytes to read depend to the length of the segment virtual space.</span></div>
-<div class="line"><span class="lineno">  284</span><span class="comment">     * The other portion of the page must be zeroed.</span></div>
-<div class="line"><span class="lineno">  285</span><span class="comment">     */</span></div>
-<div class="line"><span class="lineno">  286</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span> (index == proc_seg-&gt;num_pages - 1) {</div>
-<div class="line"><span class="lineno">  287</span>        </div>
-<div class="line"><span class="lineno">  288</span>        <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">  289</span><span class="comment">         * Loading starts at page beginning</span></div>
-<div class="line"><span class="lineno">  290</span><span class="comment">         */</span></div>
-<div class="line"><span class="lineno">  291</span>        load_paddr = paddr;</div>
-<div class="line"><span class="lineno">  292</span> </div>
-<div class="line"><span class="lineno">  293</span>        <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">  294</span><span class="comment">         * Offset in ELF is given by:</span></div>
-<div class="line"><span class="lineno">  295</span><span class="comment">         * - segment offset in ELF</span></div>
-<div class="line"><span class="lineno">  296</span><span class="comment">         * - number of bytes of previous pages</span></div>
-<div class="line"><span class="lineno">  297</span><span class="comment">         * - removing the base offset of the segment in the first page</span></div>
-<div class="line"><span class="lineno">  298</span><span class="comment">         */</span></div>
-<div class="line"><span class="lineno">  299</span>        previous_pages_offset = (proc_seg-&gt;num_pages - 1) * PAGE_SIZE - seg_base_offset_in_page;</div>
-<div class="line"><span class="lineno">  300</span>        elf_offset = proc_seg-&gt;file_offset + previous_pages_offset;</div>
-<div class="line"><span class="lineno">  301</span> </div>
-<div class="line"><span class="lineno">  302</span>        <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">  303</span><span class="comment">         * The number of bytes to read could be:</span></div>
-<div class="line"><span class="lineno">  304</span><span class="comment">         * - 0: the effective dimension of the segment is lower than what can be stored in the pages allocated for it</span></div>
-<div class="line"><span class="lineno">  305</span><span class="comment">         *      and the faulty address is there</span></div>
-<div class="line"><span class="lineno">  306</span><span class="comment">         * - &gt;0: there is some content of the segment to read in the current page</span></div>
-<div class="line"><span class="lineno">  307</span><span class="comment">         */</span></div>
-<div class="line"><span class="lineno">  308</span>        <span class="keywordflow">if</span> (proc_seg-&gt;seg_size_bytes &lt;= previous_pages_offset) {</div>
-<div class="line"><span class="lineno">  309</span>            load_len_bytes = 0;</div>
-<div class="line"><span class="lineno">  310</span>        }</div>
-<div class="line"><span class="lineno">  311</span>        <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  312</span>            load_len_bytes = proc_seg-&gt;seg_size_bytes - previous_pages_offset;</div>
-<div class="line"><span class="lineno">  313</span>        }</div>
-<div class="line"><span class="lineno">  314</span>    }</div>
-<div class="line"><span class="lineno">  315</span>    <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">  316</span><span class="comment">     * Faulty address is inside a middle page. Loading point is at page beginning,</span></div>
-<div class="line"><span class="lineno">  317</span><span class="comment">     * file offset depend on page index; the number of bytes to read could be the whole page,</span></div>
-<div class="line"><span class="lineno">  318</span><span class="comment">     * a portion of it or it could be zero. The other portion of the page must be zeroed.</span></div>
-<div class="line"><span class="lineno">  319</span><span class="comment">     */</span></div>
-<div class="line"><span class="lineno">  320</span>    <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  321</span>        <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">  322</span><span class="comment">         * Loading starts at page beginning</span></div>
-<div class="line"><span class="lineno">  323</span><span class="comment">         */</span></div>
-<div class="line"><span class="lineno">  324</span>        load_paddr = paddr;</div>
-<div class="line"><span class="lineno">  325</span> </div>
-<div class="line"><span class="lineno">  326</span>        <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">  327</span><span class="comment">         * Offset in ELF is computed as in the previous case</span></div>
-<div class="line"><span class="lineno">  328</span><span class="comment">         */</span></div>
-<div class="line"><span class="lineno">  329</span>        previous_pages_offset = index * PAGE_SIZE - seg_base_offset_in_page;</div>
-<div class="line"><span class="lineno">  330</span>        elf_offset = proc_seg-&gt;file_offset + previous_pages_offset;</div>
+<p>Dynamically loads a page from the executable into memory. </p>
+<p>Given a segment and a virtual address, this function loads the corresponding page into a provided physical address if the page is not already resident or swapped out. It handles first, last, and intermediate pages differently due to possible offsets and partial page usage.</p>
+<p>The function computes:</p><ul>
+<li>load_paddr: the physical address where the page should be loaded.</li>
+<li>load_len_bytes: the number of bytes to read from the ELF file.</li>
+<li>elf_offset: offset in the ELF file to start reading from.</li>
+</ul>
+<p>The memory area for the page is zeroed before reading. The actual reading is performed via uio_kinit() and VOP_READ(). Page fault statistics are updated depending on whether the page is zeroed or read from the executable.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">proc_seg</td><td>Pointer to the segment containing the page. </td></tr>
+    <tr><td class="paramname">vaddr</td><td>Virtual address of the page to load. </td></tr>
+    <tr><td class="paramname">paddr</td><td>Physical address where the page will be loaded.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, or an error code if reading from the executable fails or is truncated. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="segment_8c_source.html#l00321">321</a> of file <a class="el" href="segment_8c_source.html">segment.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  321</span>                                                                {</div>
+<div class="line"><span class="lineno">  322</span> </div>
+<div class="line"><span class="lineno">  323</span>    vaddr_t page_seg_base_vaddr, seg_base_offset_in_page, previous_pages_offset;</div>
+<div class="line"><span class="lineno">  324</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> index;</div>
+<div class="line"><span class="lineno">  325</span>    paddr_t load_paddr;</div>
+<div class="line"><span class="lineno">  326</span>    <span class="keywordtype">size_t</span> load_len_bytes;</div>
+<div class="line"><span class="lineno">  327</span>    off_t elf_offset;</div>
+<div class="line"><span class="lineno">  328</span>    <span class="keyword">struct </span>iovec iovec;</div>
+<div class="line"><span class="lineno">  329</span>    <span class="keyword">struct </span>uio uio;</div>
+<div class="line"><span class="lineno">  330</span>    <span class="keywordtype">int</span> result;</div>
 <div class="line"><span class="lineno">  331</span> </div>
-<div class="line"><span class="lineno">  332</span>        <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">  333</span><span class="comment">         * The number of bytes to read could be:</span></div>
-<div class="line"><span class="lineno">  334</span><span class="comment">         * - 0: as in previous case</span></div>
-<div class="line"><span class="lineno">  335</span><span class="comment">         * - PAGE_SIZE: the segment does not finish in the current page, so this must be fully loaded</span></div>
-<div class="line"><span class="lineno">  336</span><span class="comment">         * - otherwise: the segment ends in the current page, but this is not the last one allocated for the segment</span></div>
-<div class="line"><span class="lineno">  337</span><span class="comment">         */</span></div>
-<div class="line"><span class="lineno">  338</span>        <span class="keywordflow">if</span> (proc_seg-&gt;seg_size_bytes &lt;= previous_pages_offset) {</div>
-<div class="line"><span class="lineno">  339</span>            load_len_bytes = 0;</div>
-<div class="line"><span class="lineno">  340</span>        }</div>
-<div class="line"><span class="lineno">  341</span>        <span class="keywordflow">else</span> <span class="keywordflow">if</span> (proc_seg-&gt;seg_size_bytes &gt; PAGE_SIZE + previous_pages_offset) {</div>
-<div class="line"><span class="lineno">  342</span>            load_len_bytes = PAGE_SIZE;</div>
-<div class="line"><span class="lineno">  343</span>        }</div>
-<div class="line"><span class="lineno">  344</span>        <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  345</span>            load_len_bytes = proc_seg-&gt;seg_size_bytes - previous_pages_offset;</div>
-<div class="line"><span class="lineno">  346</span>        }</div>
-<div class="line"><span class="lineno">  347</span>    }</div>
+<div class="line"><span class="lineno">  332</span>    KASSERT(proc_seg != NULL);</div>
+<div class="line"><span class="lineno">  333</span>    KASSERT(proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a3cc52a094e61240dcc35bc9c5298b674">elf_vnode</a> != NULL);</div>
+<div class="line"><span class="lineno">  334</span>    </div>
+<div class="line"><span class="lineno">  335</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  336</span><span class="comment">     * Segment start virtual address, page aligned. Used</span></div>
+<div class="line"><span class="lineno">  337</span><span class="comment">     * to compute index of entry in page table.</span></div>
+<div class="line"><span class="lineno">  338</span><span class="comment">     */</span></div>
+<div class="line"><span class="lineno">  339</span>    page_seg_base_vaddr = proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a758b15a9974bdebf6f7e829cfdb72eb2">base_vaddr</a> &amp; PAGE_FRAME;</div>
+<div class="line"><span class="lineno">  340</span>    index = (vaddr - page_seg_base_vaddr) / PAGE_SIZE;</div>
+<div class="line"><span class="lineno">  341</span> </div>
+<div class="line"><span class="lineno">  342</span>    KASSERT(index &lt; proc_seg-&gt;num_pages);</div>
+<div class="line"><span class="lineno">  343</span> </div>
+<div class="line"><span class="lineno">  344</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  345</span><span class="comment">     *  Offset of segment start virtual address in its first page</span></div>
+<div class="line"><span class="lineno">  346</span><span class="comment">     */</span>  </div>
+<div class="line"><span class="lineno">  347</span>    seg_base_offset_in_page = proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a758b15a9974bdebf6f7e829cfdb72eb2">base_vaddr</a> &amp; (~PAGE_FRAME);</div>
 <div class="line"><span class="lineno">  348</span> </div>
 <div class="line"><span class="lineno">  349</span>    <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">  350</span><span class="comment">     * The physical frame corresponding to the page to load</span></div>
-<div class="line"><span class="lineno">  351</span><span class="comment">     * is zeroed: it will be filled (if necessary) using VOP_READ</span></div>
-<div class="line"><span class="lineno">  352</span><span class="comment">     */</span></div>
-<div class="line"><span class="lineno">  353</span>    bzero((<span class="keywordtype">void</span> *)PADDR_TO_KVADDR(paddr), PAGE_SIZE);</div>
-<div class="line"><span class="lineno">  354</span> </div>
-<div class="line"><span class="lineno">  355</span>    <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">  356</span><span class="comment">     * Update statistics:</span></div>
-<div class="line"><span class="lineno">  357</span><span class="comment">     * - if there are no bytes to read, it is a page fault requiring a new zeroed page</span></div>
-<div class="line"><span class="lineno">  358</span><span class="comment">     * - otherwise, it is a page fault that requires a read operation from ELF file and, consequently, from disk</span></div>
-<div class="line"><span class="lineno">  359</span><span class="comment">     */</span></div>
-<div class="line"><span class="lineno">  360</span>    <span class="keywordflow">if</span> (load_len_bytes == 0) {</div>
-<div class="line"><span class="lineno">  361</span>        <a class="code hl_function" href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93">vmstats_increment</a>(VMSTAT_PAGE_FAULT_ZERO);</div>
-<div class="line"><span class="lineno">  362</span>    }</div>
-<div class="line"><span class="lineno">  363</span>    <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  364</span>        <a class="code hl_function" href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93">vmstats_increment</a>(VMSTAT_PAGE_FAULT_DISK);</div>
-<div class="line"><span class="lineno">  365</span>        <a class="code hl_function" href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93">vmstats_increment</a>(VMSTAT_PAGE_FAULT_ELF);</div>
-<div class="line"><span class="lineno">  366</span>    }</div>
-<div class="line"><span class="lineno">  367</span> </div>
-<div class="line"><span class="lineno">  368</span>    <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">  369</span><span class="comment">     * Read from ELF file, given physical start addres in memory, start offset in ELF file</span></div>
-<div class="line"><span class="lineno">  370</span><span class="comment">     * and number of bytes to read </span></div>
-<div class="line"><span class="lineno">  371</span><span class="comment">     */</span></div>
-<div class="line"><span class="lineno">  372</span>    uio_kinit(&amp;iovec, &amp;uio, (<span class="keywordtype">void</span> *)PADDR_TO_KVADDR(load_paddr), load_len_bytes, elf_offset, UIO_READ);</div>
-<div class="line"><span class="lineno">  373</span>    result = VOP_READ(proc_seg-&gt;elf_vnode, &amp;uio);</div>
-<div class="line"><span class="lineno">  374</span> </div>
-<div class="line"><span class="lineno">  375</span>    <span class="keywordflow">if</span> (result) {</div>
-<div class="line"><span class="lineno">  376</span>        <span class="keywordflow">return</span> result;</div>
+<div class="line"><span class="lineno">  350</span><span class="comment">     * Faulty virtual address is in first page. Segment virtual space could</span></div>
+<div class="line"><span class="lineno">  351</span><span class="comment">     * begin with an internal page offset: page loading must start from begin of</span></div>
+<div class="line"><span class="lineno">  352</span><span class="comment">     * segment for needed length, zeroing the starting (and final, if needed)</span></div>
+<div class="line"><span class="lineno">  353</span><span class="comment">     * portion of the physical frame.</span></div>
+<div class="line"><span class="lineno">  354</span><span class="comment">     */</span></div>
+<div class="line"><span class="lineno">  355</span>    <span class="keywordflow">if</span> (index == 0) {</div>
+<div class="line"><span class="lineno">  356</span>        <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  357</span><span class="comment">         * Physical frame is filled as it was in the ELF file</span></div>
+<div class="line"><span class="lineno">  358</span><span class="comment">         */</span></div>
+<div class="line"><span class="lineno">  359</span>        load_paddr = paddr + seg_base_offset_in_page;</div>
+<div class="line"><span class="lineno">  360</span> </div>
+<div class="line"><span class="lineno">  361</span>        <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  362</span><span class="comment">         * Loading starts from the beginning of the segment virtual space</span></div>
+<div class="line"><span class="lineno">  363</span><span class="comment">         */</span></div>
+<div class="line"><span class="lineno">  364</span>        elf_offset = proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a553d0de9d0199e755fcd83a02add9d81">file_offset</a>;</div>
+<div class="line"><span class="lineno">  365</span> </div>
+<div class="line"><span class="lineno">  366</span>        <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  367</span><span class="comment">         * If the number of bytes to load is limited to the current page, all</span></div>
+<div class="line"><span class="lineno">  368</span><span class="comment">         * segment is loaded, otherwise only the portion in the current page</span></div>
+<div class="line"><span class="lineno">  369</span><span class="comment">         * is loaded</span></div>
+<div class="line"><span class="lineno">  370</span><span class="comment">         */</span></div>
+<div class="line"><span class="lineno">  371</span>        <span class="keywordflow">if</span> (proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a67e0e8477efa50498d66dd865f901280">seg_size_bytes</a> &gt; PAGE_SIZE - seg_base_offset_in_page) {</div>
+<div class="line"><span class="lineno">  372</span>            load_len_bytes = PAGE_SIZE - seg_base_offset_in_page;</div>
+<div class="line"><span class="lineno">  373</span>        }</div>
+<div class="line"><span class="lineno">  374</span>        <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  375</span>            load_len_bytes = proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a67e0e8477efa50498d66dd865f901280">seg_size_bytes</a>;</div>
+<div class="line"><span class="lineno">  376</span>        }</div>
 <div class="line"><span class="lineno">  377</span>    }</div>
-<div class="line"><span class="lineno">  378</span> </div>
-<div class="line"><span class="lineno">  379</span>    <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">  380</span><span class="comment">     * Successful read, but stopped before reading all bytes for some reason</span></div>
-<div class="line"><span class="lineno">  381</span><span class="comment">     */</span></div>
-<div class="line"><span class="lineno">  382</span>    <span class="keywordflow">if</span> (uio.uio_resid &gt; 0) {</div>
-<div class="line"><span class="lineno">  383</span>        kprintf(<span class="stringliteral">&quot;Error: truncated read on executable&quot;</span>);</div>
-<div class="line"><span class="lineno">  384</span>        <span class="keywordflow">return</span> ENOEXEC;</div>
-<div class="line"><span class="lineno">  385</span>    }</div>
-<div class="line"><span class="lineno">  386</span> </div>
-<div class="line"><span class="lineno">  387</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  388</span>}</div>
+<div class="line"><span class="lineno">  378</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  379</span><span class="comment">     * Faulty virtual address is in last page. Loading point is at page beginning,</span></div>
+<div class="line"><span class="lineno">  380</span><span class="comment">     * number of bytes to read depend to the length of the segment virtual space.</span></div>
+<div class="line"><span class="lineno">  381</span><span class="comment">     * The other portion of the page must be zeroed.</span></div>
+<div class="line"><span class="lineno">  382</span><span class="comment">     */</span></div>
+<div class="line"><span class="lineno">  383</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span> (index == proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a56f0594253137778c977e5f0a0bcb5f8">num_pages</a> - 1) {</div>
+<div class="line"><span class="lineno">  384</span>        </div>
+<div class="line"><span class="lineno">  385</span>        <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  386</span><span class="comment">         * Loading starts at page beginning</span></div>
+<div class="line"><span class="lineno">  387</span><span class="comment">         */</span></div>
+<div class="line"><span class="lineno">  388</span>        load_paddr = paddr;</div>
+<div class="line"><span class="lineno">  389</span> </div>
+<div class="line"><span class="lineno">  390</span>        <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  391</span><span class="comment">         * Offset in ELF is given by:</span></div>
+<div class="line"><span class="lineno">  392</span><span class="comment">         * - segment offset in ELF</span></div>
+<div class="line"><span class="lineno">  393</span><span class="comment">         * - number of bytes of previous pages</span></div>
+<div class="line"><span class="lineno">  394</span><span class="comment">         * - removing the base offset of the segment in the first page</span></div>
+<div class="line"><span class="lineno">  395</span><span class="comment">         */</span></div>
+<div class="line"><span class="lineno">  396</span>        previous_pages_offset = (proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a56f0594253137778c977e5f0a0bcb5f8">num_pages</a> - 1) * PAGE_SIZE - seg_base_offset_in_page;</div>
+<div class="line"><span class="lineno">  397</span>        elf_offset = proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a553d0de9d0199e755fcd83a02add9d81">file_offset</a> + previous_pages_offset;</div>
+<div class="line"><span class="lineno">  398</span> </div>
+<div class="line"><span class="lineno">  399</span>        <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  400</span><span class="comment">         * The number of bytes to read could be:</span></div>
+<div class="line"><span class="lineno">  401</span><span class="comment">         * - 0: the effective dimension of the segment is lower than what can be stored in the pages allocated for it</span></div>
+<div class="line"><span class="lineno">  402</span><span class="comment">         *      and the faulty address is there</span></div>
+<div class="line"><span class="lineno">  403</span><span class="comment">         * - &gt;0: there is some content of the segment to read in the current page</span></div>
+<div class="line"><span class="lineno">  404</span><span class="comment">         */</span></div>
+<div class="line"><span class="lineno">  405</span>        <span class="keywordflow">if</span> (proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a67e0e8477efa50498d66dd865f901280">seg_size_bytes</a> &lt;= previous_pages_offset) {</div>
+<div class="line"><span class="lineno">  406</span>            load_len_bytes = 0;</div>
+<div class="line"><span class="lineno">  407</span>        }</div>
+<div class="line"><span class="lineno">  408</span>        <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  409</span>            load_len_bytes = proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a67e0e8477efa50498d66dd865f901280">seg_size_bytes</a> - previous_pages_offset;</div>
+<div class="line"><span class="lineno">  410</span>        }</div>
+<div class="line"><span class="lineno">  411</span>    }</div>
+<div class="line"><span class="lineno">  412</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  413</span><span class="comment">     * Faulty address is inside a middle page. Loading point is at page beginning,</span></div>
+<div class="line"><span class="lineno">  414</span><span class="comment">     * file offset depend on page index; the number of bytes to read could be the whole page,</span></div>
+<div class="line"><span class="lineno">  415</span><span class="comment">     * a portion of it or it could be zero. The other portion of the page must be zeroed.</span></div>
+<div class="line"><span class="lineno">  416</span><span class="comment">     */</span></div>
+<div class="line"><span class="lineno">  417</span>    <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  418</span>        <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  419</span><span class="comment">         * Loading starts at page beginning</span></div>
+<div class="line"><span class="lineno">  420</span><span class="comment">         */</span></div>
+<div class="line"><span class="lineno">  421</span>        load_paddr = paddr;</div>
+<div class="line"><span class="lineno">  422</span> </div>
+<div class="line"><span class="lineno">  423</span>        <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  424</span><span class="comment">         * Offset in ELF is computed as in the previous case</span></div>
+<div class="line"><span class="lineno">  425</span><span class="comment">         */</span></div>
+<div class="line"><span class="lineno">  426</span>        previous_pages_offset = index * PAGE_SIZE - seg_base_offset_in_page;</div>
+<div class="line"><span class="lineno">  427</span>        elf_offset = proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a553d0de9d0199e755fcd83a02add9d81">file_offset</a> + previous_pages_offset;</div>
+<div class="line"><span class="lineno">  428</span> </div>
+<div class="line"><span class="lineno">  429</span>        <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  430</span><span class="comment">         * The number of bytes to read could be:</span></div>
+<div class="line"><span class="lineno">  431</span><span class="comment">         * - 0: as in previous case</span></div>
+<div class="line"><span class="lineno">  432</span><span class="comment">         * - PAGE_SIZE: the segment does not finish in the current page, so this must be fully loaded</span></div>
+<div class="line"><span class="lineno">  433</span><span class="comment">         * - otherwise: the segment ends in the current page, but this is not the last one allocated for the segment</span></div>
+<div class="line"><span class="lineno">  434</span><span class="comment">         */</span></div>
+<div class="line"><span class="lineno">  435</span>        <span class="keywordflow">if</span> (proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a67e0e8477efa50498d66dd865f901280">seg_size_bytes</a> &lt;= previous_pages_offset) {</div>
+<div class="line"><span class="lineno">  436</span>            load_len_bytes = 0;</div>
+<div class="line"><span class="lineno">  437</span>        }</div>
+<div class="line"><span class="lineno">  438</span>        <span class="keywordflow">else</span> <span class="keywordflow">if</span> (proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a67e0e8477efa50498d66dd865f901280">seg_size_bytes</a> &gt; PAGE_SIZE + previous_pages_offset) {</div>
+<div class="line"><span class="lineno">  439</span>            load_len_bytes = PAGE_SIZE;</div>
+<div class="line"><span class="lineno">  440</span>        }</div>
+<div class="line"><span class="lineno">  441</span>        <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  442</span>            load_len_bytes = proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a67e0e8477efa50498d66dd865f901280">seg_size_bytes</a> - previous_pages_offset;</div>
+<div class="line"><span class="lineno">  443</span>        }</div>
+<div class="line"><span class="lineno">  444</span>    }</div>
+<div class="line"><span class="lineno">  445</span> </div>
+<div class="line"><span class="lineno">  446</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  447</span><span class="comment">     * The physical frame corresponding to the page to load</span></div>
+<div class="line"><span class="lineno">  448</span><span class="comment">     * is zeroed: it will be filled (if necessary) using VOP_READ</span></div>
+<div class="line"><span class="lineno">  449</span><span class="comment">     */</span></div>
+<div class="line"><span class="lineno">  450</span>    bzero((<span class="keywordtype">void</span> *)PADDR_TO_KVADDR(paddr), PAGE_SIZE);</div>
+<div class="line"><span class="lineno">  451</span> </div>
+<div class="line"><span class="lineno">  452</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  453</span><span class="comment">     * Update statistics:</span></div>
+<div class="line"><span class="lineno">  454</span><span class="comment">     * - if there are no bytes to read, it is a page fault requiring a new zeroed page</span></div>
+<div class="line"><span class="lineno">  455</span><span class="comment">     * - otherwise, it is a page fault that requires a read operation from ELF file and, consequently, from disk</span></div>
+<div class="line"><span class="lineno">  456</span><span class="comment">     */</span></div>
+<div class="line"><span class="lineno">  457</span>    <span class="keywordflow">if</span> (load_len_bytes == 0) {</div>
+<div class="line"><span class="lineno">  458</span>        <a class="code hl_function" href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93">vmstats_increment</a>(<a class="code hl_enumvalue" href="vmstats_8h.html#a4ae83667009bdd3e42fefc57d703d04ba61472ca2d368d00e5a905b199006eb1d">VMSTAT_PAGE_FAULT_ZERO</a>);</div>
+<div class="line"><span class="lineno">  459</span>    }</div>
+<div class="line"><span class="lineno">  460</span>    <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  461</span>        <a class="code hl_function" href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93">vmstats_increment</a>(<a class="code hl_enumvalue" href="vmstats_8h.html#a4ae83667009bdd3e42fefc57d703d04ba2bf886bc4d3ed79fa9ea250b96fea28f">VMSTAT_PAGE_FAULT_DISK</a>);</div>
+<div class="line"><span class="lineno">  462</span>        <a class="code hl_function" href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93">vmstats_increment</a>(<a class="code hl_enumvalue" href="vmstats_8h.html#a4ae83667009bdd3e42fefc57d703d04ba38bdadbbaa88115818eab0fb50180521">VMSTAT_PAGE_FAULT_ELF</a>);</div>
+<div class="line"><span class="lineno">  463</span>    }</div>
+<div class="line"><span class="lineno">  464</span> </div>
+<div class="line"><span class="lineno">  465</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  466</span><span class="comment">     * Read from ELF file, given physical start addres in memory, start offset in ELF file</span></div>
+<div class="line"><span class="lineno">  467</span><span class="comment">     * and number of bytes to read </span></div>
+<div class="line"><span class="lineno">  468</span><span class="comment">     */</span></div>
+<div class="line"><span class="lineno">  469</span>    uio_kinit(&amp;iovec, &amp;uio, (<span class="keywordtype">void</span> *)PADDR_TO_KVADDR(load_paddr), load_len_bytes, elf_offset, UIO_READ);</div>
+<div class="line"><span class="lineno">  470</span>    result = VOP_READ(proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a3cc52a094e61240dcc35bc9c5298b674">elf_vnode</a>, &amp;uio);</div>
+<div class="line"><span class="lineno">  471</span> </div>
+<div class="line"><span class="lineno">  472</span>    <span class="keywordflow">if</span> (result) {</div>
+<div class="line"><span class="lineno">  473</span>        <span class="keywordflow">return</span> result;</div>
+<div class="line"><span class="lineno">  474</span>    }</div>
+<div class="line"><span class="lineno">  475</span> </div>
+<div class="line"><span class="lineno">  476</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  477</span><span class="comment">     * Successful read, but stopped before reading all bytes for some reason</span></div>
+<div class="line"><span class="lineno">  478</span><span class="comment">     */</span></div>
+<div class="line"><span class="lineno">  479</span>    <span class="keywordflow">if</span> (uio.uio_resid &gt; 0) {</div>
+<div class="line"><span class="lineno">  480</span>        kprintf(<span class="stringliteral">&quot;Error: truncated read on executable&quot;</span>);</div>
+<div class="line"><span class="lineno">  481</span>        <span class="keywordflow">return</span> ENOEXEC;</div>
+<div class="line"><span class="lineno">  482</span>    }</div>
+<div class="line"><span class="lineno">  483</span> </div>
+<div class="line"><span class="lineno">  484</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  485</span>}</div>
 <div class="ttc" id="avmstats_8c_html_a8e0f457e681988784d6623bd513acf93"><div class="ttname"><a href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93">vmstats_increment</a></div><div class="ttdeci">void vmstats_increment(unsigned int stat_index)</div><div class="ttdef"><b>Definition</b> <a href="vmstats_8c_source.html#l00055">vmstats.c:55</a></div></div>
+<div class="ttc" id="avmstats_8h_html_a4ae83667009bdd3e42fefc57d703d04ba2bf886bc4d3ed79fa9ea250b96fea28f"><div class="ttname"><a href="vmstats_8h.html#a4ae83667009bdd3e42fefc57d703d04ba2bf886bc4d3ed79fa9ea250b96fea28f">VMSTAT_PAGE_FAULT_DISK</a></div><div class="ttdeci">@ VMSTAT_PAGE_FAULT_DISK</div><div class="ttdef"><b>Definition</b> <a href="vmstats_8h_source.html#l00018">vmstats.h:18</a></div></div>
+<div class="ttc" id="avmstats_8h_html_a4ae83667009bdd3e42fefc57d703d04ba38bdadbbaa88115818eab0fb50180521"><div class="ttname"><a href="vmstats_8h.html#a4ae83667009bdd3e42fefc57d703d04ba38bdadbbaa88115818eab0fb50180521">VMSTAT_PAGE_FAULT_ELF</a></div><div class="ttdeci">@ VMSTAT_PAGE_FAULT_ELF</div><div class="ttdef"><b>Definition</b> <a href="vmstats_8h_source.html#l00019">vmstats.h:19</a></div></div>
+<div class="ttc" id="avmstats_8h_html_a4ae83667009bdd3e42fefc57d703d04ba61472ca2d368d00e5a905b199006eb1d"><div class="ttname"><a href="vmstats_8h.html#a4ae83667009bdd3e42fefc57d703d04ba61472ca2d368d00e5a905b199006eb1d">VMSTAT_PAGE_FAULT_ZERO</a></div><div class="ttdeci">@ VMSTAT_PAGE_FAULT_ZERO</div><div class="ttdef"><b>Definition</b> <a href="vmstats_8h_source.html#l00017">vmstats.h:17</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="vmstats_8c_source.html#l00055">vmstats_increment()</a>.</p>
+<p class="reference">References <a class="el" href="segment_8h_source.html#l00036">ps_t::base_vaddr</a>, <a class="el" href="segment_8h_source.html#l00039">ps_t::elf_vnode</a>, <a class="el" href="segment_8h_source.html#l00035">ps_t::file_offset</a>, <a class="el" href="segment_8h_source.html#l00037">ps_t::num_pages</a>, <a class="el" href="segment_8h_source.html#l00034">ps_t::seg_size_bytes</a>, <a class="el" href="vmstats_8h_source.html#l00018">VMSTAT_PAGE_FAULT_DISK</a>, <a class="el" href="vmstats_8h_source.html#l00019">VMSTAT_PAGE_FAULT_ELF</a>, <a class="el" href="vmstats_8h_source.html#l00017">VMSTAT_PAGE_FAULT_ZERO</a>, and <a class="el" href="vmstats_8c_source.html#l00055">vmstats_increment()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="segment_8c_a3f88b71380e64ee6dad1595e8d6598ba_cgraph.png" border="0" usemap="#asegment_8c_a3f88b71380e64ee6dad1595e8d6598ba_cgraph" loading="lazy" alt=""/></div>
 <map name="asegment_8c_a3f88b71380e64ee6dad1595e8d6598ba_cgraph" id="asegment_8c_a3f88b71380e64ee6dad1595e8d6598ba_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,114,31"/>
+<area shape="rect" title="Dynamically loads a page from the executable into memory." alt="" coords="5,5,114,31"/>
 <area shape="rect" href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93" title=" " alt="" coords="162,5,294,31"/>
 <area shape="poly" title=" " alt="" coords="114,16,146,16,146,21,114,21"/>
 </map>
@@ -1031,7 +1174,7 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="segment_8c_a3f88b71380e64ee6dad1595e8d6598ba_icgraph.png" border="0" usemap="#asegment_8c_a3f88b71380e64ee6dad1595e8d6598ba_icgraph" loading="lazy" alt=""/></div>
 <map name="asegment_8c_a3f88b71380e64ee6dad1595e8d6598ba_icgraph" id="asegment_8c_a3f88b71380e64ee6dad1595e8d6598ba_icgraph">
-<area shape="rect" title=" " alt="" coords="125,5,233,31"/>
+<area shape="rect" title="Dynamically loads a page from the executable into memory." alt="" coords="125,5,233,31"/>
 <area shape="rect" href="pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606" title=" " alt="" coords="5,5,77,31"/>
 <area shape="poly" title=" " alt="" coords="109,21,77,21,77,16,109,16"/>
 </map>
@@ -1048,41 +1191,50 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">int seg_prepare </td>
           <td>(</td>
-          <td class="paramtype">ps_t *</td>          <td class="paramname"><span class="paramname"><em>proc_seg</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="structps__t.html">ps_t</a> *</td>          <td class="paramname"><span class="paramname"><em>proc_seg</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Segment preparation, that is page table creation Invoked only for text and data segments, not for stack </p>
 
-<p class="definition">Definition at line <a class="el" href="segment_8c_source.html#l00116">116</a> of file <a class="el" href="segment_8c_source.html">segment.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  116</span>                                {</div>
-<div class="line"><span class="lineno">  117</span> </div>
-<div class="line"><span class="lineno">  118</span>    pt_t *page_table;</div>
-<div class="line"><span class="lineno">  119</span> </div>
-<div class="line"><span class="lineno">  120</span>    <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">  121</span><span class="comment">     * Page table initialization for segment</span></div>
-<div class="line"><span class="lineno">  122</span><span class="comment">     * Invoked only for text and data segments</span></div>
-<div class="line"><span class="lineno">  123</span><span class="comment">     */</span></div>
-<div class="line"><span class="lineno">  124</span>    page_table = <a class="code hl_function" href="pt_8c.html#a5cdf67adcc4642bdbe46b80109fdcfe3">pt_create</a>(proc_seg-&gt;num_pages, proc_seg-&gt;base_vaddr);</div>
-<div class="line"><span class="lineno">  125</span> </div>
-<div class="line"><span class="lineno">  126</span>    <span class="keywordflow">if</span> (page_table == NULL) {</div>
-<div class="line"><span class="lineno">  127</span>        <span class="keywordflow">return</span> ENOMEM;</div>
-<div class="line"><span class="lineno">  128</span>    }</div>
-<div class="line"><span class="lineno">  129</span> </div>
-<div class="line"><span class="lineno">  130</span>    proc_seg-&gt;page_table = page_table;</div>
-<div class="line"><span class="lineno">  131</span> </div>
-<div class="line"><span class="lineno">  132</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  133</span>}</div>
+<p>Allocates and initializes the page table for a segment. </p>
+<p>Used for code and data segments only, and invoked once per segment inside <a class="el" href="addrspace_8c.html#adfafc791395b81f6b800c9c5d3009d0f">as_prepare_load()</a>. The page table is created using <a class="el" href="pt_8c.html#a5cdf67adcc4642bdbe46b80109fdcfe3" title="Creates and initializes a new page table for a segment.">pt_create()</a> based on the number of pages and base virtual address of the segment.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">proc_seg</td><td>Pointer to the segment whose page table is to be created.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, ENOMEM if page table allocation fails. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="segment_8c_source.html#l00163">163</a> of file <a class="el" href="segment_8c_source.html">segment.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  163</span>                                {</div>
+<div class="line"><span class="lineno">  164</span> </div>
+<div class="line"><span class="lineno">  165</span>    <a class="code hl_struct" href="structpt__t.html">pt_t</a> *page_table;</div>
+<div class="line"><span class="lineno">  166</span> </div>
+<div class="line"><span class="lineno">  167</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  168</span><span class="comment">     * Page table initialization for segment</span></div>
+<div class="line"><span class="lineno">  169</span><span class="comment">     * Invoked only for text and data segments</span></div>
+<div class="line"><span class="lineno">  170</span><span class="comment">     */</span></div>
+<div class="line"><span class="lineno">  171</span>    page_table = <a class="code hl_function" href="pt_8c.html#a5cdf67adcc4642bdbe46b80109fdcfe3">pt_create</a>(proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a56f0594253137778c977e5f0a0bcb5f8">num_pages</a>, proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a758b15a9974bdebf6f7e829cfdb72eb2">base_vaddr</a>);</div>
+<div class="line"><span class="lineno">  172</span> </div>
+<div class="line"><span class="lineno">  173</span>    <span class="keywordflow">if</span> (page_table == NULL) {</div>
+<div class="line"><span class="lineno">  174</span>        <span class="keywordflow">return</span> ENOMEM;</div>
+<div class="line"><span class="lineno">  175</span>    }</div>
+<div class="line"><span class="lineno">  176</span> </div>
+<div class="line"><span class="lineno">  177</span>    proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a518205ff88cb6892ce90a6f5ee393ee2">page_table</a> = page_table;</div>
+<div class="line"><span class="lineno">  178</span> </div>
+<div class="line"><span class="lineno">  179</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  180</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="pt_8c_source.html#l00051">pt_create()</a>.</p>
+<p class="reference">References <a class="el" href="segment_8h_source.html#l00036">ps_t::base_vaddr</a>, <a class="el" href="segment_8h_source.html#l00037">ps_t::num_pages</a>, <a class="el" href="segment_8h_source.html#l00040">ps_t::page_table</a>, and <a class="el" href="pt_8c_source.html#l00083">pt_create()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="segment_8c_aa77a15ca58c255c01474d54a8c1a6738_cgraph.png" border="0" usemap="#asegment_8c_aa77a15ca58c255c01474d54a8c1a6738_cgraph" loading="lazy" alt=""/></div>
 <map name="asegment_8c_aa77a15ca58c255c01474d54a8c1a6738_cgraph" id="asegment_8c_aa77a15ca58c255c01474d54a8c1a6738_cgraph">
-<area shape="rect" title=" " alt="" coords="5,81,98,107"/>
-<area shape="rect" href="pt_8c.html#a5cdf67adcc4642bdbe46b80109fdcfe3" title=" " alt="" coords="146,81,221,107"/>
+<area shape="rect" title="Allocates and initializes the page table for a segment." alt="" coords="5,81,98,107"/>
+<area shape="rect" href="pt_8c.html#a5cdf67adcc4642bdbe46b80109fdcfe3" title="Creates and initializes a new page table for a segment." alt="" coords="146,81,221,107"/>
 <area shape="poly" title=" " alt="" coords="98,92,130,92,130,97,98,97"/>
 <area shape="rect" href="kmalloc_8c.html#abcadc9c338f26c6c02616608dc6d81d3" title=" " alt="" coords="269,81,335,107"/>
 <area shape="poly" title=" " alt="" coords="221,92,253,92,253,97,221,97"/>
@@ -1123,10 +1275,10 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="segment_8c_aa77a15ca58c255c01474d54a8c1a6738_icgraph.png" border="0" usemap="#asegment_8c_aa77a15ca58c255c01474d54a8c1a6738_icgraph" loading="lazy" alt=""/></div>
 <map name="asegment_8c_aa77a15ca58c255c01474d54a8c1a6738_icgraph" id="asegment_8c_aa77a15ca58c255c01474d54a8c1a6738_icgraph">
-<area shape="rect" title=" " alt="" coords="288,31,380,56"/>
+<area shape="rect" title="Allocates and initializes the page table for a segment." alt="" coords="288,31,380,56"/>
 <area shape="rect" href="addrspace_8c.html#adfafc791395b81f6b800c9c5d3009d0f" title=" " alt="" coords="124,5,240,31"/>
 <area shape="poly" title=" " alt="" coords="272,36,240,31,241,25,273,31"/>
-<area shape="rect" href="segment_8c.html#a0839619eeb1ad182b7ad8fa857807c7b" title=" " alt="" coords="143,55,220,80"/>
+<area shape="rect" href="segment_8c.html#a0839619eeb1ad182b7ad8fa857807c7b" title="Performs a deep copy of a segment into a destination segment." alt="" coords="143,55,220,80"/>
 <area shape="poly" title=" " alt="" coords="273,56,221,64,220,59,272,51"/>
 <area shape="rect" href="addrspace_8c.html#abb34eec3d9a85e6f6c877654863ff4e6" title=" " alt="" coords="5,55,76,80"/>
 <area shape="poly" title=" " alt="" coords="127,70,76,70,76,65,127,65"/>
@@ -1144,7 +1296,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">void seg_swap_in </td>
           <td>(</td>
-          <td class="paramtype">ps_t *</td>          <td class="paramname"><span class="paramname"><em>proc_seg</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structps__t.html">ps_t</a> *</td>          <td class="paramname"><span class="paramname"><em>proc_seg</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1158,48 +1310,63 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Performs swap in of the page corresponding to the given virtual address, known the physical address where to store it. This operation is performed both at swapfile and at page table layer. </p>
 
-<p class="definition">Definition at line <a class="el" href="segment_8c_source.html#l00406">406</a> of file <a class="el" href="segment_8c_source.html">segment.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  406</span>                                                              {</div>
-<div class="line"><span class="lineno">  407</span> </div>
-<div class="line"><span class="lineno">  408</span>    off_t swapfile_offset;</div>
-<div class="line"><span class="lineno">  409</span> </div>
-<div class="line"><span class="lineno">  410</span>    <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">  411</span><span class="comment">     * Computes swapfile offset of the page of the given virtual address</span></div>
-<div class="line"><span class="lineno">  412</span><span class="comment">     */</span></div>
-<div class="line"><span class="lineno">  413</span>    swapfile_offset = <a class="code hl_function" href="pt_8c.html#a5297e00a2f099a05bda89d0fd70b6daf">pt_get_swap_offset</a>(proc_seg-&gt;page_table, vaddr);</div>
-<div class="line"><span class="lineno">  414</span> </div>
-<div class="line"><span class="lineno">  415</span>    <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">  416</span><span class="comment">     * Performs actual page swap in</span></div>
-<div class="line"><span class="lineno">  417</span><span class="comment">     */</span></div>
-<div class="line"><span class="lineno">  418</span>    <a class="code hl_function" href="swapfile_8c.html#aa520c47810cb62bb3c03cea1910fb919">swap_in</a>(paddr, swapfile_offset);</div>
-<div class="line"><span class="lineno">  419</span> </div>
-<div class="line"><span class="lineno">  420</span>    <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">  421</span><span class="comment">     * Marks as stored in memory the swapped-in page, together with its physical address</span></div>
-<div class="line"><span class="lineno">  422</span><span class="comment">     */</span></div>
-<div class="line"><span class="lineno">  423</span>    <a class="code hl_function" href="pt_8c.html#ac6fcb7fe223ae386c2c6bae50d8693e9">pt_swap_in</a>(proc_seg-&gt;page_table, vaddr, paddr);</div>
-<div class="line"><span class="lineno">  424</span>}</div>
-<div class="ttc" id="apt_8c_html_a5297e00a2f099a05bda89d0fd70b6daf"><div class="ttname"><a href="pt_8c.html#a5297e00a2f099a05bda89d0fd70b6daf">pt_get_swap_offset</a></div><div class="ttdeci">off_t pt_get_swap_offset(pt_t *pt, vaddr_t vaddr)</div><div class="ttdef"><b>Definition</b> <a href="pt_8c_source.html#l00233">pt.c:233</a></div></div>
-<div class="ttc" id="apt_8c_html_ac6fcb7fe223ae386c2c6bae50d8693e9"><div class="ttname"><a href="pt_8c.html#ac6fcb7fe223ae386c2c6bae50d8693e9">pt_swap_in</a></div><div class="ttdeci">void pt_swap_in(pt_t *pt, vaddr_t vaddr, paddr_t paddr)</div><div class="ttdef"><b>Definition</b> <a href="pt_8c_source.html#l00225">pt.c:225</a></div></div>
+<p>Performs a swap-in operation for a page marked as swapped out. </p>
+<p>Given a virtual address and a physical frame to hold the page, the function:</p><ol type="1">
+<li>Retrieves the swap file offset for the page using <a class="el" href="pt_8c.html#a5297e00a2f099a05bda89d0fd70b6daf" title="Retrieves the swapfile offset for a page marked as swapped out.">pt_get_swap_offset()</a>, consulting the segment's page table.</li>
+<li>Transfers the page data from the swap file to main memory via <a class="el" href="swapfile_8c.html#aa520c47810cb62bb3c03cea1910fb919">swap_in()</a>.</li>
+<li>Updates the page table using <a class="el" href="pt_8c.html#ac6fcb7fe223ae386c2c6bae50d8693e9" title="Marks a previously swapped-out page as resident in memory.">pt_swap_in()</a> to mark the page as resident and map the virtual address to the physical address.</li>
+</ol>
+<p>This restores the page in RAM, making it accessible again to the requesting process.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">proc_seg</td><td>Pointer to the segment containing the page. </td></tr>
+    <tr><td class="paramname">vaddr</td><td>Virtual address of the page to swap in. </td></tr>
+    <tr><td class="paramname">paddr</td><td>Physical address of the frame where the page will be loaded. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="segment_8c_source.html#l00522">522</a> of file <a class="el" href="segment_8c_source.html">segment.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  522</span>                                                              {</div>
+<div class="line"><span class="lineno">  523</span> </div>
+<div class="line"><span class="lineno">  524</span>    off_t swapfile_offset;</div>
+<div class="line"><span class="lineno">  525</span> </div>
+<div class="line"><span class="lineno">  526</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  527</span><span class="comment">     * Computes swapfile offset of the page of the given virtual address</span></div>
+<div class="line"><span class="lineno">  528</span><span class="comment">     */</span></div>
+<div class="line"><span class="lineno">  529</span>    swapfile_offset = <a class="code hl_function" href="pt_8c.html#a5297e00a2f099a05bda89d0fd70b6daf">pt_get_swap_offset</a>(proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a518205ff88cb6892ce90a6f5ee393ee2">page_table</a>, vaddr);</div>
+<div class="line"><span class="lineno">  530</span> </div>
+<div class="line"><span class="lineno">  531</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  532</span><span class="comment">     * Performs actual page swap in</span></div>
+<div class="line"><span class="lineno">  533</span><span class="comment">     */</span></div>
+<div class="line"><span class="lineno">  534</span>    <a class="code hl_function" href="swapfile_8c.html#aa520c47810cb62bb3c03cea1910fb919">swap_in</a>(paddr, swapfile_offset);</div>
+<div class="line"><span class="lineno">  535</span> </div>
+<div class="line"><span class="lineno">  536</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  537</span><span class="comment">     * Marks as stored in memory the swapped-in page, together with its physical address</span></div>
+<div class="line"><span class="lineno">  538</span><span class="comment">     */</span></div>
+<div class="line"><span class="lineno">  539</span>    <a class="code hl_function" href="pt_8c.html#ac6fcb7fe223ae386c2c6bae50d8693e9">pt_swap_in</a>(proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a518205ff88cb6892ce90a6f5ee393ee2">page_table</a>, vaddr, paddr);</div>
+<div class="line"><span class="lineno">  540</span>}</div>
+<div class="ttc" id="apt_8c_html_a5297e00a2f099a05bda89d0fd70b6daf"><div class="ttname"><a href="pt_8c.html#a5297e00a2f099a05bda89d0fd70b6daf">pt_get_swap_offset</a></div><div class="ttdeci">off_t pt_get_swap_offset(pt_t *pt, vaddr_t vaddr)</div><div class="ttdoc">Retrieves the swapfile offset for a page marked as swapped out.</div><div class="ttdef"><b>Definition</b> <a href="pt_8c_source.html#l00344">pt.c:344</a></div></div>
+<div class="ttc" id="apt_8c_html_ac6fcb7fe223ae386c2c6bae50d8693e9"><div class="ttname"><a href="pt_8c.html#ac6fcb7fe223ae386c2c6bae50d8693e9">pt_swap_in</a></div><div class="ttdeci">void pt_swap_in(pt_t *pt, vaddr_t vaddr, paddr_t paddr)</div><div class="ttdoc">Marks a previously swapped-out page as resident in memory.</div><div class="ttdef"><b>Definition</b> <a href="pt_8c_source.html#l00325">pt.c:325</a></div></div>
 <div class="ttc" id="aswapfile_8c_html_aa520c47810cb62bb3c03cea1910fb919"><div class="ttname"><a href="swapfile_8c.html#aa520c47810cb62bb3c03cea1910fb919">swap_in</a></div><div class="ttdeci">int swap_in(paddr_t page_paddr, off_t swap_offset)</div><div class="ttdef"><b>Definition</b> <a href="swapfile_8c_source.html#l00116">swapfile.c:116</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="pt_8c_source.html#l00233">pt_get_swap_offset()</a>, <a class="el" href="pt_8c_source.html#l00225">pt_swap_in()</a>, and <a class="el" href="swapfile_8c_source.html#l00116">swap_in()</a>.</p>
+<p class="reference">References <a class="el" href="segment_8h_source.html#l00040">ps_t::page_table</a>, <a class="el" href="pt_8c_source.html#l00344">pt_get_swap_offset()</a>, <a class="el" href="pt_8c_source.html#l00325">pt_swap_in()</a>, and <a class="el" href="swapfile_8c_source.html#l00116">swap_in()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="segment_8c_afcd3faf1422363142f9b94664629889d_cgraph.png" border="0" usemap="#asegment_8c_afcd3faf1422363142f9b94664629889d_cgraph" loading="lazy" alt=""/></div>
 <map name="asegment_8c_afcd3faf1422363142f9b94664629889d_cgraph" id="asegment_8c_afcd3faf1422363142f9b94664629889d_cgraph">
-<area shape="rect" title=" " alt="" coords="5,55,103,80"/>
-<area shape="rect" href="pt_8c.html#a5297e00a2f099a05bda89d0fd70b6daf" title=" " alt="" coords="286,5,421,31"/>
+<area shape="rect" title="Performs a swap&#45;in operation for a page marked as swapped out." alt="" coords="5,55,103,80"/>
+<area shape="rect" href="pt_8c.html#a5297e00a2f099a05bda89d0fd70b6daf" title="Retrieves the swapfile offset for a page marked as swapped out." alt="" coords="286,5,421,31"/>
 <area shape="poly" title=" " alt="" coords="100,51,150,40,270,23,271,28,151,45,101,57"/>
-<area shape="rect" href="pt_8c.html#ac6fcb7fe223ae386c2c6bae50d8693e9" title=" " alt="" coords="151,55,238,80"/>
+<area shape="rect" href="pt_8c.html#ac6fcb7fe223ae386c2c6bae50d8693e9" title="Marks a previously swapped&#45;out page as resident in memory." alt="" coords="151,55,238,80"/>
 <area shape="poly" title=" " alt="" coords="103,65,135,65,135,70,103,70"/>
 <area shape="rect" href="swapfile_8c.html#aa520c47810cb62bb3c03cea1910fb919" title=" " alt="" coords="160,104,229,130"/>
 <area shape="poly" title=" " alt="" coords="94,78,146,97,144,102,92,83"/>
-<area shape="rect" href="pt_8c.html#a2737376ccdeaaf8b57b69fb5e4186cd5" title=" " alt="" coords="469,31,601,56"/>
+<area shape="rect" href="pt_8c.html#a2737376ccdeaaf8b57b69fb5e4186cd5" title="Computes the page table index corresponding to a given virtual address." alt="" coords="469,31,601,56"/>
 <area shape="poly" title=" " alt="" coords="422,25,454,30,453,35,421,30"/>
-<area shape="rect" href="pt_8c.html#ac51437edc2eb39f0f6e9164edf9a9696" title=" " alt="" coords="306,55,402,80"/>
+<area shape="rect" href="pt_8c.html#ac51437edc2eb39f0f6e9164edf9a9696" title="Inserts a physical address into the page table entry corresponding to a virtual address." alt="" coords="306,55,402,80"/>
 <area shape="poly" title=" " alt="" coords="238,65,290,65,290,70,238,70"/>
 <area shape="poly" title=" " alt="" coords="402,58,453,52,454,57,403,64"/>
 <area shape="rect" href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93" title=" " alt="" coords="288,104,420,130"/>
@@ -1211,7 +1378,7 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="segment_8c_afcd3faf1422363142f9b94664629889d_icgraph.png" border="0" usemap="#asegment_8c_afcd3faf1422363142f9b94664629889d_icgraph" loading="lazy" alt=""/></div>
 <map name="asegment_8c_afcd3faf1422363142f9b94664629889d_icgraph" id="asegment_8c_afcd3faf1422363142f9b94664629889d_icgraph">
-<area shape="rect" title=" " alt="" coords="125,5,222,31"/>
+<area shape="rect" title="Performs a swap&#45;in operation for a page marked as swapped out." alt="" coords="125,5,222,31"/>
 <area shape="rect" href="pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606" title=" " alt="" coords="5,5,77,31"/>
 <area shape="poly" title=" " alt="" coords="109,21,77,21,77,16,109,16"/>
 </map>
@@ -1228,7 +1395,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">void seg_swap_out </td>
           <td>(</td>
-          <td class="paramtype">ps_t *</td>          <td class="paramname"><span class="paramname"><em>proc_seg</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structps__t.html">ps_t</a> *</td>          <td class="paramname"><span class="paramname"><em>proc_seg</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1242,28 +1409,38 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Wrapper for pt_swap_out, except for some checks. </p>
 
-<p class="definition">Definition at line <a class="el" href="segment_8c_source.html#l00393">393</a> of file <a class="el" href="segment_8c_source.html">segment.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  393</span>                                                                        {</div>
-<div class="line"><span class="lineno">  394</span> </div>
-<div class="line"><span class="lineno">  395</span>    KASSERT(proc_seg != NULL);</div>
-<div class="line"><span class="lineno">  396</span>    KASSERT(proc_seg-&gt;page_table != NULL);</div>
-<div class="line"><span class="lineno">  397</span> </div>
-<div class="line"><span class="lineno">  398</span>    <a class="code hl_function" href="pt_8c.html#a60f5b79597e9d72e53b4b48b19128c8b">pt_swap_out</a>(proc_seg-&gt;page_table, swapfile_offset, vaddr);</div>
-<div class="line"><span class="lineno">  399</span>}</div>
-<div class="ttc" id="apt_8c_html_a60f5b79597e9d72e53b4b48b19128c8b"><div class="ttname"><a href="pt_8c.html#a60f5b79597e9d72e53b4b48b19128c8b">pt_swap_out</a></div><div class="ttdeci">void pt_swap_out(pt_t *pt, off_t swapfile_offset, vaddr_t vaddr)</div><div class="ttdef"><b>Definition</b> <a href="pt_8c_source.html#l00203">pt.c:203</a></div></div>
+<p>Marks a page of a segment as swapped out. </p>
+<p>Invoked by the coremap module, specifically by getppage_user(). Internally calls <a class="el" href="pt_8c.html#a60f5b79597e9d72e53b4b48b19128c8b" title="Marks a page in the page table as swapped out.">pt_swap_out()</a> from the page table module (<em>pt</em>) to update the segment's page table and record the swap file offset for the given page.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">proc_seg</td><td>Pointer to the segment containing the page. </td></tr>
+    <tr><td class="paramname">swapfile_offset</td><td>Offset in the swap file where the page is stored. </td></tr>
+    <tr><td class="paramname">vaddr</td><td>Virtual address of the page to mark as swapped out. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="segment_8c_source.html#l00498">498</a> of file <a class="el" href="segment_8c_source.html">segment.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  498</span>                                                                        {</div>
+<div class="line"><span class="lineno">  499</span> </div>
+<div class="line"><span class="lineno">  500</span>    KASSERT(proc_seg != NULL);</div>
+<div class="line"><span class="lineno">  501</span>    KASSERT(proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a518205ff88cb6892ce90a6f5ee393ee2">page_table</a> != NULL);</div>
+<div class="line"><span class="lineno">  502</span> </div>
+<div class="line"><span class="lineno">  503</span>    <a class="code hl_function" href="pt_8c.html#a60f5b79597e9d72e53b4b48b19128c8b">pt_swap_out</a>(proc_seg-&gt;<a class="code hl_variable" href="structps__t.html#a518205ff88cb6892ce90a6f5ee393ee2">page_table</a>, swapfile_offset, vaddr);</div>
+<div class="line"><span class="lineno">  504</span>}</div>
+<div class="ttc" id="apt_8c_html_a60f5b79597e9d72e53b4b48b19128c8b"><div class="ttname"><a href="pt_8c.html#a60f5b79597e9d72e53b4b48b19128c8b">pt_swap_out</a></div><div class="ttdeci">void pt_swap_out(pt_t *pt, off_t swapfile_offset, vaddr_t vaddr)</div><div class="ttdoc">Marks a page in the page table as swapped out.</div><div class="ttdef"><b>Definition</b> <a href="pt_8c_source.html#l00293">pt.c:293</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="pt_8c_source.html#l00203">pt_swap_out()</a>.</p>
+<p class="reference">References <a class="el" href="segment_8h_source.html#l00040">ps_t::page_table</a>, and <a class="el" href="pt_8c_source.html#l00293">pt_swap_out()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="segment_8c_af1d394fbb006295e18d7d083357930ba_cgraph.png" border="0" usemap="#asegment_8c_af1d394fbb006295e18d7d083357930ba_cgraph" loading="lazy" alt=""/></div>
 <map name="asegment_8c_af1d394fbb006295e18d7d083357930ba_cgraph" id="asegment_8c_af1d394fbb006295e18d7d083357930ba_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,111,31"/>
-<area shape="rect" href="pt_8c.html#a60f5b79597e9d72e53b4b48b19128c8b" title=" " alt="" coords="159,5,254,31"/>
+<area shape="rect" title="Marks a page of a segment as swapped out." alt="" coords="5,5,111,31"/>
+<area shape="rect" href="pt_8c.html#a60f5b79597e9d72e53b4b48b19128c8b" title="Marks a page in the page table as swapped out." alt="" coords="159,5,254,31"/>
 <area shape="poly" title=" " alt="" coords="111,16,143,16,143,21,111,21"/>
-<area shape="rect" href="pt_8c.html#a2737376ccdeaaf8b57b69fb5e4186cd5" title=" " alt="" coords="302,5,433,31"/>
+<area shape="rect" href="pt_8c.html#a2737376ccdeaaf8b57b69fb5e4186cd5" title="Computes the page table index corresponding to a given virtual address." alt="" coords="302,5,433,31"/>
 <area shape="poly" title=" " alt="" coords="254,16,287,16,287,21,254,21"/>
 </map>
 </div>
@@ -1272,7 +1449,7 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="segment_8c_af1d394fbb006295e18d7d083357930ba_icgraph.png" border="0" usemap="#asegment_8c_af1d394fbb006295e18d7d083357930ba_icgraph" loading="lazy" alt=""/></div>
 <map name="asegment_8c_af1d394fbb006295e18d7d083357930ba_icgraph" id="asegment_8c_af1d394fbb006295e18d7d083357930ba_icgraph">
-<area shape="rect" title=" " alt="" coords="469,5,575,31"/>
+<area shape="rect" title="Marks a page of a segment as swapped out." alt="" coords="469,5,575,31"/>
 <area shape="rect" href="coremap_8c.html#ab4a6082ad90d259ad02afcaa75bc23b6" title=" " alt="" coords="288,5,421,31"/>
 <area shape="poly" title=" " alt="" coords="454,21,422,21,422,16,454,16"/>
 <area shape="rect" href="coremap_8c.html#a1ba1ca143d2f3017b6807a8321a3f812" title=" " alt="" coords="125,5,240,31"/>

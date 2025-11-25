@@ -1,0 +1,14 @@
+<map id="kern/include/addrspace.h" name="kern/include/addrspace.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="134,5,300,31"/>
+<area shape="rect" id="Node000002" href="$coremap_8h.html" title=" " alt="" coords="139,79,296,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="220,46,220,79,215,79,215,46"/>
+<area shape="rect" id="Node000003" href="$coremap_8c.html" title=" " alt="" coords="5,153,139,178"/>
+<area shape="poly" id="edge6_Node000001_Node000003" title=" " alt="" coords="182,41,154,59,129,81,99,119,80,153,75,151,95,116,125,77,151,55,179,37"/>
+<area shape="rect" id="Node000006" href="$addrspace_8c.html" title=" " alt="" coords="319,79,462,105"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="262,35,362,76,360,81,260,40"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="180,114,98,154,96,150,178,109"/>
+<area shape="rect" id="Node000004" href="$pagevm_8c.html" title=" " alt="" coords="163,153,293,178"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="224,119,229,152,224,153,219,120"/>
+<area shape="rect" id="Node000005" href="$pt_8c.html" title=" " alt="" coords="317,153,411,178"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="257,109,340,150,338,154,255,114"/>
+</map>

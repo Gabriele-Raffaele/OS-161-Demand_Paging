@@ -1,5 +1,5 @@
 <map id="pt_page_buffer_copy" name="pt_page_buffer_copy">
-<area shape="rect" id="Node000001" title=" " alt="" coords="121,5,263,31"/>
-<area shape="rect" id="Node000002" href="$pt_8c.html#a95e182dfab466748d771b838c1ee916b" title=" " alt="" coords="5,5,73,31"/>
+<area shape="rect" id="Node000001" title="Copies the page_buffer contents from a source page table to a destination page table." alt="" coords="121,5,263,31"/>
+<area shape="rect" id="Node000002" href="$pt_8c.html#a95e182dfab466748d771b838c1ee916b" title="Creates a copy of an existing page table." alt="" coords="5,5,73,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,21,73,21,73,16,105,16"/>
 </map>

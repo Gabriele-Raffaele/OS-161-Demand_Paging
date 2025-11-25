@@ -1,5 +1,5 @@
 <map id="pt_destroy" name="pt_destroy">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,56,88,82"/>
+<area shape="rect" id="Node000001" title="Releases all memory resources held by a page table." alt="" coords="5,56,88,82"/>
 <area shape="rect" id="Node000002" href="$kmalloc_8c.html#a069f85a5001d71bc44d8be6532a4e432" title=" " alt="" coords="136,56,186,82"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,66,120,66,120,72,88,72"/>
 <area shape="rect" id="Node000003" href="$coremap_8c.html#aab791f4b91ed9ad7b7fb668e93d88c53" title=" " alt="" coords="390,31,482,56"/>

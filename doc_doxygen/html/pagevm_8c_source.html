@@ -94,210 +94,207 @@ $(function(){initNavTree('pagevm_8c_source.html','',''); });
 <a href="pagevm_8c.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;types.h&gt;</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;pagevm.h&gt;</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;vmstats.h&gt;</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;swapfile.h&gt;</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;coremap.h&gt;</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;vm_tlb.h&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;<a class="code" href="pagevm_8h.html">pagevm.h</a>&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;<a class="code" href="vmstats_8h.html">vmstats.h</a>&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;<a class="code" href="swapfile_8h.html">swapfile.h</a>&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;<a class="code" href="coremap_8h.html">coremap.h</a>&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;<a class="code" href="vm__tlb_8h.html">vm_tlb.h</a>&gt;</span></div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;vm.h&gt;</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;current.h&gt;</span></div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;cpu.h&gt;</span></div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;proc.h&gt;</span></div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;pt.h&gt;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;<a class="code" href="pt_8h.html">pt.h</a>&gt;</span></div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &lt;spl.h&gt;</span></div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &lt;mips/tlb.h&gt;</span></div>
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &lt;kern/errno.h&gt;</span></div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &quot;opt-paging.h&quot;</span></div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment">/*</span></div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment"> * Check if we&#39;re in a context that can sleep. While most of the</span></div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment"> * operations in pagevm don&#39;t in fact sleep, in a real VM system many</span></div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment"> * of them would. In those, assert that sleeping is ok. This helps</span></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment"> * avoid the situation where syscall-layer code that works ok with</span></div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment"> * pagevm starts blowing up during the VM assignment.</span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
-<div class="foldopen" id="foldopen00030" data-start="{" data-end="}">
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6">   30</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6">pagevm_can_sleep</a>(<span class="keywordtype">void</span>)</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>{</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="keywordflow">if</span> (CURCPU_EXISTS()) {</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        <span class="comment">/* must not hold spinlocks */</span></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        KASSERT(curcpu-&gt;c_spinlocks == 0);</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        <span class="comment">/* must not be in an interrupt handler */</span></div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        KASSERT(curthread-&gt;t_in_interrupt == 0);</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    }</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>}</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
+<div class="foldopen" id="foldopen00031" data-start="{" data-end="}">
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6">   31</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6">pagevm_can_sleep</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>{</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="keywordflow">if</span> (CURCPU_EXISTS()) {</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        <span class="comment">/* must not hold spinlocks */</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        KASSERT(curcpu-&gt;c_spinlocks == 0);</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        <span class="comment">/* must not be in an interrupt handler */</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        KASSERT(curthread-&gt;t_in_interrupt == 0);</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    }</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>}</div>
 </div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="comment">/* Chiamata alla fine del processo di avvio per inizializzare </span></div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="comment"> * le strutture dati necessarie per pagevm.</span></div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="comment"> * </span></div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="comment"> * Called at the end of the boot process to initialize </span></div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="comment"> * required data structures for pagevm.</span></div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="comment"> */</span></div>
-<div class="foldopen" id="foldopen00047" data-start="{" data-end="}">
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="pagevm_8c.html#afbe8484429bff9c5cc21ad43dfaf9b00">   47</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="pagevm_8c.html#afbe8484429bff9c5cc21ad43dfaf9b00">vm_bootstrap</a>(<span class="keywordtype">void</span>)</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>{</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <a class="code hl_function" href="vm__tlb_8c.html#a2a18a14a2710d10de62c7295d0414c2e">vm_tlb_reset_current_victim</a>();</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <a class="code hl_function" href="coremap_8c.html#adeeb005a294cb295fc5d56886620f8ce">coremap_init</a>();</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <a class="code hl_function" href="swapfile_8c.html#aecac407d799dab293cab398185a74f35">swap_init</a>();</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <a class="code hl_function" href="vmstats_8c.html#a5787c9b2460b164a979b1c009992aa40">vmstats_init</a>();</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>}</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span></div>
+<div class="foldopen" id="foldopen00048" data-start="{" data-end="}">
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="pagevm_8c.html#afbe8484429bff9c5cc21ad43dfaf9b00">   48</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="pagevm_8c.html#afbe8484429bff9c5cc21ad43dfaf9b00">vm_bootstrap</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>{</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <a class="code hl_function" href="vm__tlb_8c.html#a2a18a14a2710d10de62c7295d0414c2e">vm_tlb_reset_current_victim</a>();</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <a class="code hl_function" href="coremap_8c.html#adeeb005a294cb295fc5d56886620f8ce">coremap_init</a>();</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <a class="code hl_function" href="swapfile_8c.html#aecac407d799dab293cab398185a74f35">swap_init</a>();</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <a class="code hl_function" href="vmstats_8c.html#a5787c9b2460b164a979b1c009992aa40">vmstats_init</a>();</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>}</div>
 </div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="comment">/* Spegne il sistema VM, rilasciando risorse e stampando statistiche.</span></div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="comment"> * </span></div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="comment"> * Shuts down the VM system, releasing resources and printing statistics.</span></div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="comment"> */</span></div>
-<div class="foldopen" id="foldopen00060" data-start="{" data-end="}">
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="pagevm_8c.html#a8d9c4d55bb42a926fd280802ceaa1b7f">   60</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="pagevm_8c.html#a8d9c4d55bb42a926fd280802ceaa1b7f">vm_shutdown</a>(<span class="keywordtype">void</span>)</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>{</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <a class="code hl_function" href="swapfile_8c.html#a3fb69d0de51ee8c9605ed52e5f356c63">swap_shutdown</a>();</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <a class="code hl_function" href="coremap_8c.html#a4c9b180f120aeefe3382157e4dacb55f">coremap_shutdown</a>();</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <a class="code hl_function" href="vmstats_8c.html#a5b878ce1d9597331e81244d5b5b48b16">vmstats_show</a>();</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>}</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span></div>
+<div class="foldopen" id="foldopen00063" data-start="{" data-end="}">
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="pagevm_8c.html#a8d9c4d55bb42a926fd280802ceaa1b7f">   63</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="pagevm_8c.html#a8d9c4d55bb42a926fd280802ceaa1b7f">vm_shutdown</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>{</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <a class="code hl_function" href="swapfile_8c.html#a3fb69d0de51ee8c9605ed52e5f356c63">swap_shutdown</a>();</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <a class="code hl_function" href="coremap_8c.html#a4c9b180f120aeefe3382157e4dacb55f">coremap_shutdown</a>();</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <a class="code hl_function" href="vmstats_8c.html#a5b878ce1d9597331e81244d5b5b48b16">vmstats_show</a>();</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>}</div>
 </div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="comment">/* </span></div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="comment"> * Handles TLB misses. Called when a page is in the page table </span></div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span><span class="comment"> * but not in the TLB or needs to be loaded from disk.</span></div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="comment"> */</span></div>
-<div class="foldopen" id="foldopen00071" data-start="{" data-end="}">
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606">   71</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606">vm_fault</a>(<span class="keywordtype">int</span> faulttype, vaddr_t faultaddress)</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>{</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    addrspace_t *as;</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    ps_t *process_segment;</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    paddr_t physical_address;</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    vaddr_t page_aligned_fault_address = faultaddress &amp; PAGE_FRAME;</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="keywordtype">char</span> unpopulated;</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keywordtype">int</span> result, spl;</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    uint64_t peek;</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="comment">// Ensure the fault type is valid: it must be read, write, or readonly</span></div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <span class="keywordflow">if</span>((faulttype != VM_FAULT_READONLY) &amp;&amp; (faulttype != VM_FAULT_READ) &amp;&amp; (faulttype != VM_FAULT_WRITE)){</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        <span class="keywordflow">return</span> EINVAL;  <span class="comment">// Invalid argument error</span></div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    }</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <span class="comment">/* </span></div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span><span class="comment">     * Handle read-only faults.</span></div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span><span class="comment">     * This happens when a write is attempted on a page marked as read-only.</span></div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span><span class="comment">     * In OS161, if the dirty bit is 0, the page is writable. If a write request</span></div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span><span class="comment">     * is made and the dirty bit is 0, but the page is not actually writable, </span></div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span><span class="comment">     * a read-only fault occurs. This is an access violation.</span></div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span><span class="comment">     */</span></div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <span class="keywordflow">if</span>(faulttype == VM_FAULT_READONLY){</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        <span class="keywordflow">return</span> EACCES;  <span class="comment">// Access violation error</span></div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    }</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="comment">// Ensure the current process exists</span></div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <span class="keywordflow">if</span>(curproc == NULL){</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        <span class="keywordflow">return</span> EFAULT;  <span class="comment">// Fault error</span></div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    }</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span> </div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <span class="comment">// Get the address space of the current process</span></div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    as = proc_getas();</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <span class="keywordflow">if</span>(as == NULL){</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        <span class="keywordflow">return</span> EFAULT;  <span class="comment">// Fault error</span></div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    }</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    <span class="comment">// Find the segment within the address space that contains the fault address</span></div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    process_segment = as_find_segment(as, faultaddress);</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="keywordflow">if</span>(process_segment == NULL){</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        <span class="keywordflow">return</span> EFAULT;  <span class="comment">// Fault error, no segment found for the address</span></div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    }</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    <span class="comment">// Get the physical address associated with the fault address in the segment</span></div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    physical_address = <a class="code hl_function" href="segment_8c.html#a116fbd9abf7940694c4a5e653574cff0">seg_get_paddr</a>(process_segment, faultaddress);</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span> </div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    unpopulated = 0;</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span> </div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <span class="comment">// Handle the case where the page table entry is empty (page not yet allocated)</span></div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    <span class="keywordflow">if</span>(physical_address == PT_EMPTY_ENTRY){</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        <span class="comment">// Allocate a new physical page for the fault address</span></div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        physical_address = <a class="code hl_function" href="coremap_8c.html#a1ba1ca143d2f3017b6807a8321a3f812">alloc_user_page</a>(page_aligned_fault_address);</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        <span class="comment">// Add the newly allocated page to the page table</span></div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        <a class="code hl_function" href="segment_8c.html#a35ae7faafe04077935329ca737473ded">seg_add_pt_entry</a>(process_segment, faultaddress, physical_address);</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span></div>
+<div class="foldopen" id="foldopen00084" data-start="{" data-end="}">
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606">   84</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606">vm_fault</a>(<span class="keywordtype">int</span> faulttype, vaddr_t faultaddress)</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>{</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <a class="code hl_struct" href="structaddrspace__t.html">addrspace_t</a> *as;</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <a class="code hl_struct" href="structps__t.html">ps_t</a> *process_segment;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    paddr_t physical_address;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    vaddr_t page_aligned_fault_address = faultaddress &amp; PAGE_FRAME;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <span class="keywordtype">char</span> unpopulated;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keywordtype">int</span> result, spl;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    uint64_t peek;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span> </div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <span class="comment">// Ensure the fault type is valid: it must be read, write, or readonly</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <span class="keywordflow">if</span>((faulttype != VM_FAULT_READONLY) &amp;&amp; (faulttype != VM_FAULT_READ) &amp;&amp; (faulttype != VM_FAULT_WRITE)){</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        <span class="keywordflow">return</span> EINVAL;  <span class="comment">// Invalid argument error</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    }</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span> </div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    <span class="comment">/* </span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span><span class="comment">     * Handle read-only faults.</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span><span class="comment">     * This happens when a write is attempted on a page marked as read-only.</span></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span><span class="comment">     * In OS161, if the dirty bit is 0, the page is writable. If a write request</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span><span class="comment">     * is made and the dirty bit is 0, but the page is not actually writable, </span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><span class="comment">     * a read-only fault occurs. This is an access violation.</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span><span class="comment">     */</span></div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <span class="keywordflow">if</span>(faulttype == VM_FAULT_READONLY){</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>        <span class="keywordflow">return</span> EACCES;  <span class="comment">// Access violation error</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    }</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> </div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="comment">// Ensure the current process exists</span></div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    <span class="keywordflow">if</span>(curproc == NULL){</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        <span class="keywordflow">return</span> EFAULT;  <span class="comment">// Fault error</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    }</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> </div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    <span class="comment">// Get the address space of the current process</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    as = proc_getas();</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <span class="keywordflow">if</span>(as == NULL){</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        <span class="keywordflow">return</span> EFAULT;  <span class="comment">// Fault error</span></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    }</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span> </div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <span class="comment">// Find the segment within the address space that contains the fault address</span></div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    process_segment = as_find_segment(as, faultaddress);</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    <span class="keywordflow">if</span>(process_segment == NULL){</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        <span class="keywordflow">return</span> EFAULT;  <span class="comment">// Fault error, no segment found for the address</span></div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    }</div>
 <div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        <span class="comment">// If the segment is for the stack, zero out the page</span></div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        <span class="keywordflow">if</span>(process_segment-&gt;permissions == PAGE_STACK){</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>            bzero((<span class="keywordtype">void</span> *)PADDR_TO_KVADDR(physical_address), PAGE_SIZE);</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>            <a class="code hl_function" href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93">vmstats_increment</a>(VMSTAT_PAGE_FAULT_ZERO);  <span class="comment">// Increment zero-filled page fault counter</span></div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>        }</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>        unpopulated = 1;  <span class="comment">// Mark as a newly populated page</span></div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    }</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span> </div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <span class="comment">// Handle the case where the page is swapped out (page needs to be loaded from disk)</span></div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span>(physical_address == PT_SWAPPED_ENTRY){</div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>        <span class="comment">// Allocate a new physical page</span></div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>        physical_address = <a class="code hl_function" href="coremap_8c.html#a1ba1ca143d2f3017b6807a8321a3f812">alloc_user_page</a>(page_aligned_fault_address);</div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>        <span class="comment">// Load the page from swap into the new physical page</span></div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>        <a class="code hl_function" href="segment_8c.html#afcd3faf1422363142f9b94664629889d">seg_swap_in</a>(process_segment, faultaddress, physical_address);</div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    }</div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    <span class="keywordflow">else</span>{</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>        <span class="comment">// If the page was already allocated, just reload it into the TLB</span></div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>        <a class="code hl_function" href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93">vmstats_increment</a>(VMSTAT_TLB_RELOAD);  <span class="comment">// Increment TLB reload counter</span></div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    <span class="comment">// Get the physical address associated with the fault address in the segment</span></div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    physical_address = <a class="code hl_function" href="segment_8c.html#a116fbd9abf7940694c4a5e653574cff0">seg_get_paddr</a>(process_segment, faultaddress);</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span> </div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    unpopulated = 0;</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span> </div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    <span class="comment">// Handle the case where the page table entry is empty (page not yet allocated)</span></div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <span class="keywordflow">if</span>(physical_address == <a class="code hl_define" href="pt_8h.html#a4876f6a5947c754e003c6325e2da40e0">PT_EMPTY_ENTRY</a>){</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span> </div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>        <span class="comment">// Allocate a new physical page for the fault address</span></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>        physical_address = <a class="code hl_function" href="coremap_8c.html#a1ba1ca143d2f3017b6807a8321a3f812">alloc_user_page</a>(page_aligned_fault_address);</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>        <span class="comment">// Add the newly allocated page to the page table</span></div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>        <a class="code hl_function" href="segment_8c.html#a35ae7faafe04077935329ca737473ded">seg_add_pt_entry</a>(process_segment, faultaddress, physical_address);</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span> </div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>        <span class="comment">// If the segment is for the stack, zero out the page</span></div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>        <span class="keywordflow">if</span>(process_segment-&gt;<a class="code hl_variable" href="structps__t.html#a0d0d7a2f6f0f48129554d9f5209f4bb1">permissions</a> == <a class="code hl_enumvalue" href="segment_8h.html#a4e8ed593758476019bc8915616ea7547a3103812ecf1d9d1aca927dd1aa010e8b">PAGE_STACK</a>){</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>            bzero((<span class="keywordtype">void</span> *)PADDR_TO_KVADDR(physical_address), PAGE_SIZE);</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>            <a class="code hl_function" href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93">vmstats_increment</a>(<a class="code hl_enumvalue" href="vmstats_8h.html#a4ae83667009bdd3e42fefc57d703d04ba61472ca2d368d00e5a905b199006eb1d">VMSTAT_PAGE_FAULT_ZERO</a>);  <span class="comment">// Increment zero-filled page fault counter</span></div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>        }</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span> </div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>        unpopulated = 1;  <span class="comment">// Mark as a newly populated page</span></div>
 <div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    }</div>
 <div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span> </div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    <span class="comment">// Ensure the physical address is page-aligned</span></div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    KASSERT((physical_address &amp; PAGE_FRAME) == physical_address);</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    <span class="comment">// Handle the case where the page is swapped out (page needs to be loaded from disk)</span></div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span>(physical_address == <a class="code hl_define" href="pt_8h.html#a8338ce205189dbf481daba2e6bd4436f">PT_SWAPPED_ENTRY</a>){</div>
 <div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span> </div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    <span class="comment">// If it&#39;s not a stack page and the page was just populated, load the page from file</span></div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    <span class="keywordflow">if</span> (process_segment-&gt;permissions != PAGE_STACK &amp;&amp; unpopulated) {</div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>        result = <a class="code hl_function" href="segment_8c.html#a3f88b71380e64ee6dad1595e8d6598ba">seg_load_page</a>(process_segment, faultaddress, physical_address);</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>        <span class="keywordflow">if</span> (result)</div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>            <span class="keywordflow">return</span> EFAULT;  <span class="comment">// Fault error if page loading fails</span></div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    }</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span> </div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    <span class="comment">// Disable interrupts to safely update the TLB</span></div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    spl = splhigh();</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>        <span class="comment">// Allocate a new physical page</span></div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>        physical_address = <a class="code hl_function" href="coremap_8c.html#a1ba1ca143d2f3017b6807a8321a3f812">alloc_user_page</a>(page_aligned_fault_address);</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>        <span class="comment">// Load the page from swap into the new physical page</span></div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>        <a class="code hl_function" href="segment_8c.html#afcd3faf1422363142f9b94664629889d">seg_swap_in</a>(process_segment, faultaddress, physical_address);</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    }</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    <span class="keywordflow">else</span>{</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>        <span class="comment">// If the page was already allocated, just reload it into the TLB</span></div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>        <a class="code hl_function" href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93">vmstats_increment</a>(<a class="code hl_enumvalue" href="vmstats_8h.html#a4ae83667009bdd3e42fefc57d703d04bac49ca4b16d11ec8da00ffc7d38fe7414">VMSTAT_TLB_RELOAD</a>);  <span class="comment">// Increment TLB reload counter</span></div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    }</div>
 <div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span> </div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    <span class="comment">// Get the TLB entry that will be replaced (victim selection)</span></div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    peek = <a class="code hl_function" href="vm__tlb_8c.html#ad3097c84b8f939de3c8d889e8ae13722">vm_tlb_peek_victim</a>();</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    <span class="comment">// Ensure the physical address is page-aligned</span></div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    KASSERT((physical_address &amp; PAGE_FRAME) == physical_address);</div>
 <div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span> </div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    <span class="comment">// Check if the victim entry is valid</span></div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    <span class="keywordflow">if</span>(peek &amp; (TLBLO_VALID*1ULL)){</div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>        <a class="code hl_function" href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93">vmstats_increment</a>(VMSTAT_TLB_MISS_REPLACE);  <span class="comment">// Increment TLB miss replace counter</span></div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    }<span class="keywordflow">else</span>{</div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>        <a class="code hl_function" href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93">vmstats_increment</a>(VMSTAT_TLB_MISS_FREE);  <span class="comment">// Increment TLB miss free counter</span></div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    <span class="comment">// If it&#39;s not a stack page and the page was just populated, load the page from file</span></div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    <span class="keywordflow">if</span> (process_segment-&gt;<a class="code hl_variable" href="structps__t.html#a0d0d7a2f6f0f48129554d9f5209f4bb1">permissions</a> != <a class="code hl_enumvalue" href="segment_8h.html#a4e8ed593758476019bc8915616ea7547a3103812ecf1d9d1aca927dd1aa010e8b">PAGE_STACK</a> &amp;&amp; unpopulated) {</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>        result = <a class="code hl_function" href="segment_8c.html#a3f88b71380e64ee6dad1595e8d6598ba">seg_load_page</a>(process_segment, faultaddress, physical_address);</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>        <span class="keywordflow">if</span> (result)</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>            <span class="keywordflow">return</span> EFAULT;  <span class="comment">// Fault error if page loading fails</span></div>
 <div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    }</div>
 <div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span> </div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    <span class="comment">// Increment TLB miss counter</span></div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>    <a class="code hl_function" href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93">vmstats_increment</a>(VMSTAT_TLB_MISS);</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    <span class="comment">// Disable interrupts to safely update the TLB</span></div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>    spl = splhigh();</div>
 <div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span> </div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    <span class="comment">// Write the new mapping into the TLB</span></div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    <a class="code hl_function" href="vm__tlb_8c.html#a592b2679176626ad5fa3017b34a0deda">vm_tlb_write</a>(faultaddress, physical_address, </div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>                 process_segment-&gt;permissions == PAGE_RW || process_segment-&gt;permissions == PAGE_STACK);</div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span> </div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    <span class="comment">// Re-enable interrupts</span></div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>    splx(spl);</div>
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    </div>
-<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    <span class="keywordflow">return</span> 0;  <span class="comment">// Return success</span></div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>}</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    <span class="comment">// Get the TLB entry that will be replaced (victim selection)</span></div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    peek = <a class="code hl_function" href="vm__tlb_8c.html#ad3097c84b8f939de3c8d889e8ae13722">vm_tlb_peek_victim</a>();</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span> </div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    <span class="comment">// Check if the victim entry is valid</span></div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    <span class="keywordflow">if</span>(peek &amp; (TLBLO_VALID*1ULL)){</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>        <a class="code hl_function" href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93">vmstats_increment</a>(<a class="code hl_enumvalue" href="vmstats_8h.html#a4ae83667009bdd3e42fefc57d703d04ba3fff2b7b88293af20192f536fec3e7c7">VMSTAT_TLB_MISS_REPLACE</a>);  <span class="comment">// Increment TLB miss replace counter</span></div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    }<span class="keywordflow">else</span>{</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>        <a class="code hl_function" href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93">vmstats_increment</a>(<a class="code hl_enumvalue" href="vmstats_8h.html#a4ae83667009bdd3e42fefc57d703d04ba1c21a5838de70a88af2dd1f83141cd8d">VMSTAT_TLB_MISS_FREE</a>);  <span class="comment">// Increment TLB miss free counter</span></div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    }</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span> </div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>    <span class="comment">// Increment TLB miss counter</span></div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    <a class="code hl_function" href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93">vmstats_increment</a>(<a class="code hl_enumvalue" href="vmstats_8h.html#a4ae83667009bdd3e42fefc57d703d04ba130067e1f3eeb18b192087bbd1249141">VMSTAT_TLB_MISS</a>);</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span> </div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    <span class="comment">// Write the new mapping into the TLB</span></div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    <a class="code hl_function" href="vm__tlb_8c.html#a592b2679176626ad5fa3017b34a0deda">vm_tlb_write</a>(faultaddress, physical_address, </div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>                 process_segment-&gt;<a class="code hl_variable" href="structps__t.html#a0d0d7a2f6f0f48129554d9f5209f4bb1">permissions</a> == <a class="code hl_enumvalue" href="segment_8h.html#a4e8ed593758476019bc8915616ea7547a0e92aa1b5476d7f05fbdf6fe3acfeed6">PAGE_RW</a> || process_segment-&gt;<a class="code hl_variable" href="structps__t.html#a0d0d7a2f6f0f48129554d9f5209f4bb1">permissions</a> == <a class="code hl_enumvalue" href="segment_8h.html#a4e8ed593758476019bc8915616ea7547a3103812ecf1d9d1aca927dd1aa010e8b">PAGE_STACK</a>);</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span> </div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    <span class="comment">// Re-enable interrupts</span></div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    splx(spl);</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    </div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    <span class="keywordflow">return</span> 0;  <span class="comment">// Return success</span></div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>}</div>
 </div>
 <div class="ttc" id="acoremap_8c_html_a1ba1ca143d2f3017b6807a8321a3f812"><div class="ttname"><a href="coremap_8c.html#a1ba1ca143d2f3017b6807a8321a3f812">alloc_user_page</a></div><div class="ttdeci">paddr_t alloc_user_page(vaddr_t vaddr)</div><div class="ttdef"><b>Definition</b> <a href="coremap_8c_source.html#l00441">coremap.c:441</a></div></div>
 <div class="ttc" id="acoremap_8c_html_a4c9b180f120aeefe3382157e4dacb55f"><div class="ttname"><a href="coremap_8c.html#a4c9b180f120aeefe3382157e4dacb55f">coremap_shutdown</a></div><div class="ttdeci">void coremap_shutdown(void)</div><div class="ttdef"><b>Definition</b> <a href="coremap_8c_source.html#l00396">coremap.c:396</a></div></div>
 <div class="ttc" id="acoremap_8c_html_adeeb005a294cb295fc5d56886620f8ce"><div class="ttname"><a href="coremap_8c.html#adeeb005a294cb295fc5d56886620f8ce">coremap_init</a></div><div class="ttdeci">void coremap_init(void)</div><div class="ttdef"><b>Definition</b> <a href="coremap_8c_source.html#l00360">coremap.c:360</a></div></div>
-<div class="ttc" id="apagevm_8c_html_a1e8ce456e04cfc2ced5fea191a3425d6"><div class="ttname"><a href="pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6">pagevm_can_sleep</a></div><div class="ttdeci">void pagevm_can_sleep(void)</div><div class="ttdef"><b>Definition</b> <a href="#l00030">pagevm.c:30</a></div></div>
-<div class="ttc" id="apagevm_8c_html_a8d9c4d55bb42a926fd280802ceaa1b7f"><div class="ttname"><a href="pagevm_8c.html#a8d9c4d55bb42a926fd280802ceaa1b7f">vm_shutdown</a></div><div class="ttdeci">void vm_shutdown(void)</div><div class="ttdef"><b>Definition</b> <a href="#l00060">pagevm.c:60</a></div></div>
-<div class="ttc" id="apagevm_8c_html_af7f4803227b6c7ad9b60c0296dc34606"><div class="ttname"><a href="pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606">vm_fault</a></div><div class="ttdeci">int vm_fault(int faulttype, vaddr_t faultaddress)</div><div class="ttdef"><b>Definition</b> <a href="#l00071">pagevm.c:71</a></div></div>
-<div class="ttc" id="apagevm_8c_html_afbe8484429bff9c5cc21ad43dfaf9b00"><div class="ttname"><a href="pagevm_8c.html#afbe8484429bff9c5cc21ad43dfaf9b00">vm_bootstrap</a></div><div class="ttdeci">void vm_bootstrap(void)</div><div class="ttdef"><b>Definition</b> <a href="#l00047">pagevm.c:47</a></div></div>
-<div class="ttc" id="asegment_8c_html_a116fbd9abf7940694c4a5e653574cff0"><div class="ttname"><a href="segment_8c.html#a116fbd9abf7940694c4a5e653574cff0">seg_get_paddr</a></div><div class="ttdeci">paddr_t seg_get_paddr(ps_t *proc_seg, vaddr_t vaddr)</div><div class="ttdef"><b>Definition</b> <a href="segment_8c_source.html#l00194">segment.c:194</a></div></div>
-<div class="ttc" id="asegment_8c_html_a35ae7faafe04077935329ca737473ded"><div class="ttname"><a href="segment_8c.html#a35ae7faafe04077935329ca737473ded">seg_add_pt_entry</a></div><div class="ttdeci">void seg_add_pt_entry(ps_t *proc_seg, vaddr_t vaddr, paddr_t paddr)</div><div class="ttdef"><b>Definition</b> <a href="segment_8c_source.html#l00210">segment.c:210</a></div></div>
-<div class="ttc" id="asegment_8c_html_a3f88b71380e64ee6dad1595e8d6598ba"><div class="ttname"><a href="segment_8c.html#a3f88b71380e64ee6dad1595e8d6598ba">seg_load_page</a></div><div class="ttdeci">int seg_load_page(ps_t *proc_seg, vaddr_t vaddr, paddr_t paddr)</div><div class="ttdef"><b>Definition</b> <a href="segment_8c_source.html#l00224">segment.c:224</a></div></div>
-<div class="ttc" id="asegment_8c_html_afcd3faf1422363142f9b94664629889d"><div class="ttname"><a href="segment_8c.html#afcd3faf1422363142f9b94664629889d">seg_swap_in</a></div><div class="ttdeci">void seg_swap_in(ps_t *proc_seg, vaddr_t vaddr, paddr_t paddr)</div><div class="ttdef"><b>Definition</b> <a href="segment_8c_source.html#l00406">segment.c:406</a></div></div>
+<div class="ttc" id="acoremap_8h_html"><div class="ttname"><a href="coremap_8h.html">coremap.h</a></div></div>
+<div class="ttc" id="apagevm_8c_html_a1e8ce456e04cfc2ced5fea191a3425d6"><div class="ttname"><a href="pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6">pagevm_can_sleep</a></div><div class="ttdeci">void pagevm_can_sleep(void)</div><div class="ttdef"><b>Definition</b> <a href="#l00031">pagevm.c:31</a></div></div>
+<div class="ttc" id="apagevm_8c_html_a8d9c4d55bb42a926fd280802ceaa1b7f"><div class="ttname"><a href="pagevm_8c.html#a8d9c4d55bb42a926fd280802ceaa1b7f">vm_shutdown</a></div><div class="ttdeci">void vm_shutdown(void)</div><div class="ttdef"><b>Definition</b> <a href="#l00063">pagevm.c:63</a></div></div>
+<div class="ttc" id="apagevm_8c_html_af7f4803227b6c7ad9b60c0296dc34606"><div class="ttname"><a href="pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606">vm_fault</a></div><div class="ttdeci">int vm_fault(int faulttype, vaddr_t faultaddress)</div><div class="ttdef"><b>Definition</b> <a href="#l00084">pagevm.c:84</a></div></div>
+<div class="ttc" id="apagevm_8c_html_afbe8484429bff9c5cc21ad43dfaf9b00"><div class="ttname"><a href="pagevm_8c.html#afbe8484429bff9c5cc21ad43dfaf9b00">vm_bootstrap</a></div><div class="ttdeci">void vm_bootstrap(void)</div><div class="ttdef"><b>Definition</b> <a href="#l00048">pagevm.c:48</a></div></div>
+<div class="ttc" id="apagevm_8h_html"><div class="ttname"><a href="pagevm_8h.html">pagevm.h</a></div></div>
+<div class="ttc" id="apt_8h_html"><div class="ttname"><a href="pt_8h.html">pt.h</a></div></div>
+<div class="ttc" id="apt_8h_html_a4876f6a5947c754e003c6325e2da40e0"><div class="ttname"><a href="pt_8h.html#a4876f6a5947c754e003c6325e2da40e0">PT_EMPTY_ENTRY</a></div><div class="ttdeci">#define PT_EMPTY_ENTRY</div><div class="ttdef"><b>Definition</b> <a href="pt_8h_source.html#l00012">pt.h:12</a></div></div>
+<div class="ttc" id="apt_8h_html_a8338ce205189dbf481daba2e6bd4436f"><div class="ttname"><a href="pt_8h.html#a8338ce205189dbf481daba2e6bd4436f">PT_SWAPPED_ENTRY</a></div><div class="ttdeci">#define PT_SWAPPED_ENTRY</div><div class="ttdef"><b>Definition</b> <a href="pt_8h_source.html#l00019">pt.h:19</a></div></div>
+<div class="ttc" id="asegment_8c_html_a116fbd9abf7940694c4a5e653574cff0"><div class="ttname"><a href="segment_8c.html#a116fbd9abf7940694c4a5e653574cff0">seg_get_paddr</a></div><div class="ttdeci">paddr_t seg_get_paddr(ps_t *proc_seg, vaddr_t vaddr)</div><div class="ttdoc">Retrieves the physical address of a memory page for a given virtual address.</div><div class="ttdef"><b>Definition</b> <a href="segment_8c_source.html#l00266">segment.c:266</a></div></div>
+<div class="ttc" id="asegment_8c_html_a35ae7faafe04077935329ca737473ded"><div class="ttname"><a href="segment_8c.html#a35ae7faafe04077935329ca737473ded">seg_add_pt_entry</a></div><div class="ttdeci">void seg_add_pt_entry(ps_t *proc_seg, vaddr_t vaddr, paddr_t paddr)</div><div class="ttdoc">Adds a virtual-to-physical address mapping to a segment&#39;s page table.</div><div class="ttdef"><b>Definition</b> <a href="segment_8c_source.html#l00289">segment.c:289</a></div></div>
+<div class="ttc" id="asegment_8c_html_a3f88b71380e64ee6dad1595e8d6598ba"><div class="ttname"><a href="segment_8c.html#a3f88b71380e64ee6dad1595e8d6598ba">seg_load_page</a></div><div class="ttdeci">int seg_load_page(ps_t *proc_seg, vaddr_t vaddr, paddr_t paddr)</div><div class="ttdoc">Dynamically loads a page from the executable into memory.</div><div class="ttdef"><b>Definition</b> <a href="segment_8c_source.html#l00321">segment.c:321</a></div></div>
+<div class="ttc" id="asegment_8c_html_afcd3faf1422363142f9b94664629889d"><div class="ttname"><a href="segment_8c.html#afcd3faf1422363142f9b94664629889d">seg_swap_in</a></div><div class="ttdeci">void seg_swap_in(ps_t *proc_seg, vaddr_t vaddr, paddr_t paddr)</div><div class="ttdoc">Performs a swap-in operation for a page marked as swapped out.</div><div class="ttdef"><b>Definition</b> <a href="segment_8c_source.html#l00522">segment.c:522</a></div></div>
+<div class="ttc" id="asegment_8h_html_a4e8ed593758476019bc8915616ea7547a0e92aa1b5476d7f05fbdf6fe3acfeed6"><div class="ttname"><a href="segment_8h.html#a4e8ed593758476019bc8915616ea7547a0e92aa1b5476d7f05fbdf6fe3acfeed6">PAGE_RW</a></div><div class="ttdeci">@ PAGE_RW</div><div class="ttdef"><b>Definition</b> <a href="segment_8h_source.html#l00015">segment.h:15</a></div></div>
+<div class="ttc" id="asegment_8h_html_a4e8ed593758476019bc8915616ea7547a3103812ecf1d9d1aca927dd1aa010e8b"><div class="ttname"><a href="segment_8h.html#a4e8ed593758476019bc8915616ea7547a3103812ecf1d9d1aca927dd1aa010e8b">PAGE_STACK</a></div><div class="ttdeci">@ PAGE_STACK</div><div class="ttdef"><b>Definition</b> <a href="segment_8h_source.html#l00017">segment.h:17</a></div></div>
+<div class="ttc" id="astructaddrspace__t_html"><div class="ttname"><a href="structaddrspace__t.html">addrspace_t</a></div><div class="ttdef"><b>Definition</b> <a href="addrspace_8h_source.html#l00058">addrspace.h:58</a></div></div>
+<div class="ttc" id="astructps__t_html"><div class="ttname"><a href="structps__t.html">ps_t</a></div><div class="ttdef"><b>Definition</b> <a href="segment_8h_source.html#l00032">segment.h:32</a></div></div>
+<div class="ttc" id="astructps__t_html_a0d0d7a2f6f0f48129554d9f5209f4bb1"><div class="ttname"><a href="structps__t.html#a0d0d7a2f6f0f48129554d9f5209f4bb1">ps_t::permissions</a></div><div class="ttdeci">seg_permissions_t permissions</div><div class="ttdef"><b>Definition</b> <a href="segment_8h_source.html#l00033">segment.h:33</a></div></div>
 <div class="ttc" id="aswapfile_8c_html_a3fb69d0de51ee8c9605ed52e5f356c63"><div class="ttname"><a href="swapfile_8c.html#a3fb69d0de51ee8c9605ed52e5f356c63">swap_shutdown</a></div><div class="ttdeci">void swap_shutdown(void)</div><div class="ttdef"><b>Definition</b> <a href="swapfile_8c_source.html#l00175">swapfile.c:175</a></div></div>
 <div class="ttc" id="aswapfile_8c_html_aecac407d799dab293cab398185a74f35"><div class="ttname"><a href="swapfile_8c.html#aecac407d799dab293cab398185a74f35">swap_init</a></div><div class="ttdeci">int swap_init(void)</div><div class="ttdef"><b>Definition</b> <a href="swapfile_8c_source.html#l00033">swapfile.c:33</a></div></div>
-<div class="ttc" id="avm__tlb_8c_html_a2a18a14a2710d10de62c7295d0414c2e"><div class="ttname"><a href="vm__tlb_8c.html#a2a18a14a2710d10de62c7295d0414c2e">vm_tlb_reset_current_victim</a></div><div class="ttdeci">void vm_tlb_reset_current_victim()</div><div class="ttdef"><b>Definition</b> <a href="vm__tlb_8c_source.html#l00045">vm_tlb.c:45</a></div></div>
-<div class="ttc" id="avm__tlb_8c_html_a592b2679176626ad5fa3017b34a0deda"><div class="ttname"><a href="vm__tlb_8c.html#a592b2679176626ad5fa3017b34a0deda">vm_tlb_write</a></div><div class="ttdeci">void vm_tlb_write(vaddr_t vaddr, paddr_t paddr, unsigned char dirty)</div><div class="ttdef"><b>Definition</b> <a href="vm__tlb_8c_source.html#l00068">vm_tlb.c:68</a></div></div>
-<div class="ttc" id="avm__tlb_8c_html_ad3097c84b8f939de3c8d889e8ae13722"><div class="ttname"><a href="vm__tlb_8c.html#ad3097c84b8f939de3c8d889e8ae13722">vm_tlb_peek_victim</a></div><div class="ttdeci">uint64_t vm_tlb_peek_victim()</div><div class="ttdef"><b>Definition</b> <a href="vm__tlb_8c_source.html#l00052">vm_tlb.c:52</a></div></div>
+<div class="ttc" id="aswapfile_8h_html"><div class="ttname"><a href="swapfile_8h.html">swapfile.h</a></div></div>
+<div class="ttc" id="avm__tlb_8c_html_a2a18a14a2710d10de62c7295d0414c2e"><div class="ttname"><a href="vm__tlb_8c.html#a2a18a14a2710d10de62c7295d0414c2e">vm_tlb_reset_current_victim</a></div><div class="ttdeci">void vm_tlb_reset_current_victim()</div><div class="ttdoc">Resets the current victim index used by the TLB round-robin replacement algorithm.</div><div class="ttdef"><b>Definition</b> <a href="vm__tlb_8c_source.html#l00062">vm_tlb.c:62</a></div></div>
+<div class="ttc" id="avm__tlb_8c_html_a592b2679176626ad5fa3017b34a0deda"><div class="ttname"><a href="vm__tlb_8c.html#a592b2679176626ad5fa3017b34a0deda">vm_tlb_write</a></div><div class="ttdeci">void vm_tlb_write(vaddr_t vaddr, paddr_t paddr, unsigned char dirty)</div><div class="ttdoc">Writes a virtual-to-physical mapping into the TLB.</div><div class="ttdef"><b>Definition</b> <a href="vm__tlb_8c_source.html#l00104">vm_tlb.c:104</a></div></div>
+<div class="ttc" id="avm__tlb_8c_html_ad3097c84b8f939de3c8d889e8ae13722"><div class="ttname"><a href="vm__tlb_8c.html#ad3097c84b8f939de3c8d889e8ae13722">vm_tlb_peek_victim</a></div><div class="ttdeci">uint64_t vm_tlb_peek_victim()</div><div class="ttdoc">Reads the content of the current TLB victim entry.</div><div class="ttdef"><b>Definition</b> <a href="vm__tlb_8c_source.html#l00078">vm_tlb.c:78</a></div></div>
+<div class="ttc" id="avm__tlb_8h_html"><div class="ttname"><a href="vm__tlb_8h.html">vm_tlb.h</a></div></div>
 <div class="ttc" id="avmstats_8c_html_a5787c9b2460b164a979b1c009992aa40"><div class="ttname"><a href="vmstats_8c.html#a5787c9b2460b164a979b1c009992aa40">vmstats_init</a></div><div class="ttdeci">void vmstats_init()</div><div class="ttdef"><b>Definition</b> <a href="vmstats_8c_source.html#l00039">vmstats.c:39</a></div></div>
 <div class="ttc" id="avmstats_8c_html_a5b878ce1d9597331e81244d5b5b48b16"><div class="ttname"><a href="vmstats_8c.html#a5b878ce1d9597331e81244d5b5b48b16">vmstats_show</a></div><div class="ttdeci">void vmstats_show()</div><div class="ttdef"><b>Definition</b> <a href="vmstats_8c_source.html#l00073">vmstats.c:73</a></div></div>
 <div class="ttc" id="avmstats_8c_html_a8e0f457e681988784d6623bd513acf93"><div class="ttname"><a href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93">vmstats_increment</a></div><div class="ttdeci">void vmstats_increment(unsigned int stat_index)</div><div class="ttdef"><b>Definition</b> <a href="vmstats_8c_source.html#l00055">vmstats.c:55</a></div></div>
+<div class="ttc" id="avmstats_8h_html"><div class="ttname"><a href="vmstats_8h.html">vmstats.h</a></div></div>
+<div class="ttc" id="avmstats_8h_html_a4ae83667009bdd3e42fefc57d703d04ba130067e1f3eeb18b192087bbd1249141"><div class="ttname"><a href="vmstats_8h.html#a4ae83667009bdd3e42fefc57d703d04ba130067e1f3eeb18b192087bbd1249141">VMSTAT_TLB_MISS</a></div><div class="ttdeci">@ VMSTAT_TLB_MISS</div><div class="ttdef"><b>Definition</b> <a href="vmstats_8h_source.html#l00012">vmstats.h:12</a></div></div>
+<div class="ttc" id="avmstats_8h_html_a4ae83667009bdd3e42fefc57d703d04ba1c21a5838de70a88af2dd1f83141cd8d"><div class="ttname"><a href="vmstats_8h.html#a4ae83667009bdd3e42fefc57d703d04ba1c21a5838de70a88af2dd1f83141cd8d">VMSTAT_TLB_MISS_FREE</a></div><div class="ttdeci">@ VMSTAT_TLB_MISS_FREE</div><div class="ttdef"><b>Definition</b> <a href="vmstats_8h_source.html#l00013">vmstats.h:13</a></div></div>
+<div class="ttc" id="avmstats_8h_html_a4ae83667009bdd3e42fefc57d703d04ba3fff2b7b88293af20192f536fec3e7c7"><div class="ttname"><a href="vmstats_8h.html#a4ae83667009bdd3e42fefc57d703d04ba3fff2b7b88293af20192f536fec3e7c7">VMSTAT_TLB_MISS_REPLACE</a></div><div class="ttdeci">@ VMSTAT_TLB_MISS_REPLACE</div><div class="ttdef"><b>Definition</b> <a href="vmstats_8h_source.html#l00014">vmstats.h:14</a></div></div>
+<div class="ttc" id="avmstats_8h_html_a4ae83667009bdd3e42fefc57d703d04ba61472ca2d368d00e5a905b199006eb1d"><div class="ttname"><a href="vmstats_8h.html#a4ae83667009bdd3e42fefc57d703d04ba61472ca2d368d00e5a905b199006eb1d">VMSTAT_PAGE_FAULT_ZERO</a></div><div class="ttdeci">@ VMSTAT_PAGE_FAULT_ZERO</div><div class="ttdef"><b>Definition</b> <a href="vmstats_8h_source.html#l00017">vmstats.h:17</a></div></div>
+<div class="ttc" id="avmstats_8h_html_a4ae83667009bdd3e42fefc57d703d04bac49ca4b16d11ec8da00ffc7d38fe7414"><div class="ttname"><a href="vmstats_8h.html#a4ae83667009bdd3e42fefc57d703d04bac49ca4b16d11ec8da00ffc7d38fe7414">VMSTAT_TLB_RELOAD</a></div><div class="ttdeci">@ VMSTAT_TLB_RELOAD</div><div class="ttdef"><b>Definition</b> <a href="vmstats_8h_source.html#l00016">vmstats.h:16</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

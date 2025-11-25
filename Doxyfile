@@ -1007,14 +1007,14 @@ WARN_LOGFILE           =
 
 INPUT                  = \
                         kern/vm \
-                        include/addrspace.h \
-                        include/pt.h \
-                        include/coremap.h \
-                        include/swapfile.h \
-                        include/vmstats.h \
-                        include/segment.h \
-                        include/pagevm.h \
-                        include/vm_tlb.h
+                        kern/include/addrspace.h \
+                        kern/include/pt.h \
+                        kern/include/coremap.h \
+                        kern/include/swapfile.h \
+                        kern/include/vmstats.h \
+                        kern/include/segment.h \
+                        kern/include/pagevm.h \
+                        kern/include/vm_tlb.h
 
 # This tag can be used to specify the character encoding of the source files
 # that Doxygen parses. Internally Doxygen uses the UTF-8 encoding. Doxygen uses

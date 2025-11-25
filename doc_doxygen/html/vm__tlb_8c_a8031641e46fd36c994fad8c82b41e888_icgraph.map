@@ -1,5 +1,5 @@
 <map id="vm_tlb_invalidate_entries" name="vm_tlb_invalidate_entries">
-<area shape="rect" id="Node000001" title=" " alt="" coords="142,5,310,31"/>
+<area shape="rect" id="Node000001" title="Invalidates all entries in the TLB." alt="" coords="142,5,310,31"/>
 <area shape="rect" id="Node000002" href="$addrspace_8c.html#af892b2f2fa44c39bf7916e53833524d1" title=" " alt="" coords="5,5,94,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="126,21,94,21,94,16,126,16"/>
 </map>

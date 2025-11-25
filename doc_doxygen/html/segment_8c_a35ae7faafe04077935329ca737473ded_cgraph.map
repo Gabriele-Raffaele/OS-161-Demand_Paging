@@ -1,7 +1,7 @@
 <map id="seg_add_pt_entry" name="seg_add_pt_entry">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,130,31"/>
-<area shape="rect" id="Node000002" href="$pt_8c.html#ac51437edc2eb39f0f6e9164edf9a9696" title=" " alt="" coords="178,5,274,31"/>
+<area shape="rect" id="Node000001" title="Adds a virtual&#45;to&#45;physical address mapping to a segment&#39;s page table." alt="" coords="5,5,130,31"/>
+<area shape="rect" id="Node000002" href="$pt_8c.html#ac51437edc2eb39f0f6e9164edf9a9696" title="Inserts a physical address into the page table entry corresponding to a virtual address." alt="" coords="178,5,274,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="130,16,162,16,162,21,130,21"/>
-<area shape="rect" id="Node000003" href="$pt_8c.html#a2737376ccdeaaf8b57b69fb5e4186cd5" title=" " alt="" coords="322,5,453,31"/>
+<area shape="rect" id="Node000003" href="$pt_8c.html#a2737376ccdeaaf8b57b69fb5e4186cd5" title="Computes the page table index corresponding to a given virtual address." alt="" coords="322,5,453,31"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="274,16,307,16,307,21,274,21"/>
 </map>

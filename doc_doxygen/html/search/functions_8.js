@@ -1,22 +1,4 @@
 var searchData=
 [
-  ['seg_5fadd_5fpt_5fentry_0',['seg_add_pt_entry',['../segment_8c.html#a35ae7faafe04077935329ca737473ded',1,'segment.c']]],
-  ['seg_5fcopy_1',['seg_copy',['../segment_8c.html#a0839619eeb1ad182b7ad8fa857807c7b',1,'segment.c']]],
-  ['seg_5fcreate_2',['seg_create',['../segment_8c.html#a76d35656fe7ae7594426849cb1d9228d',1,'segment.c']]],
-  ['seg_5fdefine_3',['seg_define',['../segment_8c.html#ad4b79ef1b6f596dbcbcce0d3a01e21df',1,'segment.c']]],
-  ['seg_5fdefine_5fstack_4',['seg_define_stack',['../segment_8c.html#af937af1fcc98521e39ae52004c676f44',1,'segment.c']]],
-  ['seg_5fdestroy_5',['seg_destroy',['../segment_8c.html#a0ace4264a97a30146480814b9bc5da5a',1,'segment.c']]],
-  ['seg_5fget_5fpaddr_6',['seg_get_paddr',['../segment_8c.html#a116fbd9abf7940694c4a5e653574cff0',1,'segment.c']]],
-  ['seg_5fload_5fpage_7',['seg_load_page',['../segment_8c.html#a3f88b71380e64ee6dad1595e8d6598ba',1,'segment.c']]],
-  ['seg_5fprepare_8',['seg_prepare',['../segment_8c.html#aa77a15ca58c255c01474d54a8c1a6738',1,'segment.c']]],
-  ['seg_5fswap_5fin_9',['seg_swap_in',['../segment_8c.html#afcd3faf1422363142f9b94664629889d',1,'segment.c']]],
-  ['seg_5fswap_5fout_10',['seg_swap_out',['../segment_8c.html#af1d394fbb006295e18d7d083357930ba',1,'segment.c']]],
-  ['subpage_5fkfree_11',['subpage_kfree',['../kmalloc_8c.html#a576ebe37723aab3ede43f5adf883d0e5',1,'kmalloc.c']]],
-  ['subpage_5fkmalloc_12',['subpage_kmalloc',['../kmalloc_8c.html#a5bd7d7d81a0fccf80ceaf466acfdf0b2',1,'kmalloc.c']]],
-  ['subpage_5fstats_13',['subpage_stats',['../kmalloc_8c.html#a553969ba21eef7a3d9122fe35c366782',1,'kmalloc.c']]],
-  ['swap_5ffree_14',['swap_free',['../swapfile_8c.html#abf21f30d389d77eaeca3f0b25f45e2b4',1,'swapfile.c']]],
-  ['swap_5fin_15',['swap_in',['../swapfile_8c.html#aa520c47810cb62bb3c03cea1910fb919',1,'swapfile.c']]],
-  ['swap_5finit_16',['swap_init',['../swapfile_8c.html#aecac407d799dab293cab398185a74f35',1,'swapfile.c']]],
-  ['swap_5fout_17',['swap_out',['../swapfile_8c.html#ae531f93235464d46afbe87567f07e94e',1,'swapfile.c']]],
-  ['swap_5fshutdown_18',['swap_shutdown',['../swapfile_8c.html#a3fb69d0de51ee8c9605ed52e5f356c63',1,'swapfile.c']]]
+  ['remove_5flists_0',['remove_lists',['../kmalloc_8c.html#a0b16912b5e648a25e4a6885548ebb377',1,'kmalloc.c']]]
 ];

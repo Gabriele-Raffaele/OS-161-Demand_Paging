@@ -2,9 +2,9 @@
 <area shape="rect" id="Node000001" title=" " alt="" coords="721,5,831,31"/>
 <area shape="rect" id="Node000002" href="$coremap_8c.html#a7226d480a78f7082769976d90762bc1f" title=" " alt="" coords="563,5,673,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="705,21,673,21,673,16,705,16"/>
-<area shape="rect" id="Node000003" href="$pt_8c.html#ad880827e5a1957fa82992cd570137dde" title=" " alt="" coords="397,5,515,31"/>
+<area shape="rect" id="Node000003" href="$pt_8c.html#ad880827e5a1957fa82992cd570137dde" title="Clears all resources associated with a page table." alt="" coords="397,5,515,31"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="547,21,515,21,515,16,547,16"/>
-<area shape="rect" id="Node000004" href="$segment_8c.html#a0ace4264a97a30146480814b9bc5da5a" title=" " alt="" coords="257,5,349,31"/>
+<area shape="rect" id="Node000004" href="$segment_8c.html#a0ace4264a97a30146480814b9bc5da5a" title="Destroys the given segment, freeing all associated resources." alt="" coords="257,5,349,31"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="382,21,350,21,350,16,382,16"/>
 <area shape="rect" id="Node000005" href="$addrspace_8c.html#abb34eec3d9a85e6f6c877654863ff4e6" title=" " alt="" coords="5,5,76,31"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="241,21,76,21,76,16,241,16"/>

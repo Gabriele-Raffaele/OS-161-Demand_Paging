@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['kheaproots_0',['kheaproots',['../kmalloc_8c.html#a3d417a7c32f78eb60b62d875abfb4703',1,'kmalloc.c']]],
-  ['kmalloc_5fspinlock_1',['kmalloc_spinlock',['../kmalloc_8c.html#acb5b7beaf4810c5059cd2bee1014ec3b',1,'kmalloc.c']]]
+  ['file_5foffset_0',['file_offset',['../structps__t.html#a553d0de9d0199e755fcd83a02add9d81',1,'ps_t']]],
+  ['freelist_5foffset_1',['freelist_offset',['../structpageref.html#a4fdf9064bcbc9bfb8c6bf13bde8efcdd',1,'pageref']]]
 ];

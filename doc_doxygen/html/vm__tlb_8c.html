@@ -95,23 +95,24 @@ $(function(){initNavTree('vm__tlb_8c.html','',''); });
 <code>#include &lt;lib.h&gt;</code><br />
 <code>#include &lt;vm.h&gt;</code><br />
 <code>#include &lt;mips/tlb.h&gt;</code><br />
-<code>#include &lt;vm_tlb.h&gt;</code><br />
+<code>#include &lt;<a class="el" href="vm__tlb_8h_source.html">vm_tlb.h</a>&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for vm_tlb.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="vm__tlb_8c__incl.png" border="0" usemap="#akern_2vm_2vm__tlb_8c" loading="lazy" alt=""/></div>
 <map name="akern_2vm_2vm__tlb_8c" id="akern_2vm_2vm__tlb_8c">
-<area shape="rect" title=" " alt="" coords="127,5,249,31"/>
-<area shape="rect" title=" " alt="" coords="5,79,70,105"/>
-<area shape="poly" title=" " alt="" coords="164,34,78,74,76,70,161,29"/>
-<area shape="rect" title=" " alt="" coords="94,79,139,105"/>
-<area shape="poly" title=" " alt="" coords="178,33,141,70,137,66,174,29"/>
-<area shape="rect" title=" " alt="" coords="163,79,213,105"/>
-<area shape="poly" title=" " alt="" coords="191,31,191,63,186,63,186,31"/>
-<area shape="rect" title=" " alt="" coords="237,79,315,105"/>
-<area shape="poly" title=" " alt="" coords="205,29,251,67,248,71,201,34"/>
-<area shape="rect" title=" " alt="" coords="339,79,410,105"/>
-<area shape="poly" title=" " alt="" coords="221,29,330,70,328,75,219,34"/>
+<area shape="rect" title=" " alt="" coords="56,5,179,31"/>
+<area shape="rect" title=" " alt="" coords="112,153,176,178"/>
+<area shape="poly" title=" " alt="" coords="80,34,50,47,24,63,9,82,9,92,13,103,30,122,51,136,98,154,96,159,48,141,26,126,8,106,3,93,4,80,20,59,48,42,78,29"/>
+<area shape="rect" title=" " alt="" coords="23,79,68,105"/>
+<area shape="poly" title=" " alt="" coords="107,33,70,70,67,66,104,29"/>
+<area shape="rect" title=" " alt="" coords="92,79,143,105"/>
+<area shape="poly" title=" " alt="" coords="120,31,120,63,115,63,115,31"/>
+<area shape="rect" title=" " alt="" coords="166,79,245,105"/>
+<area shape="poly" title=" " alt="" coords="134,29,181,67,177,71,131,34"/>
+<area shape="rect" href="vm__tlb_8h.html" title=" " alt="" coords="268,79,340,105"/>
+<area shape="poly" title=" " alt="" coords="150,29,259,70,257,75,148,34"/>
+<area shape="poly" title=" " alt="" coords="278,108,186,148,184,144,276,103"/>
 </map>
 </div>
 </div>
@@ -120,11 +121,17 @@ Include dependency graph for vm_tlb.c:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a1a577cf9b3d7b75f08a67cc8e18965b0" id="r_a1a577cf9b3d7b75f08a67cc8e18965b0"><td class="memItemLeft" align="right" valign="top">static unsigned int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a577cf9b3d7b75f08a67cc8e18965b0">vm_tlb_get_victim_round_robin</a> ()</td></tr>
+<tr class="memdesc:a1a577cf9b3d7b75f08a67cc8e18965b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Implements round-robin replacement policy for the TLB.  <br /></td></tr>
 <tr class="memitem:a8031641e46fd36c994fad8c82b41e888" id="r_a8031641e46fd36c994fad8c82b41e888"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8031641e46fd36c994fad8c82b41e888">vm_tlb_invalidate_entries</a> ()</td></tr>
+<tr class="memdesc:a8031641e46fd36c994fad8c82b41e888"><td class="mdescLeft">&#160;</td><td class="mdescRight">Invalidates all entries in the TLB.  <br /></td></tr>
 <tr class="memitem:a2a18a14a2710d10de62c7295d0414c2e" id="r_a2a18a14a2710d10de62c7295d0414c2e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2a18a14a2710d10de62c7295d0414c2e">vm_tlb_reset_current_victim</a> ()</td></tr>
+<tr class="memdesc:a2a18a14a2710d10de62c7295d0414c2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resets the current victim index used by the TLB round-robin replacement algorithm.  <br /></td></tr>
 <tr class="memitem:ad3097c84b8f939de3c8d889e8ae13722" id="r_ad3097c84b8f939de3c8d889e8ae13722"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad3097c84b8f939de3c8d889e8ae13722">vm_tlb_peek_victim</a> ()</td></tr>
+<tr class="memdesc:ad3097c84b8f939de3c8d889e8ae13722"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads the content of the current TLB victim entry.  <br /></td></tr>
 <tr class="memitem:a592b2679176626ad5fa3017b34a0deda" id="r_a592b2679176626ad5fa3017b34a0deda"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a592b2679176626ad5fa3017b34a0deda">vm_tlb_write</a> (vaddr_t vaddr, paddr_t paddr, unsigned char dirty)</td></tr>
+<tr class="memdesc:a592b2679176626ad5fa3017b34a0deda"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes a virtual-to-physical mapping into the TLB.  <br /></td></tr>
 <tr class="memitem:ab5e270a4120f0bc9020ec24081ea8b45" id="r_ab5e270a4120f0bc9020ec24081ea8b45"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab5e270a4120f0bc9020ec24081ea8b45">vm_tlbshootdown</a> (const struct tlbshootdown *ts)</td></tr>
+<tr class="memdesc:ab5e270a4120f0bc9020ec24081ea8b45"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handles TLB shootdown requests, which are not used in this implementation.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -153,18 +160,21 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Round-robin replacement algorithm execution: current victim is selected, and algorithm parameter is modified </p>
 
-<p class="definition">Definition at line <a class="el" href="vm__tlb_8c_source.html#l00021">21</a> of file <a class="el" href="vm__tlb_8c_source.html">vm_tlb.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   21</span>                                                    {</div>
-<div class="line"><span class="lineno">   22</span> </div>
-<div class="line"><span class="lineno">   23</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> victim;</div>
-<div class="line"><span class="lineno">   24</span> </div>
-<div class="line"><span class="lineno">   25</span>    victim = <a class="code hl_variable" href="#acf17b7de0e9eb83da943869e1dad8962">current_victim</a>;</div>
-<div class="line"><span class="lineno">   26</span>    <a class="code hl_variable" href="#acf17b7de0e9eb83da943869e1dad8962">current_victim</a> = (<a class="code hl_variable" href="#acf17b7de0e9eb83da943869e1dad8962">current_victim</a> + 1) % NUM_TLB;</div>
-<div class="line"><span class="lineno">   27</span> </div>
-<div class="line"><span class="lineno">   28</span>    <span class="keywordflow">return</span> victim;</div>
-<div class="line"><span class="lineno">   29</span>}</div>
+<p>Implements round-robin replacement policy for the TLB. </p>
+<p>Returns the index of the current TLB victim entry, which will be overwritten on a TLB miss. After returning the index, the function updates the current victim pointer by incrementing it modulo NUM_TLB, cycling through all TLB entries.</p>
+<dl class="section return"><dt>Returns</dt><dd>Index of the TLB entry selected as victim. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="vm__tlb_8c_source.html#l00027">27</a> of file <a class="el" href="vm__tlb_8c_source.html">vm_tlb.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   27</span>                                                    {</div>
+<div class="line"><span class="lineno">   28</span> </div>
+<div class="line"><span class="lineno">   29</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> victim;</div>
+<div class="line"><span class="lineno">   30</span> </div>
+<div class="line"><span class="lineno">   31</span>    victim = <a class="code hl_variable" href="#acf17b7de0e9eb83da943869e1dad8962">current_victim</a>;</div>
+<div class="line"><span class="lineno">   32</span>    <a class="code hl_variable" href="#acf17b7de0e9eb83da943869e1dad8962">current_victim</a> = (<a class="code hl_variable" href="#acf17b7de0e9eb83da943869e1dad8962">current_victim</a> + 1) % NUM_TLB;</div>
+<div class="line"><span class="lineno">   33</span> </div>
+<div class="line"><span class="lineno">   34</span>    <span class="keywordflow">return</span> victim;</div>
+<div class="line"><span class="lineno">   35</span>}</div>
 <div class="ttc" id="avm__tlb_8c_html_acf17b7de0e9eb83da943869e1dad8962"><div class="ttname"><a href="#acf17b7de0e9eb83da943869e1dad8962">current_victim</a></div><div class="ttdeci">static unsigned int current_victim</div><div class="ttdef"><b>Definition</b> <a href="vm__tlb_8c_source.html#l00015">vm_tlb.c:15</a></div></div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="vm__tlb_8c_source.html#l00015">current_victim</a>.</p>
@@ -173,8 +183,8 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="vm__tlb_8c_a1a577cf9b3d7b75f08a67cc8e18965b0_icgraph.png" border="0" usemap="#avm__tlb_8c_a1a577cf9b3d7b75f08a67cc8e18965b0_icgraph" loading="lazy" alt=""/></div>
 <map name="avm__tlb_8c_a1a577cf9b3d7b75f08a67cc8e18965b0_icgraph" id="avm__tlb_8c_a1a577cf9b3d7b75f08a67cc8e18965b0_icgraph">
-<area shape="rect" title=" " alt="" coords="268,5,434,46"/>
-<area shape="rect" href="vm__tlb_8c.html#a592b2679176626ad5fa3017b34a0deda" title=" " alt="" coords="125,13,220,38"/>
+<area shape="rect" title="Implements round&#45;robin replacement policy for the TLB." alt="" coords="268,5,434,46"/>
+<area shape="rect" href="vm__tlb_8c.html#a592b2679176626ad5fa3017b34a0deda" title="Writes a virtual&#45;to&#45;physical mapping into the TLB." alt="" coords="125,13,220,38"/>
 <area shape="poly" title=" " alt="" coords="252,28,220,28,220,23,252,23"/>
 <area shape="rect" href="pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606" title=" " alt="" coords="5,13,77,38"/>
 <area shape="poly" title=" " alt="" coords="109,28,77,28,77,23,109,23"/>
@@ -192,27 +202,30 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">void vm_tlb_invalidate_entries </td>
           <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Invalidates all TLB entries </p>
 
-<p class="definition">Definition at line <a class="el" href="vm__tlb_8c_source.html#l00034">34</a> of file <a class="el" href="vm__tlb_8c_source.html">vm_tlb.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   34</span>                                 {</div>
-<div class="line"><span class="lineno">   35</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> i;</div>
-<div class="line"><span class="lineno">   36</span> </div>
-<div class="line"><span class="lineno">   37</span>    <span class="keywordflow">for</span>(i = 0; i &lt; NUM_TLB; i++) {</div>
-<div class="line"><span class="lineno">   38</span>        tlb_write(TLBHI_INVALID(i), TLBLO_INVALID(), i);</div>
-<div class="line"><span class="lineno">   39</span>    }</div>
-<div class="line"><span class="lineno">   40</span>}</div>
+<p>Invalidates all entries in the TLB. </p>
+<p>This function iterates over the entire TLB and writes invalid entries using predefined masks from mips/tlb.h. It ensures that no stale virtual-to-physical mappings remain from previous address spaces.</p>
+<p>Typically called by as_activate at process start and during context switches. </p>
+
+<p class="definition">Definition at line <a class="el" href="vm__tlb_8c_source.html#l00046">46</a> of file <a class="el" href="vm__tlb_8c_source.html">vm_tlb.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   46</span>                                 {</div>
+<div class="line"><span class="lineno">   47</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> i;</div>
+<div class="line"><span class="lineno">   48</span> </div>
+<div class="line"><span class="lineno">   49</span>    <span class="keywordflow">for</span>(i = 0; i &lt; NUM_TLB; i++) {</div>
+<div class="line"><span class="lineno">   50</span>        tlb_write(TLBHI_INVALID(i), TLBLO_INVALID(), i);</div>
+<div class="line"><span class="lineno">   51</span>    }</div>
+<div class="line"><span class="lineno">   52</span>}</div>
 </div><!-- fragment --><div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="vm__tlb_8c_a8031641e46fd36c994fad8c82b41e888_icgraph.png" border="0" usemap="#avm__tlb_8c_a8031641e46fd36c994fad8c82b41e888_icgraph" loading="lazy" alt=""/></div>
 <map name="avm__tlb_8c_a8031641e46fd36c994fad8c82b41e888_icgraph" id="avm__tlb_8c_a8031641e46fd36c994fad8c82b41e888_icgraph">
-<area shape="rect" title=" " alt="" coords="142,5,310,31"/>
+<area shape="rect" title="Invalidates all entries in the TLB." alt="" coords="142,5,310,31"/>
 <area shape="rect" href="addrspace_8c.html#af892b2f2fa44c39bf7916e53833524d1" title=" " alt="" coords="5,5,94,31"/>
 <area shape="poly" title=" " alt="" coords="126,21,94,21,94,16,126,16"/>
 </map>
@@ -229,25 +242,29 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">uint64_t vm_tlb_peek_victim </td>
           <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Retrieves current victim without replacing it </p>
 
-<p class="definition">Definition at line <a class="el" href="vm__tlb_8c_source.html#l00052">52</a> of file <a class="el" href="vm__tlb_8c_source.html">vm_tlb.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   52</span>                              {</div>
-<div class="line"><span class="lineno">   53</span>    uint64_t victim_content = 0;</div>
-<div class="line"><span class="lineno">   54</span>    uint32_t entry_hi, entry_lo;</div>
-<div class="line"><span class="lineno">   55</span> </div>
-<div class="line"><span class="lineno">   56</span>    tlb_read(&amp;entry_hi, &amp;entry_lo, <a class="code hl_variable" href="#acf17b7de0e9eb83da943869e1dad8962">current_victim</a>);</div>
-<div class="line"><span class="lineno">   57</span> </div>
-<div class="line"><span class="lineno">   58</span>    victim_content = (victim_content | entry_hi) &lt;&lt; 32;</div>
-<div class="line"><span class="lineno">   59</span>    victim_content |= entry_lo;</div>
-<div class="line"><span class="lineno">   60</span> </div>
-<div class="line"><span class="lineno">   61</span>    <span class="keywordflow">return</span> victim_content;</div>
-<div class="line"><span class="lineno">   62</span>}</div>
+<p>Reads the content of the current TLB victim entry. </p>
+<p>This function retrieves the TLB entry at the index indicated by the current victim pointer using tlb_read, and combines the high and low parts into a single 64-bit value.</p>
+<p>It is used primarily for statistical checks to determine whether the current victim entry is valid after a TLB miss.</p>
+<dl class="section return"><dt>Returns</dt><dd>64-bit value representing the content of the victim TLB entry. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="vm__tlb_8c_source.html#l00078">78</a> of file <a class="el" href="vm__tlb_8c_source.html">vm_tlb.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   78</span>                              {</div>
+<div class="line"><span class="lineno">   79</span>    uint64_t victim_content = 0;</div>
+<div class="line"><span class="lineno">   80</span>    uint32_t entry_hi, entry_lo;</div>
+<div class="line"><span class="lineno">   81</span> </div>
+<div class="line"><span class="lineno">   82</span>    tlb_read(&amp;entry_hi, &amp;entry_lo, <a class="code hl_variable" href="#acf17b7de0e9eb83da943869e1dad8962">current_victim</a>);</div>
+<div class="line"><span class="lineno">   83</span> </div>
+<div class="line"><span class="lineno">   84</span>    victim_content = (victim_content | entry_hi) &lt;&lt; 32;</div>
+<div class="line"><span class="lineno">   85</span>    victim_content |= entry_lo;</div>
+<div class="line"><span class="lineno">   86</span> </div>
+<div class="line"><span class="lineno">   87</span>    <span class="keywordflow">return</span> victim_content;</div>
+<div class="line"><span class="lineno">   88</span>}</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="vm__tlb_8c_source.html#l00015">current_victim</a>.</p>
 <div class="dynheader">
@@ -255,7 +272,7 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="vm__tlb_8c_ad3097c84b8f939de3c8d889e8ae13722_icgraph.png" border="0" usemap="#avm__tlb_8c_ad3097c84b8f939de3c8d889e8ae13722_icgraph" loading="lazy" alt=""/></div>
 <map name="avm__tlb_8c_ad3097c84b8f939de3c8d889e8ae13722_icgraph" id="avm__tlb_8c_ad3097c84b8f939de3c8d889e8ae13722_icgraph">
-<area shape="rect" title=" " alt="" coords="125,5,262,31"/>
+<area shape="rect" title="Reads the content of the current TLB victim entry." alt="" coords="125,5,262,31"/>
 <area shape="rect" href="pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606" title=" " alt="" coords="5,5,77,31"/>
 <area shape="poly" title=" " alt="" coords="109,21,77,21,77,16,109,16"/>
 </map>
@@ -272,17 +289,20 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">void vm_tlb_reset_current_victim </td>
           <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Initializes (or resets) replacement algorithm parameter </p>
 
-<p class="definition">Definition at line <a class="el" href="vm__tlb_8c_source.html#l00045">45</a> of file <a class="el" href="vm__tlb_8c_source.html">vm_tlb.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   45</span>                                   {</div>
-<div class="line"><span class="lineno">   46</span>    <a class="code hl_variable" href="#acf17b7de0e9eb83da943869e1dad8962">current_victim</a> = 0;</div>
-<div class="line"><span class="lineno">   47</span>}</div>
+<p>Resets the current victim index used by the TLB round-robin replacement algorithm. </p>
+<p>This function sets the victim pointer to 0, initializing the TLB replacement policy at system bootstrap.</p>
+<p>Typically called by <a class="el" href="pagevm_8c.html#afbe8484429bff9c5cc21ad43dfaf9b00">vm_bootstrap()</a> during OS initialization. </p>
+
+<p class="definition">Definition at line <a class="el" href="vm__tlb_8c_source.html#l00062">62</a> of file <a class="el" href="vm__tlb_8c_source.html">vm_tlb.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   62</span>                                   {</div>
+<div class="line"><span class="lineno">   63</span>    <a class="code hl_variable" href="#acf17b7de0e9eb83da943869e1dad8962">current_victim</a> = 0;</div>
+<div class="line"><span class="lineno">   64</span>}</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="vm__tlb_8c_source.html#l00015">current_victim</a>.</p>
 <div class="dynheader">
@@ -290,7 +310,7 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="vm__tlb_8c_a2a18a14a2710d10de62c7295d0414c2e_icgraph.png" border="0" usemap="#avm__tlb_8c_a2a18a14a2710d10de62c7295d0414c2e_icgraph" loading="lazy" alt=""/></div>
 <map name="avm__tlb_8c_a2a18a14a2710d10de62c7295d0414c2e_icgraph" id="avm__tlb_8c_a2a18a14a2710d10de62c7295d0414c2e_icgraph">
-<area shape="rect" title=" " alt="" coords="154,5,297,46"/>
+<area shape="rect" title="Resets the current victim index used by the TLB round&#45;robin replacement algorithm." alt="" coords="154,5,297,46"/>
 <area shape="rect" href="pagevm_8c.html#afbe8484429bff9c5cc21ad43dfaf9b00" title=" " alt="" coords="5,13,106,38"/>
 <area shape="poly" title=" " alt="" coords="138,28,106,28,106,23,138,23"/>
 </map>
@@ -321,36 +341,47 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Writes a TLB entry to the victim position and advances. Dirty bit is used to mark the entry as writable page. </p>
 
-<p class="definition">Definition at line <a class="el" href="vm__tlb_8c_source.html#l00068">68</a> of file <a class="el" href="vm__tlb_8c_source.html">vm_tlb.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   68</span>                                                                     {</div>
-<div class="line"><span class="lineno">   69</span> </div>
-<div class="line"><span class="lineno">   70</span>    uint32_t entry_hi, entry_lo;</div>
-<div class="line"><span class="lineno">   71</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> index;</div>
-<div class="line"><span class="lineno">   72</span> </div>
-<div class="line"><span class="lineno">   73</span>    entry_hi = vaddr &amp; PAGE_FRAME;</div>
-<div class="line"><span class="lineno">   74</span>    entry_lo = paddr | TLBLO_VALID;</div>
-<div class="line"><span class="lineno">   75</span> </div>
-<div class="line"><span class="lineno">   76</span>    <span class="comment">/* Marks entry as writable: in os161, if dirty bit is set means that the page is writable */</span></div>
-<div class="line"><span class="lineno">   77</span>    <span class="keywordflow">if</span> (dirty) {</div>
-<div class="line"><span class="lineno">   78</span>        entry_lo |= TLBLO_DIRTY;</div>
-<div class="line"><span class="lineno">   79</span>    }</div>
-<div class="line"><span class="lineno">   80</span> </div>
-<div class="line"><span class="lineno">   81</span>    index = <a class="code hl_function" href="#a1a577cf9b3d7b75f08a67cc8e18965b0">vm_tlb_get_victim_round_robin</a>();</div>
-<div class="line"><span class="lineno">   82</span> </div>
-<div class="line"><span class="lineno">   83</span>    tlb_write(entry_hi, entry_lo, index);</div>
-<div class="line"><span class="lineno">   84</span>}</div>
-<div class="ttc" id="avm__tlb_8c_html_a1a577cf9b3d7b75f08a67cc8e18965b0"><div class="ttname"><a href="#a1a577cf9b3d7b75f08a67cc8e18965b0">vm_tlb_get_victim_round_robin</a></div><div class="ttdeci">static unsigned int vm_tlb_get_victim_round_robin()</div><div class="ttdef"><b>Definition</b> <a href="vm__tlb_8c_source.html#l00021">vm_tlb.c:21</a></div></div>
+<p>Writes a virtual-to-physical mapping into the TLB. </p>
+<p>This function writes the (vaddr, paddr) pair into the TLB entry selected by the current victim, using the round-robin replacement policy implemented by <a class="el" href="#a1a577cf9b3d7b75f08a67cc8e18965b0" title="Implements round-robin replacement policy for the TLB.">vm_tlb_get_victim_round_robin()</a>. If the page is writable (dirty = 1), the TLB entry's dirty bit is set to indicate write permission in OS/161.</p>
+<p>Typically invoked after a TLB miss when no other errors occur.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">vaddr</td><td>Virtual address to map. </td></tr>
+    <tr><td class="paramname">paddr</td><td>Physical address corresponding to vaddr. </td></tr>
+    <tr><td class="paramname">dirty</td><td>Non-zero if the page is writable; zero otherwise. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="vm__tlb_8c_source.html#l00104">104</a> of file <a class="el" href="vm__tlb_8c_source.html">vm_tlb.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  104</span>                                                                     {</div>
+<div class="line"><span class="lineno">  105</span> </div>
+<div class="line"><span class="lineno">  106</span>    uint32_t entry_hi, entry_lo;</div>
+<div class="line"><span class="lineno">  107</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> index;</div>
+<div class="line"><span class="lineno">  108</span> </div>
+<div class="line"><span class="lineno">  109</span>    entry_hi = vaddr &amp; PAGE_FRAME;</div>
+<div class="line"><span class="lineno">  110</span>    entry_lo = paddr | TLBLO_VALID;</div>
+<div class="line"><span class="lineno">  111</span> </div>
+<div class="line"><span class="lineno">  112</span>    <span class="comment">/* Marks entry as writable: in os161, if dirty bit is set means that the page is writable */</span></div>
+<div class="line"><span class="lineno">  113</span>    <span class="keywordflow">if</span> (dirty) {</div>
+<div class="line"><span class="lineno">  114</span>        entry_lo |= TLBLO_DIRTY;</div>
+<div class="line"><span class="lineno">  115</span>    }</div>
+<div class="line"><span class="lineno">  116</span> </div>
+<div class="line"><span class="lineno">  117</span>    index = <a class="code hl_function" href="#a1a577cf9b3d7b75f08a67cc8e18965b0">vm_tlb_get_victim_round_robin</a>();</div>
+<div class="line"><span class="lineno">  118</span> </div>
+<div class="line"><span class="lineno">  119</span>    tlb_write(entry_hi, entry_lo, index);</div>
+<div class="line"><span class="lineno">  120</span>}</div>
+<div class="ttc" id="avm__tlb_8c_html_a1a577cf9b3d7b75f08a67cc8e18965b0"><div class="ttname"><a href="#a1a577cf9b3d7b75f08a67cc8e18965b0">vm_tlb_get_victim_round_robin</a></div><div class="ttdeci">static unsigned int vm_tlb_get_victim_round_robin()</div><div class="ttdoc">Implements round-robin replacement policy for the TLB.</div><div class="ttdef"><b>Definition</b> <a href="vm__tlb_8c_source.html#l00027">vm_tlb.c:27</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="vm__tlb_8c_source.html#l00021">vm_tlb_get_victim_round_robin()</a>.</p>
+<p class="reference">References <a class="el" href="vm__tlb_8c_source.html#l00027">vm_tlb_get_victim_round_robin()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="vm__tlb_8c_a592b2679176626ad5fa3017b34a0deda_cgraph.png" border="0" usemap="#avm__tlb_8c_a592b2679176626ad5fa3017b34a0deda_cgraph" loading="lazy" alt=""/></div>
 <map name="avm__tlb_8c_a592b2679176626ad5fa3017b34a0deda_cgraph" id="avm__tlb_8c_a592b2679176626ad5fa3017b34a0deda_cgraph">
-<area shape="rect" title=" " alt="" coords="5,13,101,38"/>
-<area shape="rect" href="vm__tlb_8c.html#a1a577cf9b3d7b75f08a67cc8e18965b0" title=" " alt="" coords="149,5,315,46"/>
+<area shape="rect" title="Writes a virtual&#45;to&#45;physical mapping into the TLB." alt="" coords="5,13,101,38"/>
+<area shape="rect" href="vm__tlb_8c.html#a1a577cf9b3d7b75f08a67cc8e18965b0" title="Implements round&#45;robin replacement policy for the TLB." alt="" coords="149,5,315,46"/>
 <area shape="poly" title=" " alt="" coords="101,23,133,23,133,28,101,28"/>
 </map>
 </div>
@@ -359,7 +390,7 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="vm__tlb_8c_a592b2679176626ad5fa3017b34a0deda_icgraph.png" border="0" usemap="#avm__tlb_8c_a592b2679176626ad5fa3017b34a0deda_icgraph" loading="lazy" alt=""/></div>
 <map name="avm__tlb_8c_a592b2679176626ad5fa3017b34a0deda_icgraph" id="avm__tlb_8c_a592b2679176626ad5fa3017b34a0deda_icgraph">
-<area shape="rect" title=" " alt="" coords="125,5,220,31"/>
+<area shape="rect" title="Writes a virtual&#45;to&#45;physical mapping into the TLB." alt="" coords="125,5,220,31"/>
 <area shape="rect" href="pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606" title=" " alt="" coords="5,5,77,31"/>
 <area shape="poly" title=" " alt="" coords="109,21,77,21,77,16,109,16"/>
 </map>
@@ -382,10 +413,12 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="vm__tlb_8c_source.html#l00090">90</a> of file <a class="el" href="vm__tlb_8c_source.html">vm_tlb.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   91</span>{</div>
-<div class="line"><span class="lineno">   92</span>    (void)ts;</div>
-<div class="line"><span class="lineno">   93</span>}</div>
+<p>Handles TLB shootdown requests, which are not used in this implementation. </p>
+
+<p class="definition">Definition at line <a class="el" href="vm__tlb_8c_source.html#l00125">125</a> of file <a class="el" href="vm__tlb_8c_source.html">vm_tlb.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  126</span>{</div>
+<div class="line"><span class="lineno">  127</span>    (void)ts;</div>
+<div class="line"><span class="lineno">  128</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>

@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['last_5fallocated_5fpage_0',['last_allocated_page',['../coremap_8c.html#afb9f7ee9e1e29fd71a54f1cb477e0d2f',1,'coremap.c']]]
+  ['invalid_5freference_0',['invalid_reference',['../coremap_8c.html#aec53af7ee2aae45ee3dfeb74c9ff9055',1,'coremap.c']]],
+  ['is_5fcoremap_5finitialized_1',['is_coremap_initialized',['../coremap_8c.html#aa50d8d4b7201d6938f56ed16627470be',1,'coremap.c']]]
 ];

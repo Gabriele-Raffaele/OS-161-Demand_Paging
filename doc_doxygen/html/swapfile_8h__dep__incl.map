@@ -1,0 +1,13 @@
+<map id="kern/include/swapfile.h" name="kern/include/swapfile.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="287,5,441,31"/>
+<area shape="rect" id="Node000002" href="$coremap_8c.html" title=" " alt="" coords="5,79,139,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="300,38,122,81,121,76,299,33"/>
+<area shape="rect" id="Node000003" href="$pagevm_8c.html" title=" " alt="" coords="163,79,293,105"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="329,41,252,81,250,76,326,36"/>
+<area shape="rect" id="Node000004" href="$pt_8c.html" title=" " alt="" coords="317,79,411,105"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="367,46,367,79,361,79,361,46"/>
+<area shape="rect" id="Node000005" href="$segment_8c.html" title=" " alt="" coords="435,79,568,105"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="402,36,479,76,477,81,400,41"/>
+<area shape="rect" id="Node000006" href="$swapfile_8c.html" title=" " alt="" coords="592,79,723,105"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="429,33,608,76,607,81,428,38"/>
+</map>

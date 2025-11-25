@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['invalid_5freference_0',['invalid_reference',['../coremap_8c.html#aec53af7ee2aae45ee3dfeb74c9ff9055',1,'coremap.c']]],
-  ['is_5fcoremap_5finitialized_1',['is_coremap_initialized',['../coremap_8c.html#aa50d8d4b7201d6938f56ed16627470be',1,'coremap.c']]]
+  ['elf_5fvnode_0',['elf_vnode',['../structps__t.html#a3cc52a094e61240dcc35bc9c5298b674',1,'ps_t']]],
+  ['entry_5ftype_1',['entry_type',['../structcoremap__entry.html#a5d11ce3962892a7ca785309d1cb08bda',1,'coremap_entry']]]
 ];

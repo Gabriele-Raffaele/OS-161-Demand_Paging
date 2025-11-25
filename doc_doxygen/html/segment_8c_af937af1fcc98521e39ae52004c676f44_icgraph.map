@@ -1,8 +1,8 @@
 <map id="seg_define_stack" name="seg_define_stack">
-<area shape="rect" id="Node000001" title=" " alt="" coords="288,31,411,56"/>
+<area shape="rect" id="Node000001" title="Defines a stack segment and allocates its page table." alt="" coords="288,31,411,56"/>
 <area shape="rect" id="Node000002" href="$addrspace_8c.html#a471c1d9932aee8b4c2a5143acd6cd2e7" title=" " alt="" coords="124,5,240,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="272,35,240,30,241,24,273,29"/>
-<area shape="rect" id="Node000003" href="$segment_8c.html#a0839619eeb1ad182b7ad8fa857807c7b" title=" " alt="" coords="143,55,220,80"/>
+<area shape="rect" id="Node000003" href="$segment_8c.html#a0839619eeb1ad182b7ad8fa857807c7b" title="Performs a deep copy of a segment into a destination segment." alt="" coords="143,55,220,80"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="273,57,222,65,221,59,273,52"/>
 <area shape="rect" id="Node000004" href="$addrspace_8c.html#abb34eec3d9a85e6f6c877654863ff4e6" title=" " alt="" coords="5,55,76,80"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="127,70,76,70,76,65,127,65"/>

@@ -10,9 +10,9 @@
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="634,124,225,103,225,98,634,119"/>
 <area shape="rect" id="Node000006" href="$coremap_8c.html#a4c9b180f120aeefe3382157e4dacb55f" title=" " alt="" coords="459,136,594,162"/>
 <area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="635,133,595,140,594,135,634,128"/>
-<area shape="rect" id="Node000008" href="$pt_8c.html#a723dda7c1673258af1d2adee614b0e96" title=" " alt="" coords="485,35,568,60"/>
+<area shape="rect" id="Node000008" href="$pt_8c.html#a723dda7c1673258af1d2adee614b0e96" title="Releases all memory resources held by a page table." alt="" coords="485,35,568,60"/>
 <area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="635,105,592,82,555,63,557,59,595,77,638,100"/>
-<area shape="rect" id="Node000009" href="$segment_8c.html#a0ace4264a97a30146480814b9bc5da5a" title=" " alt="" coords="304,35,396,60"/>
+<area shape="rect" id="Node000009" href="$segment_8c.html#a0ace4264a97a30146480814b9bc5da5a" title="Destroys the given segment, freeing all associated resources." alt="" coords="304,35,396,60"/>
 <area shape="poly" id="edge11_Node000003_Node000009" title=" " alt="" coords="659,98,632,58,614,39,592,25,566,15,538,10,480,11,427,22,383,37,381,32,425,17,480,6,538,5,567,10,595,20,617,35,636,54,663,95"/>
 <area shape="rect" id="Node000010" href="$swapfile_8c.html#aecac407d799dab293cab398185a74f35" title=" " alt="" coords="488,185,565,211"/>
 <area shape="poly" id="edge12_Node000003_Node000010" title=" " alt="" coords="644,147,595,177,566,189,564,184,592,172,642,143"/>
@@ -32,21 +32,21 @@
 <area shape="poly" id="edge16_Node000013_Node000014" title=" " alt="" coords="662,299,635,339,616,359,595,376,548,401,498,419,445,430,393,436,296,437,221,430,222,425,296,432,392,431,444,425,496,414,546,397,592,372,613,356,630,336,657,296"/>
 <area shape="rect" id="Node000015" href="$coremap_8c.html#adeeb005a294cb295fc5d56886620f8ce" title=" " alt="" coords="479,235,574,260"/>
 <area shape="poly" id="edge18_Node000013_Node000015" title=" " alt="" coords="626,266,574,258,575,253,626,261"/>
-<area shape="rect" id="Node000016" href="$pt_8c.html#a5cdf67adcc4642bdbe46b80109fdcfe3" title=" " alt="" coords="489,284,564,310"/>
+<area shape="rect" id="Node000016" href="$pt_8c.html#a5cdf67adcc4642bdbe46b80109fdcfe3" title="Creates and initializes a new page table for a segment." alt="" coords="489,284,564,310"/>
 <area shape="poly" id="edge20_Node000013_Node000016" title=" " alt="" coords="627,282,565,293,564,288,626,277"/>
-<area shape="rect" id="Node000023" href="$segment_8c.html#a76d35656fe7ae7594426849cb1d9228d" title=" " alt="" coords="307,383,392,408"/>
+<area shape="rect" id="Node000023" href="$segment_8c.html#a76d35656fe7ae7594426849cb1d9228d" title="Creates a new segment." alt="" coords="307,383,392,408"/>
 <area shape="poly" id="edge29_Node000013_Node000023" title=" " alt="" coords="645,296,595,325,542,346,487,364,393,389,392,384,486,359,540,341,592,320,642,291"/>
 <area shape="poly" id="edge17_Node000014_Node000005" title=" " alt="" coords="128,404,122,399,103,376,87,351,63,297,48,248,41,212,46,211,54,247,68,296,91,348,107,373,126,395,131,400"/>
 <area shape="poly" id="edge19_Node000015_Node000011" title=" " alt="" coords="463,233,398,214,399,209,465,228"/>
-<area shape="rect" id="Node000017" href="$pt_8c.html#a95e182dfab466748d771b838c1ee916b" title=" " alt="" coords="316,284,383,310"/>
+<area shape="rect" id="Node000017" href="$pt_8c.html#a95e182dfab466748d771b838c1ee916b" title="Creates a copy of an existing page table." alt="" coords="316,284,383,310"/>
 <area shape="poly" id="edge21_Node000016_Node000017" title=" " alt="" coords="473,300,384,300,384,294,473,294"/>
-<area shape="rect" id="Node000018" href="$segment_8c.html#af937af1fcc98521e39ae52004c676f44" title=" " alt="" coords="288,333,411,359"/>
+<area shape="rect" id="Node000018" href="$segment_8c.html#af937af1fcc98521e39ae52004c676f44" title="Defines a stack segment and allocates its page table." alt="" coords="288,333,411,359"/>
 <area shape="poly" id="edge22_Node000016_Node000018" title=" " alt="" coords="474,314,399,335,398,330,473,309"/>
-<area shape="rect" id="Node000021" href="$segment_8c.html#aa77a15ca58c255c01474d54a8c1a6738" title=" " alt="" coords="304,235,396,260"/>
+<area shape="rect" id="Node000021" href="$segment_8c.html#aa77a15ca58c255c01474d54a8c1a6738" title="Allocates and initializes the page table for a segment." alt="" coords="304,235,396,260"/>
 <area shape="poly" id="edge26_Node000016_Node000021" title=" " alt="" coords="473,285,395,263,397,258,474,280"/>
 <area shape="rect" id="Node000019" href="$addrspace_8c.html#a471c1d9932aee8b4c2a5143acd6cd2e7" title=" " alt="" coords="124,359,240,384"/>
 <area shape="poly" id="edge23_Node000018_Node000019" title=" " alt="" coords="273,360,241,365,240,360,272,355"/>
-<area shape="rect" id="Node000020" href="$segment_8c.html#a0839619eeb1ad182b7ad8fa857807c7b" title=" " alt="" coords="143,309,220,335"/>
+<area shape="rect" id="Node000020" href="$segment_8c.html#a0839619eeb1ad182b7ad8fa857807c7b" title="Performs a deep copy of a segment into a destination segment." alt="" coords="143,309,220,335"/>
 <area shape="poly" id="edge24_Node000018_Node000020" title=" " alt="" coords="273,338,221,330,222,325,273,333"/>
 <area shape="poly" id="edge25_Node000020_Node000005" title=" " alt="" coords="152,301,122,275,54,214,58,210,125,271,155,297"/>
 <area shape="poly" id="edge28_Node000021_Node000020" title=" " alt="" coords="301,269,289,274,211,311,208,306,287,269,299,264"/>

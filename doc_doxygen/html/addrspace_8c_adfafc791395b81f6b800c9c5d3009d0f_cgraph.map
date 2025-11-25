@@ -1,8 +1,8 @@
 <map id="as_prepare_load" name="as_prepare_load">
 <area shape="rect" id="Node000001" title=" " alt="" coords="5,81,122,107"/>
-<area shape="rect" id="Node000002" href="$segment_8c.html#aa77a15ca58c255c01474d54a8c1a6738" title=" " alt="" coords="170,81,262,107"/>
+<area shape="rect" id="Node000002" href="$segment_8c.html#aa77a15ca58c255c01474d54a8c1a6738" title="Allocates and initializes the page table for a segment." alt="" coords="170,81,262,107"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,92,154,92,154,97,122,97"/>
-<area shape="rect" id="Node000003" href="$pt_8c.html#a5cdf67adcc4642bdbe46b80109fdcfe3" title=" " alt="" coords="310,81,385,107"/>
+<area shape="rect" id="Node000003" href="$pt_8c.html#a5cdf67adcc4642bdbe46b80109fdcfe3" title="Creates and initializes a new page table for a segment." alt="" coords="310,81,385,107"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="262,92,294,92,294,97,262,97"/>
 <area shape="rect" id="Node000004" href="$kmalloc_8c.html#abcadc9c338f26c6c02616608dc6d81d3" title=" " alt="" coords="433,81,500,107"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="386,92,418,92,418,97,386,97"/>

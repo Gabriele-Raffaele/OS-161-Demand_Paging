@@ -4,7 +4,7 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="77,196,153,155,165,150,167,155,155,160,79,201"/>
 <area shape="rect" id="Node000016" href="$swapfile_8c.html#aecac407d799dab293cab398185a74f35" title=" " alt="" coords="187,170,264,196"/>
 <area shape="poly" id="edge21_Node000001_Node000016" title=" " alt="" coords="106,201,172,189,173,195,107,206"/>
-<area shape="rect" id="Node000021" href="$vm__tlb_8c.html#a2a18a14a2710d10de62c7295d0414c2e" title=" " alt="" coords="154,220,297,260"/>
+<area shape="rect" id="Node000021" href="$vm__tlb_8c.html#a2a18a14a2710d10de62c7295d0414c2e" title="Resets the current victim index used by the TLB round&#45;robin replacement algorithm." alt="" coords="154,220,297,260"/>
 <area shape="poly" id="edge30_Node000001_Node000021" title=" " alt="" coords="107,218,139,223,138,228,106,223"/>
 <area shape="rect" id="Node000022" href="$vmstats_8c.html#a5787c9b2460b164a979b1c009992aa40" title=" " alt="" coords="179,285,272,310"/>
 <area shape="poly" id="edge31_Node000001_Node000022" title=" " alt="" coords="77,223,113,246,155,270,169,276,167,281,152,275,110,251,74,228"/>

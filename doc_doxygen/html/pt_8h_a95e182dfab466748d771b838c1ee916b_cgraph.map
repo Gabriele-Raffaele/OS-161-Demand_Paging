@@ -1,0 +1,39 @@
+<map id="pt_copy" name="pt_copy">
+<area shape="rect" id="Node000001" title="Creates a copy of an existing page table." alt="" coords="5,107,73,132"/>
+<area shape="rect" id="Node000002" href="$pt_8c.html#a5cdf67adcc4642bdbe46b80109fdcfe3" title="Creates and initializes a new page table for a segment." alt="" coords="154,81,230,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="73,111,139,100,140,105,74,117"/>
+<area shape="rect" id="Node000016" href="$pt_8c.html#ae0bd21fb91749b80c9c6f3812401cce7" title="Copies the page_buffer contents from a source page table to a destination page table." alt="" coords="121,131,263,156"/>
+<area shape="poly" id="edge21_Node000001_Node000016" title=" " alt="" coords="74,122,106,127,105,132,73,127"/>
+<area shape="rect" id="Node000003" href="$kmalloc_8c.html#abcadc9c338f26c6c02616608dc6d81d3" title=" " alt="" coords="311,81,377,107"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="230,92,295,92,295,97,230,97"/>
+<area shape="rect" id="Node000004" href="$coremap_8c.html#afc1a189c35c382a24cd5876d86c862c0" title=" " alt="" coords="905,56,1003,82"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="377,85,461,69,580,53,717,44,788,43,858,48,890,52,890,57,857,53,788,49,717,49,580,59,462,75,378,90"/>
+<area shape="rect" id="Node000009" href="$kmalloc_8c.html#a5bd7d7d81a0fccf80ceaf466acfdf0b2" title=" " alt="" coords="425,132,548,158"/>
+<area shape="poly" id="edge9_Node000003_Node000009" title=" " alt="" coords="379,103,435,124,433,129,377,108"/>
+<area shape="rect" id="Node000005" href="$coremap_8c.html#acfe23a6e1152767c3e5d47da8ab5e6ee" title=" " alt="" coords="1051,7,1201,32"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1001,53,1063,35,1065,40,1002,58"/>
+<area shape="rect" id="Node000008" href="$pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6" title=" " alt="" coords="1059,56,1192,82"/>
+<area shape="poly" id="edge8_Node000004_Node000008" title=" " alt="" coords="1003,66,1044,66,1044,72,1003,72"/>
+<area shape="rect" id="Node000006" href="$coremap_8c.html#ad531c642425af878e86e88ada8a9424b" title=" " alt="" coords="1249,5,1386,31"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="1201,16,1233,16,1233,21,1201,22"/>
+<area shape="rect" id="Node000007" href="$coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d" title=" " alt="" coords="1434,81,1565,107"/>
+<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="1194,30,1420,76,1419,81,1193,36"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="1352,29,1454,73,1452,77,1350,34"/>
+<area shape="poly" id="edge10_Node000009_Node000004" title=" " alt="" coords="509,129,548,109,595,92,674,76,753,67,890,64,890,69,754,73,674,81,596,97,550,114,511,134"/>
+<area shape="rect" id="Node000010" href="$kmalloc_8c.html#ae91e5db1b1599b0a7815444c95db7270" title=" " alt="" coords="597,107,688,132"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="548,132,581,127,582,132,549,138"/>
+<area shape="rect" id="Node000012" href="$coremap_8c.html#aab791f4b91ed9ad7b7fb668e93d88c53" title=" " alt="" coords="908,157,1000,183"/>
+<area shape="poly" id="edge20_Node000009_Node000012" title=" " alt="" coords="548,145,893,164,892,170,548,151"/>
+<area shape="rect" id="Node000014" href="$kmalloc_8c.html#ae768721a45264143f1e26593f8d892e2" title=" " alt="" coords="604,208,682,234"/>
+<area shape="poly" id="edge18_Node000009_Node000014" title=" " alt="" coords="516,156,602,199,600,203,514,161"/>
+<area shape="rect" id="Node000015" href="$kmalloc_8c.html#ae187fb512a64caa4d3cee14aa06a35ea" title=" " alt="" coords="596,257,690,283"/>
+<area shape="poly" id="edge19_Node000009_Node000015" title=" " alt="" coords="502,156,542,198,597,244,602,247,599,252,594,248,539,202,498,160"/>
+<area shape="rect" id="Node000011" href="$kmalloc_8c.html#ab2a485320eaba5f766c95b7cfc2a399a" title=" " alt="" coords="738,107,857,132"/>
+<area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="689,117,723,117,723,122,689,122"/>
+<area shape="poly" id="edge13_Node000011_Node000004" title=" " alt="" coords="839,104,897,84,899,89,841,109"/>
+<area shape="poly" id="edge14_Node000011_Node000012" title=" " alt="" coords="841,130,899,150,897,155,839,135"/>
+<area shape="poly" id="edge17_Node000012_Node000007" title=" " alt="" coords="1000,158,1050,149,1249,120,1419,100,1419,105,1250,126,1051,154,1001,163"/>
+<area shape="rect" id="Node000013" href="$coremap_8c.html#aba4a1060ed4793459b5e886f938c16ff" title=" " alt="" coords="1275,157,1360,183"/>
+<area shape="poly" id="edge15_Node000012_Node000013" title=" " alt="" coords="1001,168,1259,168,1259,173,1001,173"/>
+<area shape="poly" id="edge16_Node000013_Node000007" title=" " alt="" coords="1350,154,1452,111,1454,116,1352,159"/>
+</map>

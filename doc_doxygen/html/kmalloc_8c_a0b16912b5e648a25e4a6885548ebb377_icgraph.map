@@ -8,9 +8,9 @@
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="595,80,572,53,540,32,497,18,451,10,404,8,358,11,273,25,207,42,205,37,272,19,357,5,404,3,451,5,498,12,543,27,575,49,599,77"/>
 <area shape="rect" id="Node000006" href="$coremap_8c.html#a4c9b180f120aeefe3382157e4dacb55f" title=" " alt="" coords="407,42,542,68"/>
 <area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="575,93,512,71,514,65,576,88"/>
-<area shape="rect" id="Node000008" href="$pt_8c.html#a723dda7c1673258af1d2adee614b0e96" title=" " alt="" coords="433,91,516,117"/>
+<area shape="rect" id="Node000008" href="$pt_8c.html#a723dda7c1673258af1d2adee614b0e96" title="Releases all memory resources held by a page table." alt="" coords="433,91,516,117"/>
 <area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="575,107,516,107,516,101,575,101"/>
-<area shape="rect" id="Node000009" href="$segment_8c.html#a0ace4264a97a30146480814b9bc5da5a" title=" " alt="" coords="262,91,354,117"/>
+<area shape="rect" id="Node000009" href="$segment_8c.html#a0ace4264a97a30146480814b9bc5da5a" title="Destroys the given segment, freeing all associated resources." alt="" coords="262,91,354,117"/>
 <area shape="poly" id="edge11_Node000003_Node000009" title=" " alt="" coords="576,123,542,132,475,139,407,132,351,120,352,115,408,127,475,133,541,127,575,118"/>
 <area shape="rect" id="Node000010" href="$swapfile_8c.html#aecac407d799dab293cab398185a74f35" title=" " alt="" coords="436,193,513,218"/>
 <area shape="poly" id="edge12_Node000003_Node000010" title=" " alt="" coords="594,130,571,153,543,176,510,194,507,190,540,171,567,149,590,126"/>

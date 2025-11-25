@@ -1,21 +1,5 @@
 var searchData=
 [
-  ['vm_5fbootstrap_0',['vm_bootstrap',['../pagevm_8c.html#afbe8484429bff9c5cc21ad43dfaf9b00',1,'pagevm.c']]],
-  ['vm_5ffault_1',['vm_fault',['../pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606',1,'pagevm.c']]],
-  ['vm_5fshutdown_2',['vm_shutdown',['../pagevm_8c.html#a8d9c4d55bb42a926fd280802ceaa1b7f',1,'pagevm.c']]],
-  ['vm_5ftlb_2ec_3',['vm_tlb.c',['../vm__tlb_8c.html',1,'']]],
-  ['vm_5ftlb_5fget_5fvictim_5fround_5frobin_4',['vm_tlb_get_victim_round_robin',['../vm__tlb_8c.html#a1a577cf9b3d7b75f08a67cc8e18965b0',1,'vm_tlb.c']]],
-  ['vm_5ftlb_5finvalidate_5fentries_5',['vm_tlb_invalidate_entries',['../vm__tlb_8c.html#a8031641e46fd36c994fad8c82b41e888',1,'vm_tlb.c']]],
-  ['vm_5ftlb_5fpeek_5fvictim_6',['vm_tlb_peek_victim',['../vm__tlb_8c.html#ad3097c84b8f939de3c8d889e8ae13722',1,'vm_tlb.c']]],
-  ['vm_5ftlb_5freset_5fcurrent_5fvictim_7',['vm_tlb_reset_current_victim',['../vm__tlb_8c.html#a2a18a14a2710d10de62c7295d0414c2e',1,'vm_tlb.c']]],
-  ['vm_5ftlb_5fwrite_8',['vm_tlb_write',['../vm__tlb_8c.html#a592b2679176626ad5fa3017b34a0deda',1,'vm_tlb.c']]],
-  ['vm_5ftlbshootdown_9',['vm_tlbshootdown',['../vm__tlb_8c.html#ab5e270a4120f0bc9020ec24081ea8b45',1,'vm_tlb.c']]],
-  ['vmstats_2ec_10',['vmstats.c',['../vmstats_8c.html',1,'']]],
-  ['vmstats_5factive_11',['vmstats_active',['../vmstats_8c.html#ad1790f542c4df3d4d18a2b24c45dd135',1,'vmstats.c']]],
-  ['vmstats_5fcounts_12',['vmstats_counts',['../vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80',1,'vmstats.c']]],
-  ['vmstats_5fincrement_13',['vmstats_increment',['../vmstats_8c.html#a8e0f457e681988784d6623bd513acf93',1,'vmstats.c']]],
-  ['vmstats_5finit_14',['vmstats_init',['../vmstats_8c.html#a5787c9b2460b164a979b1c009992aa40',1,'vmstats.c']]],
-  ['vmstats_5flock_15',['vmstats_lock',['../vmstats_8c.html#acada69d71f49d31b1767882902e3aedc',1,'vmstats.c']]],
-  ['vmstats_5fnames_16',['vmstats_names',['../vmstats_8c.html#aef7532fdbee470235df89909afce21ed',1,'vmstats.c']]],
-  ['vmstats_5fshow_17',['vmstats_show',['../vmstats_8c.html#a5b878ce1d9597331e81244d5b5b48b16',1,'vmstats.c']]]
+  ['total_5fpagerefs_0',['TOTAL_PAGEREFS',['../kmalloc_8c.html#acf3c2a6faf7982c77c4dcaca0ce83551',1,'kmalloc.c']]],
+  ['total_5fram_5fframes_1',['total_ram_frames',['../coremap_8c.html#a556223aa7b75aeb339cc5b76b25c8c1f',1,'coremap.c']]]
 ];

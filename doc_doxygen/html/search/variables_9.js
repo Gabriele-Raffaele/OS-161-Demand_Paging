@@ -1,8 +1,11 @@
 var searchData=
 [
-  ['sizebases_0',['sizebases',['../kmalloc_8c.html#a806bb6df0cce9532592f98b02d46276d',1,'kmalloc.c']]],
-  ['stealmem_5flock_1',['stealmem_lock',['../coremap_8c.html#ab36a627b6944b55989e02b0d0d27d418',1,'coremap.c']]],
-  ['swapfile_2',['swapfile',['../swapfile_8c.html#af6b1efa2a7fd34dcc892378c0fd905d0',1,'swapfile.c']]],
-  ['swaplock_3',['swaplock',['../swapfile_8c.html#a55b6bf8799367d472f843afe053a19b9',1,'swapfile.c']]],
-  ['swapmap_4',['swapmap',['../swapfile_8c.html#a8291e662e29a4e8fb886a2c43e51299a',1,'swapfile.c']]]
+  ['page_0',['page',['../structkheap__root.html#acbba65da9b2d3bb033a616e2fe37e7cd',1,'kheap_root']]],
+  ['page_5fbuffer_1',['page_buffer',['../structpt__t.html#a1a2df174e76f57627f85fab1f79e5a04',1,'pt_t']]],
+  ['page_5freplacement_5flock_2',['page_replacement_lock',['../coremap_8c.html#ad640252db07e4e2a4f125cbb4aa50ece',1,'coremap.c']]],
+  ['page_5ftable_3',['page_table',['../structps__t.html#a518205ff88cb6892ce90a6f5ee393ee2',1,'ps_t']]],
+  ['pageaddr_5fand_5fblocktype_4',['pageaddr_and_blocktype',['../structpageref.html#adc4fbd0409c26af6fac418b97d8bb24d',1,'pageref']]],
+  ['pagerefs_5finuse_5',['pagerefs_inuse',['../structkheap__root.html#ab2647cfad396d12d74d4f1a85d7a7540',1,'kheap_root']]],
+  ['permissions_6',['permissions',['../structps__t.html#a0d0d7a2f6f0f48129554d9f5209f4bb1',1,'ps_t']]],
+  ['previous_5fallocated_7',['previous_allocated',['../structcoremap__entry.html#a74552e2c26d81ab03d58150274959edc',1,'coremap_entry']]]
 ];

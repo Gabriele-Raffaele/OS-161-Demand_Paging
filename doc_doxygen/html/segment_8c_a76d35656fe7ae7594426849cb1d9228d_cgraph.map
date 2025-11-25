@@ -1,5 +1,5 @@
 <map id="seg_create" name="seg_create">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,81,91,107"/>
+<area shape="rect" id="Node000001" title="Creates a new segment." alt="" coords="5,81,91,107"/>
 <area shape="rect" id="Node000002" href="$kmalloc_8c.html#abcadc9c338f26c6c02616608dc6d81d3" title=" " alt="" coords="139,81,205,107"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,92,123,92,123,97,91,97"/>
 <area shape="rect" id="Node000003" href="$coremap_8c.html#afc1a189c35c382a24cd5876d86c862c0" title=" " alt="" coords="733,56,830,82"/>

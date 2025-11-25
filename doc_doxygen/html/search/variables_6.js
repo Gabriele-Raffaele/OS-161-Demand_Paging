@@ -1,8 +1,5 @@
 var searchData=
 [
-  ['next_0',['next',['../structfreelist.html#ab20d4f8eb587070d2c524d83988af10f',1,'freelist']]],
-  ['next_5fall_1',['next_all',['../structpageref.html#ad44b437417797d26552757a684e6fdf7',1,'pageref']]],
-  ['next_5fsamesize_2',['next_samesize',['../structpageref.html#a7f7a73da85ae7a0777f6cc0c3f92b5c3',1,'pageref']]],
-  ['nfree_3',['nfree',['../structpageref.html#ace72be34871b07b0b9b1f51c0e11b3f1',1,'pageref']]],
-  ['numinuse_4',['numinuse',['../structkheap__root.html#a07d09d3b11c40e08a86fc801c2fe95ea',1,'kheap_root']]]
+  ['kheaproots_0',['kheaproots',['../kmalloc_8c.html#a3d417a7c32f78eb60b62d875abfb4703',1,'kmalloc.c']]],
+  ['kmalloc_5fspinlock_1',['kmalloc_spinlock',['../kmalloc_8c.html#acb5b7beaf4810c5059cd2bee1014ec3b',1,'kmalloc.c']]]
 ];

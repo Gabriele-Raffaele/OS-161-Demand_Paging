@@ -1,0 +1,7 @@
+<map id="pt_get_swap_offset" name="pt_get_swap_offset">
+<area shape="rect" id="Node000001" title="Retrieves the swapfile offset for a page marked as swapped out." alt="" coords="270,5,405,31"/>
+<area shape="rect" id="Node000002" href="$segment_8c.html#afcd3faf1422363142f9b94664629889d" title="Performs a swap&#45;in operation for a page marked as swapped out." alt="" coords="125,5,222,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="255,21,222,21,222,16,255,16"/>
+<area shape="rect" id="Node000003" href="$pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606" title=" " alt="" coords="5,5,77,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="109,21,77,21,77,16,109,16"/>
+</map>

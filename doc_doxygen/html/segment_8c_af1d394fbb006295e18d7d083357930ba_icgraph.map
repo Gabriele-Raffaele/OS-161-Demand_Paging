@@ -1,5 +1,5 @@
 <map id="seg_swap_out" name="seg_swap_out">
-<area shape="rect" id="Node000001" title=" " alt="" coords="469,5,575,31"/>
+<area shape="rect" id="Node000001" title="Marks a page of a segment as swapped out." alt="" coords="469,5,575,31"/>
 <area shape="rect" id="Node000002" href="$coremap_8c.html#ab4a6082ad90d259ad02afcaa75bc23b6" title=" " alt="" coords="288,5,421,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="454,21,422,21,422,16,454,16"/>
 <area shape="rect" id="Node000003" href="$coremap_8c.html#a1ba1ca143d2f3017b6807a8321a3f812" title=" " alt="" coords="125,5,240,31"/>

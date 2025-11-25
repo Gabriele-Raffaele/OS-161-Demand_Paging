@@ -1,8 +1,8 @@
 <map id="pt_copy" name="pt_copy">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,107,73,132"/>
-<area shape="rect" id="Node000002" href="$pt_8c.html#a5cdf67adcc4642bdbe46b80109fdcfe3" title=" " alt="" coords="154,81,230,107"/>
+<area shape="rect" id="Node000001" title="Creates a copy of an existing page table." alt="" coords="5,107,73,132"/>
+<area shape="rect" id="Node000002" href="$pt_8c.html#a5cdf67adcc4642bdbe46b80109fdcfe3" title="Creates and initializes a new page table for a segment." alt="" coords="154,81,230,107"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="73,111,139,100,140,105,74,117"/>
-<area shape="rect" id="Node000016" href="$pt_8c.html#ae0bd21fb91749b80c9c6f3812401cce7" title=" " alt="" coords="121,131,263,156"/>
+<area shape="rect" id="Node000016" href="$pt_8c.html#ae0bd21fb91749b80c9c6f3812401cce7" title="Copies the page_buffer contents from a source page table to a destination page table." alt="" coords="121,131,263,156"/>
 <area shape="poly" id="edge21_Node000001_Node000016" title=" " alt="" coords="74,122,106,127,105,132,73,127"/>
 <area shape="rect" id="Node000003" href="$kmalloc_8c.html#abcadc9c338f26c6c02616608dc6d81d3" title=" " alt="" coords="311,81,377,107"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="230,92,295,92,295,97,230,97"/>

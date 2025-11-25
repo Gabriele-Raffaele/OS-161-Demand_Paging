@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['kheap_5froot_0',['kheap_root',['../structkheap__root.html',1,'']]]
+  ['coremap_5fentry_0',['coremap_entry',['../structcoremap__entry.html',1,'']]]
 ];

@@ -1,0 +1,5 @@
+<map id="pt_add_entry" name="pt_add_entry">
+<area shape="rect" id="Node000001" title="Inserts a physical address into the page table entry corresponding to a virtual address." alt="" coords="5,5,102,31"/>
+<area shape="rect" id="Node000002" href="$pt_8c.html#a2737376ccdeaaf8b57b69fb5e4186cd5" title="Computes the page table index corresponding to a given virtual address." alt="" coords="150,5,281,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,16,134,16,134,21,102,21"/>
+</map>

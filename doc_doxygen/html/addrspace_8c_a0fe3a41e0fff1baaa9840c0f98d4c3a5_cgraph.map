@@ -2,7 +2,7 @@
 <area shape="rect" id="Node000001" title=" " alt="" coords="5,53,91,79"/>
 <area shape="rect" id="Node000002" href="$kmalloc_8c.html#a069f85a5001d71bc44d8be6532a4e432" title=" " alt="" coords="443,64,493,90"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,64,361,69,428,72,428,77,361,74,91,69"/>
-<area shape="rect" id="Node000010" href="$segment_8c.html#a0ace4264a97a30146480814b9bc5da5a" title=" " alt="" coords="139,91,231,116"/>
+<area shape="rect" id="Node000010" href="$segment_8c.html#a0ace4264a97a30146480814b9bc5da5a" title="Destroys the given segment, freeing all associated resources." alt="" coords="139,91,231,116"/>
 <area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="92,75,124,84,123,89,90,80"/>
 <area shape="rect" id="Node000003" href="$coremap_8c.html#aab791f4b91ed9ad7b7fb668e93d88c53" title=" " alt="" coords="742,5,834,31"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="493,68,574,49,726,24,727,29,575,54,494,73"/>
@@ -21,9 +21,9 @@
 <area shape="rect" id="Node000009" href="$kmalloc_8c.html#a0b16912b5e648a25e4a6885548ebb377" title=" " alt="" coords="740,153,836,179"/>
 <area shape="poly" id="edge10_Node000006_Node000009" title=" " alt="" coords="652,88,734,140,742,144,740,149,732,144,649,93"/>
 <area shape="poly" id="edge12_Node000010_Node000002" title=" " alt="" coords="231,97,427,78,428,83,231,102"/>
-<area shape="rect" id="Node000011" href="$pt_8c.html#ad880827e5a1957fa82992cd570137dde" title=" " alt="" coords="409,192,527,218"/>
+<area shape="rect" id="Node000011" href="$pt_8c.html#ad880827e5a1957fa82992cd570137dde" title="Clears all resources associated with a page table." alt="" coords="409,192,527,218"/>
 <area shape="poly" id="edge13_Node000010_Node000011" title=" " alt="" coords="209,115,242,133,280,152,338,172,395,187,393,192,336,177,278,157,239,138,206,119"/>
-<area shape="rect" id="Node000015" href="$pt_8c.html#a723dda7c1673258af1d2adee614b0e96" title=" " alt="" coords="279,116,361,142"/>
+<area shape="rect" id="Node000015" href="$pt_8c.html#a723dda7c1673258af1d2adee614b0e96" title="Releases all memory resources held by a page table." alt="" coords="279,116,361,142"/>
 <area shape="poly" id="edge19_Node000010_Node000015" title=" " alt="" coords="232,110,264,116,263,121,231,115"/>
 <area shape="rect" id="Node000012" href="$coremap_8c.html#a7226d480a78f7082769976d90762bc1f" title=" " alt="" coords="575,192,685,218"/>
 <area shape="poly" id="edge14_Node000011_Node000012" title=" " alt="" coords="527,202,559,202,559,208,527,208"/>
