@@ -52,6 +52,16 @@
  * used. The cheesy hack versions in dumbvm.c are used instead.
  */
 
+/**
+ * Allocate and initialize a new, empty address space.
+ *
+ * Initializes the data structures used to describe the code, data
+ * and stack segments.
+ *
+ * @return Pointer to the newly allocated address space on success,
+ *         or NULL on ENOMEM.
+ */
+addrspace_t *
 addrspace_t *as_create(void){
 	addrspace_t *as;
 
@@ -71,7 +81,14 @@ addrspace_t *as_create(void){
 	return as;
 }
 
-
+/**
+ * Destroy an address space and free all associated resources.
+ *
+ * Releases all region descriptors, page tables and any other
+ * data structure attached to @p as.
+ *
+ * @param as Address space to destroy.
+ */
 void as_destroy(addrspace_t *as){
 	
 	#if OPT_PAGING
@@ -101,7 +118,12 @@ void as_destroy(addrspace_t *as){
 }
 
 
-// Function to activate an address space
+/**
+ * Activate the current process address space on the CPU.
+ *
+ * Loads the TLB with the entries corresponding to @c curproc's
+ * address space and invalidates any old translations.
+ */
 void as_activate(void)
 {
     addrspace_t *as;
@@ -134,7 +156,12 @@ void as_activate(void)
 }
 
 
-// Function to deactivate an address space
+/**
+ * Deactivate the current process address space.
+ *
+ * Invalidates TLB entries associated with the current address space
+ * so that they are not used while the space is being modified or destroyed.
+ */
 void as_deactivate(void)
 {
     /*
@@ -145,7 +172,18 @@ void as_deactivate(void)
 }
 
 
-// Function to copy an address space
+
+/**
+ * Create a deep copy of an existing address space.
+ *
+ * Used when forking a process: duplicates regions and their page
+ * tables (or segments) from @p old into a new address space.
+ *
+ * @param old Address space to be duplicated.
+ *
+ * @return Pointer to the new address space on success, or NULL on
+ *         allocation failure.
+ */
 int as_copy(addrspace_t *old_as, addrspace_t **ret){
     addrspace_t *new_as;
 
@@ -190,7 +228,16 @@ int as_copy(addrspace_t *old_as, addrspace_t **ret){
     return 0;
 }
 
-
+/**
+ * Prepare the address space to receive code/data segments.
+ *
+ * Called before segments are loaded from the ELF executable. It may
+ * allocate temporary resources or adjust region permissions.
+ *
+ * @param as Address space to prepare.
+ *
+ * @return 0 on success, or a kernel error code on failure.
+ */
 int as_prepare_load(addrspace_t *as)
 {
 #if OPT_PAGING
@@ -209,7 +256,16 @@ int as_prepare_load(addrspace_t *as)
 	return 0;
 }
 
-
+/**
+ * Finalize the loading phase for an address space.
+ *
+ * Called after all ELF segments have been loaded. It restores
+ * the final protection bits for each region.
+ *
+ * @param as Address space that has just completed loading.
+ *
+ * @return 0 on success, or a kernel error code on failure.
+ */
 int as_complete_load(addrspace_t *as)
 {
 
@@ -218,7 +274,7 @@ int as_complete_load(addrspace_t *as)
 }
 
 
-/*
+/**
  * Set up a memory segment at the virtual address VADDR with a size of MEMSIZE.
  * The segment in memory will range from VADDR up to (but not including) VADDR + MEMSIZE.
  *
@@ -283,6 +339,21 @@ int as_define_region(addrspace_t *as, vaddr_t vaddr, size_t memsize, size_t file
 
 #else
 
+/**
+ * Define a memory region within the address space.
+ *
+ * Typically called once per ELF segment (code, data, etc.) while
+ * loading a new program.
+ *
+ * @param as      Address space being modified.
+ * @param vaddr   Base virtual address of the region.
+ * @param memsize Size of the region in bytes.
+ * @param readable Whether the region is readable.
+ * @param writeable Whether the region is writable.
+ * @param executable Whether the region is executable.
+ *
+ * @return 0 on success, or a kernel error code on failure.
+ */
 int as_define_region(addrspace_t *as, vaddr_t vaddr, size_t memsize,int readable, int writeable, int executable)
 {
 
@@ -299,7 +370,17 @@ int as_define_region(addrspace_t *as, vaddr_t vaddr, size_t memsize,int readable
 
 #endif
 
-
+/**
+ * Define and initialize the user stack region.
+ *
+ * Sets up the stack segment within @p as and returns the initial
+ * stack pointer to be used when entering user mode.
+ *
+ * @param as       Address space to which the stack belongs.
+ * @param stackptr Output parameter that receives the initial stack pointer.
+ *
+ * @return 0 on success, or a kernel error code on failure.
+ */
 
 int as_define_stack(addrspace_t *as, vaddr_t *initstackptr)
 {
@@ -327,7 +408,14 @@ int as_define_stack(addrspace_t *as, vaddr_t *initstackptr)
 	return 0;
 }
 
-
+/**
+ * Locate the segment that contains a given virtual address.
+ *
+ * @param as   Address space to inspect.
+ * @param vaddr Virtual address to search for.
+ *
+ * @return Pointer to the segment descriptor, or NULL if not found.
+ */
 #if OPT_PAGING
 ps_t *as_find_segment(addrspace_t *as, vaddr_t vaddr)
 {
@@ -375,8 +463,15 @@ ps_t *as_find_segment(addrspace_t *as, vaddr_t vaddr)
 }
 
 /**
- * Same as above, but it uses page granularity: useful when base virtual address of a segment is not page-aligned
- * Less safe than as_find_segment, it needs to trust on caller to not access virtual space out of current process
+ * Coarse-grained search for a segment containing @p vaddr.
+ *
+ * May use a simplified or approximate search strategy; useful for
+ * performance tuning or debugging.
+ *
+ * @param as    Address space to inspect.
+ * @param vaddr Virtual address to search for.
+ *
+ * @return Pointer to the matching segment, or NULL if none is found.
  */
 ps_t *as_find_segment_coarse(addrspace_t *as, vaddr_t vaddr)
 {
