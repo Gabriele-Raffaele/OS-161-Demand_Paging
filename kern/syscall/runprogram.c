@@ -34,10 +34,14 @@
  */
 
 
-/*
- * Sample/test code for running a user program.  You can use this for
- * reference when implementing the execv() system call. Remember though
- * that execv() needs to do more than runprogram() does.
+/**
+ * Helper function to load and run the first user program (kernel -> user transition).
+ *
+ * This file is responsible for opening the executable, creating the address space,
+ * loading the ELF binary, and switching context to user mode.
+ *
+ * @note MODIFICATION FOR PAGING: The handling of the file vnode is altered to support
+ * dynamic (lazy) loading.
  */
 
 #include <types.h>
@@ -53,11 +57,14 @@
 #include <test.h>
 #include <opt-paging.h>
 
-/*
+/**
  * Load program "progname" and start running it in usermode.
- * Does not return except on error.
  *
- * Calls vfs_open on progname and thus may destroy it.
+ * This function does not return except on error.
+ * It calls vfs_open on progname and thus may destroy it.
+ *
+ * @param progname String containing the path to the executable.
+ * @return Does not return on success; returns error code on failure.
  */
 int
 runprogram(char *progname)
@@ -95,7 +102,15 @@ runprogram(char *progname)
 		return result;
 	}
 
-	//file reference needed for demand paging
+	/** ARCHITECTURAL CHANGE:
+	 *
+	 * DUMBVM: The file is fully loaded into RAM. 
+	 * PAGING: The file is NOT loaded yet. We only mapped the regions.
+	 * The VM system needs this 'v' pointer to load pages later
+	 * during vm_fault().
+	 *
+	 * The vnode will be closed later in as_destroy().
+	 */
 	#if !OPT_PAGING
 		vfs_close(v);
 	#endif
