@@ -29,7 +29,11 @@
 
 /**
  * Authors: Alessia Cancemi - 2025
- * Memory allocator based on demand paging
+ * Definitions and prototypes for Address Space management.
+ *
+ * This file defines the interface for managing a process's virtual memory.
+ * It supports both the DUMBVM configuration and the advanced PAGING configuration.
+ * The address space is managed as a collection of segments (code, data, stack).
  */
 
 #ifndef _ADDRSPACE_H_
@@ -48,11 +52,12 @@
 struct vnode;
 
 
-/*
- * Address space - data structure associated with the virtual memory
- * space of a process.
+/**
+ * @struct addrspace_t
+ * Data structure representing a process's virtual address space.
  *
- * You write this.
+ * Maintains the information necessary to translate virtual addresses into physical ones
+ * and manage memory regions.
  */
 
 typedef struct {
@@ -75,56 +80,112 @@ typedef struct {
 
 } addrspace_t ;
 
-/*
- * Functions in addrspace.c:
- *
- *    as_create - create a new empty address space. You need to make
- *                sure this gets called in all the right places. You
- *                may find you want to change the argument list. May
- *                return NULL on out-of-memory error.
- *
- *    as_copy   - create a new address space that is an exact copy of
- *                an old one. Probably calls as_create to get a new
- *                empty address space and fill it in, but that's up to
- *                you.
- *
- *    as_activate - make curproc's address space the one currently
- *                "seen" by the processor.
- *
- *    as_deactivate - unload curproc's address space so it isn't
- *                currently "seen" by the processor. This is used to
- *                avoid potentially "seeing" it while it's being
- *                destroyed.
- *
- *    as_destroy - dispose of an address space. You may need to change
- *                the way this works if implementing user-level threads.
- *
- *    as_define_region - set up a region of memory within the address
- *                space.
- *
- *    as_prepare_load - this is called before actually loading from an
- *                executable into the address space.
- *
- *    as_complete_load - this is called when loading from an executable
- *                is complete.
- *
- *    as_define_stack - set up the stack region in the address space.
- *                (Normally called *after* as_complete_load().) Hands
- *                back the initial stack pointer for the new process.
- *
+
+ /*
  * Note that when using dumbvm, addrspace.c is not used and these
  * functions are found in dumbvm.c.
  */
 
+/**
+ * Creates a new empty address space.
+ *
+ * Allocates the `addrspace_t` structure and initializes segment pointers to NULL.
+ * Called upon creation of a new process.
+ *
+ * @return Pointer to the new address space, or NULL if allocation fails (ENOMEM).
+ */
 addrspace_t *as_create(void);
+
+/**
+ * Destroys an address space and frees associated resources.
+ *
+ * Frees the structure memory and invokes `seg_destroy` on the segments.
+ * If dynamic loading is active, it also handles closing the ELF file vnode.
+ *
+ * @param as The address space to destroy.
+ */
 void as_destroy(addrspace_t *);
+
+/**
+ * Creates an exact copy of an address space (used for fork).
+ *
+ * Allocates a new address space and performs a deep copy of the segment contents
+ * and relative page tables from the source to the new address space.
+ *
+ * @param src Source address space (parent).
+ * @param ret Pointer where the new address space (child) is returned.
+ * @return 0 on success, error code on failure.
+ */
 int as_copy(addrspace_t *src, addrspace_t **ret);
+
+/**
+ * Activates the current process's address space.
+ *
+ * Makes the address space visible to the CPU/MMU. In this implementation,
+ * it invalidates the TLB (`vm_tlb_invalidate_entries`) to ensure consistency
+ * during context switching.
+ */
 void as_activate(void);
+
+/**
+ * Deactivates the current process's address space.
+ *
+ * Used to prevent the processor from accessing an address space while
+ * it is being destroyed or swapped out.
+ */
 void as_deactivate(void);
+
+/**
+ * Prepares the address space for executable loading.
+ *
+ * Initializes necessary structures (such as page tables) before
+ * actual loading operations occur.
+ *
+ * @param as The address space to prepare.
+ * @return 0 on success.
+ */
 int as_prepare_load(addrspace_t *as);
+
+/**
+ * Completes executable loading operations.
+ *
+ * Called after `load_elf` has finished. Makes code regions
+ * Read-Only if necessary.
+ *
+ * @param as The loaded address space.
+ * @return 0 on success.
+ */
 int as_complete_load(addrspace_t *as);
+
+/**
+ * Defines and initializes the stack region.
+ *
+ * Allocates the stack segment and returns the initial stack pointer.
+ *
+ * @param as The address space in which to define the stack.
+ * @param initstackptr Pointer to return the stack's base address.
+ * @return 0 on success.
+ */
 int as_define_stack(addrspace_t *as, vaddr_t *initstackptr);
 #if OPT_PAGING
+
+/**
+ * Defines a memory region (segment) within the address space.
+ *
+ * Version for PAGING/Demand Paging. Maps a virtual region to a portion
+ * of the executable file (ELF) without immediately loading data.
+ *
+ * @param as The current address space.
+ * @param vaddr Virtual base address of the region.
+ * @param memsize Size of the region in memory (in bytes).
+ * @param file_size Size of the region in the file (in bytes).
+ * @param offset Offset in the ELF file from which to start reading data.
+ * @param v Vnode of the executable file (for dynamic loading).
+ * @param readable Readable flag (1=yes).
+ * @param writeable Writeable flag (1=yes).
+ * @param executable Executable flag (1=yes).
+ * @return 0 on success, error code otherwise.
+ */
 int as_define_region(addrspace_t *as,
                                    vaddr_t vaddr, size_t memsize,
                                    size_t file_size,
@@ -133,9 +194,32 @@ int as_define_region(addrspace_t *as,
                                    int readable,
                                    int writeable,
                                    int executable);
+
+/**
+ * Finds the segment an address belongs to.
+ *
+ * Performs a strict check on segment boundaries.
+ *
+ * @param as The address space to search in.
+ * @param vaddr The virtual address to resolve.
+ * @return Pointer to the segment (`ps_t*`) or NULL if the address is not mapped.
+ */
 ps_t *as_find_segment(addrspace_t *as, vaddr_t vaddr);
+
+/**
+ * Finds the segment an address belongs to.
+ *
+ * Version used by `vm_fault`. Handles cases where ELF segments
+ * are not perfectly page-aligned, extending the search to aligned page boundaries.
+ *
+ * @param as The address space to search in.
+ * @param vaddr The virtual address to resolve.
+ * @return Pointer to the segment (`ps_t*`) or NULL if the address is not mapped.
+ */
 ps_t *as_find_segment_coarse(addrspace_t *as, vaddr_t vaddr);
 #else
+
+/** Standard version for DUMBVM */
 int as_define_region(addrspace_t *as,
                                    vaddr_t vaddr, size_t sz,
                                    int readable,
@@ -144,7 +228,7 @@ int as_define_region(addrspace_t *as,
 #endif
 
 
-/*
+/**
  * Functions in loadelf.c
  *    load_elf - load an ELF user program executable into the current
  *               address space. Returns the entry point (initial PC)
