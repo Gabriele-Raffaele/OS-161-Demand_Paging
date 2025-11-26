@@ -67,8 +67,15 @@ static const char *const trapcodenames[NTRAPCODES] = {
 	"Arithmetic overflow",
 };
 
-/*
- * Function called when user-level code hits a fatal fault.
+/**
+ * Kills the current thread/process due to a fatal exception.
+ *
+ * This function is invoked when the kernel cannot recover from an exception
+ * caused by the user process (e.g., Segmentation Fault, Bus Error).
+ *
+ * @param epc Exception Program Counter (instruction address where the error occurred).
+ * @param code The exception code (cause).
+ * @param vaddr The faulting virtual address (if applicable).
  */
 static
 void
@@ -97,6 +104,16 @@ kill_curthread(vaddr_t epc, unsigned code, vaddr_t vaddr)
 	    case EX_TLBL:
 	    case EX_TLBS:
 		sig = SIGSEGV;
+
+			  /** ARCHITECTURAL CHANGE:
+         * * DUMBVM Behavior: Usually panics here or prints a message and dies.
+         * * PAGING Behavior: Graceful Process Termination.
+         * If vm_fault() returns an error (e.g., the user tried to access 
+         * invalid memory outside their segments), execution falls through to here.
+         * * Instead of panicking the Kernel (OS crash), we call sys__exit().
+         * This allows the process to die, resources to be freed (as_destroy),
+         * and the OS to continue running other processes.
+         */
 #if OPT_PAGING
 		kprintf("Segmentation fault\n(%s, epc 0x%x, vaddr 0x%x)\n", trapcodenames[code], epc, vaddr);
 		sys__exit(-1);
