@@ -68,19 +68,22 @@
 #include <opt-paging.h>
 
 #if !OPT_PAGING
-/*
- * Load a segment at virtual address VADDR. The segment in memory
- * extends from VADDR up to (but not including) VADDR+MEMSIZE. The
- * segment on disk is located at file offset OFFSET and has length
- * FILESIZE.
+
+/**
+ * Load a single ELF segment into the current address space.
  *
- * FILESIZE may be less than MEMSIZE; if so the remaining portion of
- * the in-memory segment should be zero-filled.
+ * Reads @p memsize bytes from vnode @p v starting at file offset
+ * @p fileoffset and places them at virtual address @p vaddr.
+ * Zero-fills any remaining space up to @p memsize.
  *
- * Note that uiomove will catch it if someone tries to load an
- * executable whose load address is in kernel space. If you should
- * change this code to not use uiomove, be sure to check for this case
- * explicitly.
+ * @param v          Vnode of the ELF executable being loaded.
+ * @param fileoffset Offset in the file where the segment begins.
+ * @param vaddr      Virtual address where the segment should be mapped.
+ * @param memsize    Total size in memory of the segment.
+ * @param filesize   Size in bytes of the segment data stored in the file.
+ * @param is_executable Non-zero if the segment should be executable.
+ *
+ * @return 0 on success, or a kernel error code on failure.
  */
 static
 int
@@ -154,10 +157,17 @@ load_segment(addrspace_t *as, struct vnode *v,
 }
 #endif
 
-/*
- * Load an ELF executable user program into the current address space.
+/**
+ * Load an ELF executable into the current address space.
  *
- * Returns the entry point (initial PC) for the program in ENTRYPOINT.
+ * Defines the regions corresponding to each segment, loads their
+ * contents using @c load_segment and returns the user entry point
+ * via @p entrypoint.
+ *
+ * @param v          Vnode for the ELF executable.
+ * @param entrypoint Output parameter that receives the program entry address.
+ *
+ * @return 0 on success, or a kernel error code on failure.
  */
 int
 load_elf(struct vnode *v, vaddr_t *entrypoint)
