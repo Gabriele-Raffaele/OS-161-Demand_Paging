@@ -290,7 +290,7 @@ Vengono inoltre effettuati:
 
 Si utilizzano le funzioni:
 
-- _seg_swap_out_: segna come _swapped out_ la pagina corrispondente all'indirizzo virtuale passato, mediante l'analoga funzione del modulo _pt_; è invocata da _getppage_user_ all'interno del modulo _coremap_, all'interno del quale si effettua fisicamente lo swap out del frame;
+- _seg_swap_out_: segna come _swapped out_ la pagina corrispondente all'indirizzo virtuale passato, mediante l'analoga funzione del modulo _pt_; è invocata da _allocate_user_page_ all'interno del modulo _coremap_, all'interno del quale si effettua fisicamente lo swap out del frame;
 - _seg_swap_in_: effettua le operazioni di swap in del frame corrispondente all'indirizzo virtuale fornito, supponendo che la pagina fosse in stato di _swapped_:
   * ottiene l'offset nello swapfile, a partire dal contenuto della page table alla entry opportuna;
   * effettua fisicamente l'operazione di swap in del frame, utilizzando l'indirizzo fisico fornito;

@@ -487,7 +487,7 @@ int seg_load_page(ps_t *proc_seg, vaddr_t vaddr, paddr_t paddr) {
 /**
  * @brief Marks a page of a segment as swapped out.
  * 
- * Invoked by the coremap module, specifically by getppage_user().
+ * Invoked by the coremap module, specifically by allocate_user_page().
  * Internally calls pt_swap_out() from the page table module (_pt_) to update
  * the segment's page table and record the swap file offset for the given page.
  *

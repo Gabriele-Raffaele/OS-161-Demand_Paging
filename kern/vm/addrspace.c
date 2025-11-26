@@ -61,7 +61,7 @@
  * @return Pointer to the newly allocated address space on success,
  *         or NULL on ENOMEM.
  */
-addrspace_t *
+
 addrspace_t *as_create(void){
 	addrspace_t *as;
 
