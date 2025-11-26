@@ -73,8 +73,10 @@ static const char harvard_copyright[] =
     "   President and Fellows of Harvard College.  All rights reserved.\n";
 
 
-/*
+/**
  * Initial boot sequence.
+ *
+ * Initializes kernel subsystems in a specific order (RAM -> Threads -> Virtual File System -> VM).
  */
 static
 void
@@ -125,6 +127,15 @@ boot(void)
 	kheap_nextgeneration();
 
 	/* Late phase of initialization. */
+
+		/** ARCHITECTURAL CHANGE:
+	 * Initialize the Virtual Memory Subsystem.
+	 * In DUMBVM, this function is usually empty or minimal.
+	 * In PAGING, this initializes:
+	 * 1. The Coremap (physical frame tracking)
+	 * 2. The Swapfile (disk storage)
+	 * 3. VM Statistics counters
+	 */
 	vm_bootstrap();
 	kprintf_bootstrap();
 	thread_start_cpus();
@@ -141,8 +152,10 @@ boot(void)
 	COMPILE_ASSERT(sizeof(*(userptr_t)0) == sizeof(char));
 }
 
-/*
+/**
  * Shutdown sequence. Opposite to boot().
+ *
+ * Responsible for cleaning up resources and powering off.
  */
 static
 void
