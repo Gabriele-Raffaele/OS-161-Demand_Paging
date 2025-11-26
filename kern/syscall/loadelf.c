@@ -31,7 +31,30 @@
 /**
  * Authors: Alessia Cancemi - 2025
  * Memory allocator based on demand paging
+  * @section diff_dumbvm Architectural Differences: DUMBVM vs. PAGING
+ *
+ * This module handles ELF header parsing, but its behavior diverges drastically
+ * depending on whether the `OPT_PAGING` option is enabled.
+ *
+ * ### 1. DUMBVM Configuration 
+ * - **Logic:** Simple, contiguous memory management.
+ * - **Definition:** `as_define_region` is called to allocate contiguous physical memory.
+ * - **Loading:** The `load_segment` function is called immediately.
+ * - **I/O:** Disk reading (`VOP_READ`) happens **all at once**, blocking process startup
+ * until the entire executable is in RAM.
+ * - **Result:** When `load_elf` returns, the program is fully resident in memory.
+ *
+ * ### 2. PAGING Configuration (Lazy Loading / Demand Paging)
+ * - **Logic:** The system loads pages only when necessary.
+ * - **Definition:** `as_define_region` receives extra info (`vnode`, `offset`, `filesize`).
+ * It does not allocate physical memory but logically **maps** the virtual address to the file on disk.
+ * - **Loading:** The loading loop (`load_segment`) is **completely skipped**.
+ * No disk reading occurs at this stage.
+ * - **I/O:** Reading will happen later, page by page, handled by `vm_fault()`
+ * when the CPU generates an exception by accessing an address not yet in RAM.
+ * - **Result:** Process startup is nearly instantaneous but will incur latency (page faults) during execution.
  */
+ 
 
 
 /*
@@ -68,16 +91,21 @@
 #include <opt-paging.h>
 
 #if !OPT_PAGING
-
 /**
- * Load a single ELF segment into the current address space.
+ * Physically loads a segment into memory (DUMBVM Only).
  *
  * Reads @p memsize bytes from vnode @p v starting at file offset
  * @p fileoffset and places them at virtual address @p vaddr.
  * Zero-fills any remaining space up to @p memsize.
  *
+ * @note **EXCLUDED IN PAGING**: This function performs immediate physical reading
+ * (`VOP_READ`) of data from disk to RAM. In the Demand Paging system,
+ * this logic is moved to the fault handler (`vm_fault` -> `seg_load_page`).
+ * Therefore, this function is compiled out to avoid dead code.
+ *
+ * @param as         The address space to load into.
  * @param v          Vnode of the ELF executable being loaded.
- * @param fileoffset Offset in the file where the segment begins.
+ * @param offset     Offset in the file where the segment begins.
  * @param vaddr      Virtual address where the segment should be mapped.
  * @param memsize    Total size in memory of the segment.
  * @param filesize   Size in bytes of the segment data stored in the file.
@@ -160,9 +188,13 @@ load_segment(addrspace_t *as, struct vnode *v,
 /**
  * Load an ELF executable into the current address space.
  *
- * Defines the regions corresponding to each segment, loads their
- * contents using @c load_segment and returns the user entry point
- * via @p entrypoint.
+ * Defines the regions corresponding to each segment.
+ *
+ * @note **ARCHITECTURAL CHANGE**:
+ * - In **DUMBVM**, this function iterates headers to define regions, then iterates again
+ * to physically load the data using `load_segment`.
+ * - In **PAGING**, this function iterates headers to **map** the regions to the file
+ * (storing vnode/offset), but skips the physical loading loop. Data is loaded on demand.
  *
  * @param v          Vnode for the ELF executable.
  * @param entrypoint Output parameter that receives the program entry address.
@@ -261,6 +293,16 @@ load_elf(struct vnode *v, vaddr_t *entrypoint)
 				ph.p_type);
 			return ENOEXEC;
 		}
+			/*
+		 * CRITICAL DIFFERENCE (Mapping vs. Allocation):
+		 *
+		 * [PAGING]: We pass `p_filesz`, `p_offset`, and the file pointer `v`
+		 * to `as_define_region`. This stores the location of the data on disk,
+		 * enabling "Lazy" loading in the future.
+		 *
+		 * [DUMBVM]: We only pass size and permissions. We ignore the offset
+		 * here because we are about to read the data manually right after.
+		 */
 
 		#if OPT_PAGING
 		result = as_define_region(as,
@@ -282,7 +324,10 @@ load_elf(struct vnode *v, vaddr_t *entrypoint)
 			return result;
 		}
 	}
-	
+		/*
+	 * as_prepare_load: In DumbVM, this might allocate physical pages.
+	 * In Paging, this prepares the Page Tables.
+	 */
 
 	result = as_prepare_load(as);
 	if (result) {
@@ -291,7 +336,14 @@ load_elf(struct vnode *v, vaddr_t *entrypoint)
 
 	#if !OPT_PAGING
 	/*
-	 * Now actually load each segment.
+	 * CRITICAL DIFFERENCE (Data Loading):
+	 *
+	 * [PAGING]: We SKIP this entire block.
+	 * We do not load anything now. Data will be loaded "on-demand"
+	 * by the exception handler (vm_fault).
+	 *
+	 * [DUMBVM]: We iterate over segments again and call `load_segment`
+	 * to physically copy bytes from disk to RAM NOW 
 	 */
 
 	for (i=0; i<eh.e_phnum; i++) {
