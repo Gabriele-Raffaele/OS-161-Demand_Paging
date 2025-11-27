@@ -25,10 +25,17 @@ static struct vnode *swapfile;
 /** Bitmap to track used and free pages in the swap file */
 static struct bitmap *swapmap;
 
-/** 
- * Initializes the swap system by opening the swap file and setting up
- * the bitmap to track free pages.
- * If SWAP_DEBUG is enabled, it fills the swap file with zeroes for debugging.
+/**
+ *  @brief Initialize the swap subsystem.
+ *
+ * Opens (or creates) the swapfile and initializes the data structures used
+ * to manage swap slots (notably the swap bitmap). If the compile-time debug
+ * flag (SWAP_DEBUG) is enabled, the function may initialize the file contents (e.g. fill
+ * with zeroes) for reproducible testing.
+ *
+ * On failure to open the swapfile the implementation calls panic.
+ *
+ * @return 0 on success (function does not currently return other error codes).
  */
 int swap_init(void)
 {
@@ -69,11 +76,23 @@ int swap_init(void)
 }
 
 /**
- * Writes a page from physical memory to the swap file and updates
- * the bitmap to mark the page as used.
- * Returns the offset in the swap file where the page was written.
- * Panics on failure.
- */ //called in the swap out section of coremap.c in the function free_pages
+ * @brief Write a physical page to the swapfile and allocate a swap slot.
+ * 
+ * Finds a free slot in the swapfile (using the swap bitmap), writes the
+ * PAGE_SIZE bytes from the provided physical frame to that slot, marks the
+ * slot as used and returns the file offset of the allocated slot via
+ * @p ret_offset.
+ *
+ * The function asserts that the provided physical address is valid and
+ * page-aligned. On failure to allocate a slot or to complete the write the
+ * implementation calls panic.
+ *
+ * @param page_paddr  Physical address of the page to write (must be page-aligned).
+ * @param ret_offset  Out-parameter: receives the offset (in bytes) in the swapfile
+ *                    where the page has been stored.
+ *
+ * @return 0 on success.
+ */
 int swap_out(paddr_t page_paddr, off_t *ret_offset)
 {
     unsigned int free_index;
@@ -108,10 +127,22 @@ int swap_out(paddr_t page_paddr, off_t *ret_offset)
     return 0;
 }
 
-/** 
- * Reads a page from the swap file into physical memory and updates
- * the bitmap to mark the page as free.
- * Returns 0 on success.
+/**
+ * @brief Read a page from the swapfile into a physical frame and free the slot.
+ *
+ * Reads PAGE_SIZE bytes from the given swapfile offset into the provided
+ * physical frame address. The function verifies that the swap slot is
+ * currently marked as used in the swap bitmap before reading. After a
+ * successful read the corresponding bitmap entry is cleared (slot freed).
+ *
+ * The function asserts that both the target physical address and the swap
+ * offset are page-aligned and within valid ranges. On read failure or if the
+ * slot is not marked as used the implementation calls panic.
+ *
+ * @param page_paddr   Physical address of the destination frame (must be page-aligned).
+ * @param swap_offset  Offset (in bytes) within the swapfile identifying the slot.
+ *
+ * @return 0 on success.
  */
 int swap_in(paddr_t page_paddr, off_t swap_offset) {
     unsigned int swap_index;
@@ -146,9 +177,18 @@ int swap_in(paddr_t page_paddr, off_t swap_offset) {
     return 0;
 }
 
-/** 
- * Frees a page in the swap file by updating the bitmap to mark it as free.
- * Does not zero out the page data.
+/**
+ * @brief Free a previously allocated swap slot.
+ *
+ * Marks the swap slot identified by @p swap_offset as free in the swap bitmap.
+ * The function does not erase or zero the contents of the file slot; it only
+ * updates bookkeeping so the slot can be reused.
+ *
+ * Preconditions: the provided offset must be page-aligned and refer to a slot
+ * currently marked as used. If the slot is already free or the offset is invalid
+ * the implementation calls panic.
+ *
+ * @param swap_offset  Offset (in bytes) of the swap slot to free.
  */
 void swap_free(off_t swap_offset) {
     unsigned int swap_index;
@@ -169,8 +209,12 @@ void swap_free(off_t swap_offset) {
 }
 
 /**
- * Closes the swap file and frees the bitmap resources.
- * Ensures no swap operations are in progress.
+ * @brief Shutdown the swap subsystem and release resources.
+ *
+ * Closes the swapfile and destroys the swap bitmap. The function asserts that
+ * swap initialization has previously completed and that internal handles are
+ * valid. It is the caller's responsibility to ensure no concurrent swap
+ * operations are active at the time of shutdown.
  */
 void swap_shutdown(void) {
     KASSERT(swapfile != NULL);

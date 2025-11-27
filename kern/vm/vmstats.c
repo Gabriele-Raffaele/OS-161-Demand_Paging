@@ -34,7 +34,13 @@ static const char *vmstats_names[VMSTATS_NUM] = {
  */
 
 /**
- * Statistics initialization and vmstats activation
+ * @brief Initializes all virtual memory statistics and activates the vmstats module.
+ * 
+ * Sets all counters in vmstats_counts to zero and marks the module as active
+ * by setting vmstats_active to true. The entire operation is protected by the
+ * vmstats_lock spinlock to ensure mutual exclusion, as it performs writes to
+ * shared global data. This function is invoked during the bootstrap phase of
+ * the virtual memory manager.
  */
 void vmstats_init() {
     unsigned long i;
@@ -50,7 +56,13 @@ void vmstats_init() {
 }
 
 /**
- * Increments a specific statistic, if vmstats is already active
+ * @brief Increments the specified virtual memory statistic.
+ * 
+ * Increments the counter corresponding to the provided index, if the vmstats
+ * module is currently active. The operation is protected by the vmstats_lock
+ * spinlock to ensure correct synchronization among concurrent updates.
+ *
+ * @param stat_index  Index of the statistic to increment. Must be < VMSTATS_NUM.
  */
 void vmstats_increment(unsigned int stat_index) {
 
@@ -66,6 +78,8 @@ void vmstats_increment(unsigned int stat_index) {
 }
 
 /**
+ * @brief Prints all collected virtual memory statistics to the console.
+ * 
  * Shows all collected statistics, by printing them on the standard output.
  * Provides warning messages if statistics constraints are not respected.
  * Invoked at shutdown of virtual memory manager (on system shutdown)

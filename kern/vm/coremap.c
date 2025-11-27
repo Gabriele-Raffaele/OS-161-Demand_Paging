@@ -37,8 +37,12 @@ static unsigned long last_allocated_page = 0; /** Refers to the last allocated p
 static unsigned long current_victim_page = 0; /** Refers to the current page selected for replacement */
 
 /**
- * Checks if the coremap is initialized by examining the is_coremap_initialized 'shared' variable.
- * Returns 1 if initialized, 0 otherwise.
+ * @brief Check whether the coremap has been initialized.
+ *
+ * Reads the internal flag that indicates whether the coremap is active.
+ * The function acquires the coremap lock briefly to access the shared flag.
+ *
+ * @return true if the coremap is initialized and active, false otherwise.
  */
 static bool is_coremap_active() {
     bool active;
@@ -50,8 +54,20 @@ static bool is_coremap_active() {
 
 
 /**
- * Finds and allocates a contiguous block of freed pages of size npages.
- * Updates coremap to mark the allocated pages as busy.
+ * @brief Find and allocate a contiguous block of freed frames.
+ *
+ * Scans the coremap for a contiguous run of `npages` entries currently
+ * marked as free and marks them as busy with the specified `entry_type`.
+ * For user pages the function also records the address space and virtual
+ * address information in each entry.
+ *
+ * @param npages     Number of contiguous pages requested.
+ * @param entry_type Type to write into the coremap entries (COREMAP_BUSY_USER or COREMAP_BUSY_KERNEL).
+ * @param as         Address space owning the pages (used for user allocations), or NULL for kernel.
+ * @param vaddr      Virtual address to associate with the allocated pages (page-aligned).
+ *
+ * @return Physical address of the first allocated page on success, 0 if no suitable block was found.
+ *         Note: the implementation may return error codes in some invalid-parameter cases.
  */
 static paddr_t allocate_free_pages(unsigned long npages,
                                    unsigned char entry_type,
@@ -104,8 +120,15 @@ static paddr_t allocate_free_pages(unsigned long npages,
 }
 
 /**
- * Allocates kernel pages. If no free pages are available, it calls ram_stealmem().
- * Updates coremap to track the allocated pages.
+ * @brief Allocate contiguous pages for kernel use.
+ *
+ * Attempts to allocate `npages` from free coremap-managed pages. If no suitable
+ * free block is found, the function falls back to `ram_stealmem()` while holding
+ * the stealmem lock. When pages are successfully obtained, the coremap entries
+ * are updated to reflect a kernel allocation.
+ *
+ * @param npages Number of contiguous pages to allocate.
+ * @return Physical address of the first allocated page on success, 0 on failure.
  */
 static paddr_t allocate_kernel_pages(unsigned long npages) {
     paddr_t address;
@@ -135,8 +158,15 @@ static paddr_t allocate_kernel_pages(unsigned long npages) {
 }
 
 /**
- * Frees a contiguous block of pages starting from address.
- * Updates coremap to mark the pages as freed.
+ * @brief Free a contiguous block of physical pages.
+ *
+ * Marks `npages` entries starting at `address` as free in the coremap and clears
+ * their metadata (virtual address and address space). The function assumes the
+ * address argument is page-aligned.
+ *
+ * @param address Physical address of the first page to free (must be page-aligned).
+ * @param npages  Number of pages to free.
+ * @return 1 on success, 0 if the coremap is not active or the operation is not performed.
  */
 static int free_pages(paddr_t address, unsigned long npages) {
     long i, first_page, pages_to_free = (long)npages;
@@ -159,11 +189,19 @@ static int free_pages(paddr_t address, unsigned long npages) {
     return 1;
 }
 
-
 /**
- * Allocates a single user page.
- * Tries to find a free page managed by coremap first; if not found, it calls ram_stealmem().
- * Updates the coremap to track the allocated page and handles page replacement if necessary.
+ * @brief Allocate a single page for a user address space, performing replacement if needed.
+ *
+ * Tries to obtain a free frame for the page associated with `associated_vaddr`.
+ * If no free frame is available the function selects a victim page according to
+ * the FIFO replacement policy, writes it to swap (via swap_out), and updates
+ * the coremap and related structures to reuse the frame.
+ *
+ * The function interacts with address-space segments (via as_find_segment_coarse)
+ * and calls seg_swap_out to let the owning segment persist the victim page.
+ *
+ * @param associated_vaddr Page-aligned virtual address that will be mapped to the allocated frame.
+ * @return Physical address of the allocated (or reclaimed) frame on success, 0 on failure.
  */
 static paddr_t allocate_user_page(vaddr_t associated_vaddr) {
     addrspace_t *current_as;  // Pointer to the current address space of the process
@@ -292,8 +330,14 @@ static paddr_t allocate_user_page(vaddr_t associated_vaddr) {
 }
 
 /**
- * Frees a user page and updates the linked list and coremap.
- * Removes the page from the allocation queue and marks it as freed.
+ * @brief Free a single user page and update replacement bookkeeping.
+ *
+ * Removes the page corresponding to `paddr` from the allocation queue (FIFO),
+ * clears its links, and marks the coremap entry as free. The function also
+ * updates the replacement cursors (`current_victim_page` and `last_allocated_page`)
+ * under appropriate locks.
+ *
+ * @param paddr Physical address of the user page to free (must be page-aligned).
  */
 static void free_page_user(paddr_t paddr) {
     long last_allocated_new, current_victim_new;  // Temporary variables for the new state of the allocation queue
@@ -353,9 +397,14 @@ static void free_page_user(paddr_t paddr) {
 }
 
 /**
- * Initializes the coremap structure and sets up memory management.
- * Allocates memory for coremap entries and initializes each entry.
- * It's called at the bootstrap (by pagevm.c)
+ * @brief Initialize the coremap and related replacement structures.
+ *
+ * Allocates internal memory for the coremap array based on the amount of
+ * physical RAM, initializes each entry as untracked, and sets up the
+ * replacement list sentinels (invalid_reference, last_allocated_page,
+ * current_victim_page). Marks the coremap as active.
+ *
+ * This function is intended to be called at bootstrap (e.g. from pagevm).
  */
 void coremap_init(void) {
     int i;
@@ -390,8 +439,12 @@ void coremap_init(void) {
     spinlock_release(&coremap_lock);
 }
 
-/**     
- * Shuts down coremap and frees allocated resources.
+/**
+ * @brief Shutdown the coremap and free allocated resources.
+ *
+ * Marks the coremap as inactive and releases the memory allocated for the
+ * coremap array. Callers must ensure there are no concurrent coremap
+ * operations in progress when invoking this function.
  */
 void coremap_shutdown(void) {
     spinlock_acquire(&coremap_lock);
@@ -403,9 +456,15 @@ void coremap_shutdown(void) {
 }
 
 
-/**     
- * Allocates kernel-space pages.
- * Calls allocate_kernel_pages() to allocate pages and then converts physical address to virtual address.
+/**
+ * @brief Kernel-facing wrapper to allocate `npages` kernel pages.
+ *
+ * Ensures the caller is in a context where sleeping is allowed (pagevm_can_sleep),
+ * calls the internal allocator to obtain physical pages and converts the
+ * returned physical address to a kernel virtual address (KSEG0).
+ *
+ * @param npages Number of contiguous pages requested.
+ * @return Kernel virtual address of the first page on success, 0 on failure.
  */
 vaddr_t alloc_kpages(unsigned npages) {
     paddr_t physical_address;
@@ -424,9 +483,14 @@ vaddr_t alloc_kpages(unsigned npages) {
     return PADDR_TO_KVADDR(physical_address); /* Convert physical address to kernel virtual address */
 }
 
-/**     
- * Frees a range of memory pages allocated to the kernel.
- * Calls free_pages() to free the pages and update coremap.
+/**
+ * @brief Free kernel-space pages previously allocated with alloc_kpages.
+ *
+ * Converts the provided KSEG0 virtual address to a physical address and frees
+ * the block using the internal free_pages helper. Assumes the address points
+ * to the first page of a block previously allocated by the coremap.
+ *
+ * @param addr Kernel virtual address of the block to free.
  */
 void free_kpages(vaddr_t addr) {
     if (is_coremap_active()) {
@@ -437,7 +501,15 @@ void free_kpages(vaddr_t addr) {
     }
 }
 
-/** Wrapper for user page allocation */
+/**
+ * @brief Public wrapper for user page allocation.
+ *
+ * Ensures it is safe to sleep, then calls the internal allocator to obtain a
+ * physical frame for the provided user virtual address.
+ *
+ * @param vaddr Page-aligned user virtual address to associate with the new page.
+ * @return Physical address of the allocated frame on success, 0 on failure.
+ */
 paddr_t alloc_user_page(vaddr_t vaddr) {
     paddr_t paddr;
 
@@ -452,7 +524,14 @@ paddr_t alloc_user_page(vaddr_t vaddr) {
     return paddr;
 }
 
-/** Wrapper for user page deallocation */
+/**
+ * @brief Public wrapper to free a user page.
+ *
+ * Calls the internal free_page_user implementation to remove the page from
+ * replacement bookkeeping and mark the frame as free.
+ *
+ * @param paddr Physical address of the page to free.
+ */
 void free_user_page(paddr_t paddr) {
     free_page_user(paddr);
 }
