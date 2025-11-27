@@ -28,6 +28,16 @@ Il progetto è stato realizzato utilizzando una sorta di _layer architecture_, c
 - ai livelli inferiori, forniscono servizi intermedi: segmento e page table sono dipendenze dell'address space (uno direttamente, l'altro indirettamente), coremap è dipendenza di diversi moduli (tra cui page table e quelli di livello superiore), analogamente a swapfile;
 - altri sono moduli ausiliari: l'astrazione per il TLB è utilizzata in diversi moduli per accedere alle sue funzionalità, le statistiche sono calcolate solo invocando funzioni di interfaccia.
 
+## Documentazione
+
+L’intero sottosistema di memoria (VM) del kernel è stato documentato utilizzando **Doxygen** e **Graphviz**.  
+La documentazione include:
+- mappatura delle funzioni principali
+- diagrammi delle dipendenze
+- descrizione delle strutture dati
+- panoramica dei moduli del VM system
+
+È possibile consultarla cliccando **[qui](./doc_doxygen/html/index.html)** 
 ## Codice sorgente
 
 ### Address space
