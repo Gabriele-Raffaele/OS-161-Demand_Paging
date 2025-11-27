@@ -10,23 +10,23 @@
 <area shape="poly" id="edge39_Node000001_Node000027" title=" " alt="" coords="53,207,136,119,140,123,57,210"/>
 <area shape="rect" id="Node000003" href="$kmalloc_8c.html#abcadc9c338f26c6c02616608dc6d81d3" title=" " alt="" coords="568,88,634,113"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="202,191,281,184,373,169,469,143,552,115,554,120,471,148,374,174,282,189,203,197"/>
-<area shape="rect" id="Node000004" href="$coremap_8c.html#afc1a189c35c382a24cd5876d86c862c0" title=" " alt="" coords="1204,45,1302,71"/>
+<area shape="rect" id="Node000004" href="$coremap_8c.html#afc1a189c35c382a24cd5876d86c862c0" title="Kernel&#45;facing wrapper to allocate npages kernel pages." alt="" coords="1204,45,1302,71"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="634,87,736,55,800,38,865,26,945,14,1008,8,1071,10,1151,21,1208,37,1207,42,1149,26,1070,15,1008,14,945,20,866,31,801,44,737,60,635,92"/>
 <area shape="rect" id="Node000009" href="$kmalloc_8c.html#a5bd7d7d81a0fccf80ceaf466acfdf0b2" title=" " alt="" coords="695,94,817,120"/>
 <area shape="poly" id="edge9_Node000003_Node000009" title=" " alt="" coords="635,99,680,101,680,107,634,105"/>
-<area shape="rect" id="Node000005" href="$coremap_8c.html#acfe23a6e1152767c3e5d47da8ab5e6ee" title=" " alt="" coords="1356,96,1507,121"/>
+<area shape="rect" id="Node000005" href="$coremap_8c.html#acfe23a6e1152767c3e5d47da8ab5e6ee" title="Allocate contiguous pages for kernel use." alt="" coords="1356,96,1507,121"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1302,69,1370,89,1369,94,1300,74"/>
 <area shape="rect" id="Node000008" href="$pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6" title=" " alt="" coords="1365,45,1498,71"/>
 <area shape="poly" id="edge8_Node000004_Node000008" title=" " alt="" coords="1302,55,1350,55,1350,61,1302,61"/>
-<area shape="rect" id="Node000006" href="$coremap_8c.html#ad531c642425af878e86e88ada8a9424b" title=" " alt="" coords="1555,96,1692,121"/>
+<area shape="rect" id="Node000006" href="$coremap_8c.html#ad531c642425af878e86e88ada8a9424b" title="Find and allocate a contiguous block of freed frames." alt="" coords="1555,96,1692,121"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="1507,106,1539,106,1539,111,1507,111"/>
-<area shape="rect" id="Node000007" href="$coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d" title=" " alt="" coords="1740,197,1870,223"/>
+<area shape="rect" id="Node000007" href="$coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d" title="Check whether the coremap has been initialized." alt="" coords="1740,197,1870,223"/>
 <area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="1483,119,1741,190,1740,195,1481,125"/>
 <area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="1656,120,1693,138,1772,186,1770,190,1691,143,1654,124"/>
 <area shape="poly" id="edge10_Node000009_Node000004" title=" " alt="" coords="777,92,816,70,865,53,952,39,1040,36,1122,40,1189,46,1189,51,1121,45,1040,42,952,45,866,58,818,75,779,96"/>
 <area shape="rect" id="Node000010" href="$kmalloc_8c.html#ae91e5db1b1599b0a7815444c95db7270" title=" " alt="" coords="878,68,970,93"/>
 <area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="817,95,863,88,863,93,818,100"/>
-<area shape="rect" id="Node000012" href="$coremap_8c.html#aab791f4b91ed9ad7b7fb668e93d88c53" title=" " alt="" coords="1207,197,1299,223"/>
+<area shape="rect" id="Node000012" href="$coremap_8c.html#aab791f4b91ed9ad7b7fb668e93d88c53" title="Free kernel&#45;space pages previously allocated with alloc_kpages." alt="" coords="1207,197,1299,223"/>
 <area shape="poly" id="edge20_Node000009_Node000012" title=" " alt="" coords="818,117,1192,195,1191,200,817,122"/>
 <area shape="rect" id="Node000014" href="$kmalloc_8c.html#ae768721a45264143f1e26593f8d892e2" title=" " alt="" coords="885,169,963,195"/>
 <area shape="poly" id="edge18_Node000009_Node000014" title=" " alt="" coords="788,118,880,160,878,165,786,123"/>
@@ -37,7 +37,7 @@
 <area shape="poly" id="edge13_Node000011_Node000004" title=" " alt="" coords="1150,70,1189,64,1189,69,1151,75"/>
 <area shape="poly" id="edge14_Node000011_Node000012" title=" " alt="" coords="1121,92,1152,110,1196,148,1232,184,1228,188,1192,151,1148,115,1118,96"/>
 <area shape="poly" id="edge17_Node000012_Node000007" title=" " alt="" coords="1300,207,1725,207,1725,213,1300,213"/>
-<area shape="rect" id="Node000013" href="$coremap_8c.html#aba4a1060ed4793459b5e886f938c16ff" title=" " alt="" coords="1389,248,1474,273"/>
+<area shape="rect" id="Node000013" href="$coremap_8c.html#aba4a1060ed4793459b5e886f938c16ff" title="Free a contiguous block of physical pages." alt="" coords="1389,248,1474,273"/>
 <area shape="poly" id="edge15_Node000012_Node000013" title=" " alt="" coords="1300,220,1375,242,1374,247,1299,225"/>
 <area shape="poly" id="edge16_Node000013_Node000007" title=" " alt="" coords="1474,253,1692,226,1724,221,1725,226,1692,231,1475,259"/>
 <area shape="rect" id="Node000017" href="$kmalloc_8c.html#a069f85a5001d71bc44d8be6532a4e432" title=" " alt="" coords="899,273,949,299"/>
@@ -57,11 +57,11 @@
 <area shape="poly" id="edge31_Node000021_Node000022" title=" " alt="" coords="618,309,652,336,696,359,734,371,774,379,850,385,850,391,773,384,733,376,694,364,649,340,615,313"/>
 <area shape="rect" id="Node000026" href="$pt_8c.html#a723dda7c1673258af1d2adee614b0e96" title="Releases all memory resources held by a page table." alt="" coords="715,324,797,349"/>
 <area shape="poly" id="edge37_Node000021_Node000026" title=" " alt="" coords="648,307,701,320,699,325,647,312"/>
-<area shape="rect" id="Node000023" href="$coremap_8c.html#a7226d480a78f7082769976d90762bc1f" title=" " alt="" coords="1035,420,1146,445"/>
+<area shape="rect" id="Node000023" href="$coremap_8c.html#a7226d480a78f7082769976d90762bc1f" title="Public wrapper to free a user page." alt="" coords="1035,420,1146,445"/>
 <area shape="poly" id="edge32_Node000022_Node000023" title=" " alt="" coords="975,398,1027,413,1025,418,973,403"/>
-<area shape="rect" id="Node000025" href="$swapfile_8c.html#abf21f30d389d77eaeca3f0b25f45e2b4" title=" " alt="" coords="1050,370,1131,396"/>
+<area shape="rect" id="Node000025" href="$swapfile_8c.html#abf21f30d389d77eaeca3f0b25f45e2b4" title="Free a previously allocated swap slot." alt="" coords="1050,370,1131,396"/>
 <area shape="poly" id="edge36_Node000022_Node000025" title=" " alt="" coords="983,383,1034,382,1034,387,983,388"/>
-<area shape="rect" id="Node000024" href="$coremap_8c.html#a66034d885f76488504e1b88c2beeebf3" title=" " alt="" coords="1198,394,1308,420"/>
+<area shape="rect" id="Node000024" href="$coremap_8c.html#a66034d885f76488504e1b88c2beeebf3" title="Free a single user page and update replacement bookkeeping." alt="" coords="1198,394,1308,420"/>
 <area shape="poly" id="edge33_Node000023_Node000024" title=" " alt="" coords="1145,421,1182,415,1183,421,1146,427"/>
 <area shape="poly" id="edge35_Node000024_Node000007" title=" " alt="" coords="1292,391,1691,249,1753,226,1755,231,1693,254,1293,396"/>
 <area shape="poly" id="edge34_Node000024_Node000013" title=" " alt="" coords="1288,391,1307,381,1353,338,1406,283,1410,287,1357,342,1310,385,1291,396"/>

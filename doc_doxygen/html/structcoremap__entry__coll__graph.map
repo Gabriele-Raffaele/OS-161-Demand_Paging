@@ -1,5 +1,9 @@
 <map id="coremap_entry" name="coremap_entry">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,102,113,128"/>
-<area shape="rect" id="Node000002" href="$structaddrspace__t.html" title=" " alt="" coords="13,5,105,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="62,46,62,101,56,101,56,46"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,336,113,362"/>
+<area shape="rect" id="Node000002" href="$structaddrspace__t.html" title=" " alt="" coords="13,239,105,265"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="62,280,62,335,56,335,56,280"/>
+<area shape="rect" id="Node000003" href="$structps__t.html" title=" " alt="" coords="36,102,82,128"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="62,143,62,239,56,239,56,143"/>
+<area shape="rect" id="Node000004" href="$structpt__t.html" title=" " alt="" coords="37,5,81,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="62,46,62,101,56,101,56,46"/>
 </map>

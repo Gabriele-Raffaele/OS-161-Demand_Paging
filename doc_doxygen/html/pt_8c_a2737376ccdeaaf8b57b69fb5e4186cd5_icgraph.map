@@ -23,9 +23,9 @@
 <area shape="poly" id="edge11_Node000009_Node000004" title=" " alt="" coords="616,165,478,147,412,134,413,129,479,142,617,160"/>
 <area shape="rect" id="Node000011" href="$segment_8c.html#af1d394fbb006295e18d7d083357930ba" title="Marks a page of a segment as swapped out." alt="" coords="478,208,584,234"/>
 <area shape="poly" id="edge13_Node000010_Node000011" title=" " alt="" coords="637,223,584,223,584,218,637,217"/>
-<area shape="rect" id="Node000012" href="$coremap_8c.html#ab4a6082ad90d259ad02afcaa75bc23b6" title=" " alt="" coords="297,195,430,220"/>
+<area shape="rect" id="Node000012" href="$coremap_8c.html#ab4a6082ad90d259ad02afcaa75bc23b6" title="Allocate a single page for a user address space, performing replacement if needed." alt="" coords="297,195,430,220"/>
 <area shape="poly" id="edge14_Node000011_Node000012" title=" " alt="" coords="463,218,431,216,431,210,463,213"/>
-<area shape="rect" id="Node000013" href="$coremap_8c.html#a1ba1ca143d2f3017b6807a8321a3f812" title=" " alt="" coords="129,169,244,195"/>
+<area shape="rect" id="Node000013" href="$coremap_8c.html#a1ba1ca143d2f3017b6807a8321a3f812" title="Public wrapper for user page allocation." alt="" coords="129,169,244,195"/>
 <area shape="poly" id="edge15_Node000012_Node000013" title=" " alt="" coords="281,198,245,193,245,188,282,193"/>
 <area shape="poly" id="edge16_Node000013_Node000005" title=" " alt="" coords="150,163,63,110,66,105,152,159"/>
 </map>

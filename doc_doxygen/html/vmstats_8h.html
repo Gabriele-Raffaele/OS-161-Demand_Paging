@@ -137,8 +137,11 @@ Enumerations</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a9bb05bbf2c28bb450303866cef1af33d" id="r_a9bb05bbf2c28bb450303866cef1af33d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9bb05bbf2c28bb450303866cef1af33d">vmstats_init</a> (void)</td></tr>
+<tr class="memdesc:a9bb05bbf2c28bb450303866cef1af33d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes all virtual memory statistics and activates the vmstats module.  <br /></td></tr>
 <tr class="memitem:a8e0f457e681988784d6623bd513acf93" id="r_a8e0f457e681988784d6623bd513acf93"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e0f457e681988784d6623bd513acf93">vmstats_increment</a> (unsigned int stat_index)</td></tr>
+<tr class="memdesc:a8e0f457e681988784d6623bd513acf93"><td class="mdescLeft">&#160;</td><td class="mdescRight">Increments the specified virtual memory statistic.  <br /></td></tr>
 <tr class="memitem:a83acb0dd8652cc0ec4271fadb756b780" id="r_a83acb0dd8652cc0ec4271fadb756b780"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a83acb0dd8652cc0ec4271fadb756b780">vmstats_show</a> (void)</td></tr>
+<tr class="memdesc:a83acb0dd8652cc0ec4271fadb756b780"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prints all collected virtual memory statistics to the console.  <br /></td></tr>
 </table>
 <a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
 <a id="a01e87c0ed91acb14aa23cba26c10ff46" name="a01e87c0ed91acb14aa23cba26c10ff46"></a>
@@ -224,21 +227,29 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Increments a specific statistic, if vmstats is already active </p>
 
-<p class="definition">Definition at line <a class="el" href="vmstats_8c_source.html#l00055">55</a> of file <a class="el" href="vmstats_8c_source.html">vmstats.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   55</span>                                                {</div>
-<div class="line"><span class="lineno">   56</span> </div>
-<div class="line"><span class="lineno">   57</span>    KASSERT(stat_index &lt; <a class="code hl_define" href="#a01e87c0ed91acb14aa23cba26c10ff46">VMSTATS_NUM</a>);</div>
-<div class="line"><span class="lineno">   58</span> </div>
-<div class="line"><span class="lineno">   59</span>    spinlock_acquire(&amp;<a class="code hl_variable" href="vmstats_8c.html#acada69d71f49d31b1767882902e3aedc">vmstats_lock</a>);</div>
-<div class="line"><span class="lineno">   60</span> </div>
-<div class="line"><span class="lineno">   61</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="vmstats_8c.html#ad1790f542c4df3d4d18a2b24c45dd135">vmstats_active</a>) {</div>
-<div class="line"><span class="lineno">   62</span>        <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[stat_index]++;</div>
-<div class="line"><span class="lineno">   63</span>    }</div>
-<div class="line"><span class="lineno">   64</span> </div>
-<div class="line"><span class="lineno">   65</span>    spinlock_release(&amp;<a class="code hl_variable" href="vmstats_8c.html#acada69d71f49d31b1767882902e3aedc">vmstats_lock</a>);</div>
-<div class="line"><span class="lineno">   66</span>}</div>
+<p>Increments the specified virtual memory statistic. </p>
+<p>Increments the counter corresponding to the provided index, if the vmstats module is currently active. The operation is protected by the vmstats_lock spinlock to ensure correct synchronization among concurrent updates.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">stat_index</td><td>Index of the statistic to increment. Must be &lt; VMSTATS_NUM. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="vmstats_8c_source.html#l00067">67</a> of file <a class="el" href="vmstats_8c_source.html">vmstats.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   67</span>                                                {</div>
+<div class="line"><span class="lineno">   68</span> </div>
+<div class="line"><span class="lineno">   69</span>    KASSERT(stat_index &lt; <a class="code hl_define" href="#a01e87c0ed91acb14aa23cba26c10ff46">VMSTATS_NUM</a>);</div>
+<div class="line"><span class="lineno">   70</span> </div>
+<div class="line"><span class="lineno">   71</span>    spinlock_acquire(&amp;<a class="code hl_variable" href="vmstats_8c.html#acada69d71f49d31b1767882902e3aedc">vmstats_lock</a>);</div>
+<div class="line"><span class="lineno">   72</span> </div>
+<div class="line"><span class="lineno">   73</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="vmstats_8c.html#ad1790f542c4df3d4d18a2b24c45dd135">vmstats_active</a>) {</div>
+<div class="line"><span class="lineno">   74</span>        <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[stat_index]++;</div>
+<div class="line"><span class="lineno">   75</span>    }</div>
+<div class="line"><span class="lineno">   76</span> </div>
+<div class="line"><span class="lineno">   77</span>    spinlock_release(&amp;<a class="code hl_variable" href="vmstats_8c.html#acada69d71f49d31b1767882902e3aedc">vmstats_lock</a>);</div>
+<div class="line"><span class="lineno">   78</span>}</div>
 <div class="ttc" id="avmstats_8c_html_a33e25d7dfa27a1178dc812659ba96f80"><div class="ttname"><a href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a></div><div class="ttdeci">unsigned int vmstats_counts[VMSTATS_NUM]</div><div class="ttdef"><b>Definition</b> <a href="vmstats_8c_source.html#l00014">vmstats.c:14</a></div></div>
 <div class="ttc" id="avmstats_8c_html_acada69d71f49d31b1767882902e3aedc"><div class="ttname"><a href="vmstats_8c.html#acada69d71f49d31b1767882902e3aedc">vmstats_lock</a></div><div class="ttdeci">struct spinlock vmstats_lock</div><div class="ttdef"><b>Definition</b> <a href="vmstats_8c_source.html#l00012">vmstats.c:12</a></div></div>
 <div class="ttc" id="avmstats_8c_html_ad1790f542c4df3d4d18a2b24c45dd135"><div class="ttname"><a href="vmstats_8c.html#ad1790f542c4df3d4d18a2b24c45dd135">vmstats_active</a></div><div class="ttdeci">bool vmstats_active</div><div class="ttdef"><b>Definition</b> <a href="vmstats_8c_source.html#l00011">vmstats.c:11</a></div></div>
@@ -250,24 +261,24 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="vmstats_8h_a8e0f457e681988784d6623bd513acf93_icgraph.png" border="0" usemap="#avmstats_8h_a8e0f457e681988784d6623bd513acf93_icgraph" loading="lazy" alt=""/></div>
 <map name="avmstats_8h_a8e0f457e681988784d6623bd513acf93_icgraph" id="avmstats_8h_a8e0f457e681988784d6623bd513acf93_icgraph">
-<area shape="rect" title=" " alt="" coords="606,107,738,132"/>
+<area shape="rect" title="Increments the specified virtual memory statistic." alt="" coords="606,107,738,132"/>
 <area shape="rect" href="addrspace_8c.html#af892b2f2fa44c39bf7916e53833524d1" title=" " alt="" coords="469,5,558,31"/>
 <area shape="poly" title=" " alt="" coords="636,100,534,34,537,29,639,96"/>
 <area shape="rect" href="segment_8c.html#a3f88b71380e64ee6dad1595e8d6598ba" title="Dynamically loads a page from the executable into memory." alt="" coords="128,56,236,82"/>
 <area shape="poly" title=" " alt="" coords="590,108,557,103,382,86,237,75,237,69,382,80,558,98,591,103"/>
 <area shape="rect" href="pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606" title=" " alt="" coords="5,132,77,158"/>
 <area shape="poly" title=" " alt="" coords="590,124,380,130,125,141,77,144,77,139,125,136,379,124,590,118"/>
-<area shape="rect" href="swapfile_8c.html#aa520c47810cb62bb3c03cea1910fb919" title=" " alt="" coords="479,157,548,183"/>
+<area shape="rect" href="swapfile_8c.html#aa520c47810cb62bb3c03cea1910fb919" title="Read a page from the swapfile into a physical frame and free the slot." alt="" coords="479,157,548,183"/>
 <area shape="poly" title=" " alt="" coords="616,140,549,162,548,157,614,135"/>
-<area shape="rect" href="swapfile_8c.html#ae531f93235464d46afbe87567f07e94e" title=" " alt="" coords="475,207,552,232"/>
+<area shape="rect" href="swapfile_8c.html#ae531f93235464d46afbe87567f07e94e" title="Write a physical page to the swapfile and allocate a swap slot." alt="" coords="475,207,552,232"/>
 <area shape="poly" title=" " alt="" coords="641,144,559,198,541,208,538,204,556,193,638,139"/>
 <area shape="poly" title=" " alt="" coords="145,92,68,134,65,129,142,87"/>
 <area shape="rect" href="segment_8c.html#afcd3faf1422363142f9b94664629889d" title="Performs a swap&#45;in operation for a page marked as swapped out." alt="" coords="306,157,403,183"/>
 <area shape="poly" title=" " alt="" coords="463,173,403,173,403,168,463,168"/>
 <area shape="poly" title=" " alt="" coords="290,168,77,150,77,145,290,162"/>
-<area shape="rect" href="coremap_8c.html#ab4a6082ad90d259ad02afcaa75bc23b6" title=" " alt="" coords="288,207,421,232"/>
+<area shape="rect" href="coremap_8c.html#ab4a6082ad90d259ad02afcaa75bc23b6" title="Allocate a single page for a user address space, performing replacement if needed." alt="" coords="288,207,421,232"/>
 <area shape="poly" title=" " alt="" coords="459,222,421,222,421,217,459,217"/>
-<area shape="rect" href="coremap_8c.html#a1ba1ca143d2f3017b6807a8321a3f812" title=" " alt="" coords="125,208,240,234"/>
+<area shape="rect" href="coremap_8c.html#a1ba1ca143d2f3017b6807a8321a3f812" title="Public wrapper for user page allocation." alt="" coords="125,208,240,234"/>
 <area shape="poly" title=" " alt="" coords="272,223,240,223,240,218,272,217"/>
 <area shape="poly" title=" " alt="" coords="142,203,65,161,68,156,145,198"/>
 </map>
@@ -289,6 +300,8 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Initializes all virtual memory statistics and activates the vmstats module. </p>
 <p>Functions description</p>
 <p>VMSTATS_init: initializes statistics to 0. Invoked at bootstrap.</p>
 <p>VMSTATS_increment: increments by one the statistic specified.</p>
@@ -296,22 +309,23 @@ Here is the caller graph for this function:</div>
 <p>Constraints on statistics:</p><ul>
 <li>TLB faults (0) = TLB faults with free (1) + TLB faults with replacement (2)</li>
 <li>TLB faults (0) = TLB reloads (3) + Page faults (zeroed) (5) + Page faults (disk) (6)</li>
-<li>Page faults (disk) (6) = Page faults from ELF (7) + Page faults from swapfile (8) Statistics initialization and vmstats activation </li>
+<li>Page faults (disk) (6) = Page faults from ELF (7) + Page faults from swapfile (8) </li>
 </ul>
+<p>Sets all counters in vmstats_counts to zero and marks the module as active by setting vmstats_active to true. The entire operation is protected by the vmstats_lock spinlock to ensure mutual exclusion, as it performs writes to shared global data. This function is invoked during the bootstrap phase of the virtual memory manager. </p>
 
-<p class="definition">Definition at line <a class="el" href="vmstats_8c_source.html#l00039">39</a> of file <a class="el" href="vmstats_8c_source.html">vmstats.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   39</span>                    {</div>
-<div class="line"><span class="lineno">   40</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> i;</div>
-<div class="line"><span class="lineno">   41</span> </div>
-<div class="line"><span class="lineno">   42</span>    spinlock_acquire(&amp;<a class="code hl_variable" href="vmstats_8c.html#acada69d71f49d31b1767882902e3aedc">vmstats_lock</a>);</div>
-<div class="line"><span class="lineno">   43</span> </div>
-<div class="line"><span class="lineno">   44</span>    <span class="keywordflow">for</span>(i = 0; i &lt; <a class="code hl_define" href="#a01e87c0ed91acb14aa23cba26c10ff46">VMSTATS_NUM</a>; i++) {</div>
-<div class="line"><span class="lineno">   45</span>        <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[i] = 0;</div>
-<div class="line"><span class="lineno">   46</span>    }</div>
-<div class="line"><span class="lineno">   47</span>    <a class="code hl_variable" href="vmstats_8c.html#ad1790f542c4df3d4d18a2b24c45dd135">vmstats_active</a> = <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">   48</span> </div>
-<div class="line"><span class="lineno">   49</span>    spinlock_release(&amp;<a class="code hl_variable" href="vmstats_8c.html#acada69d71f49d31b1767882902e3aedc">vmstats_lock</a>);</div>
-<div class="line"><span class="lineno">   50</span>}</div>
+<p class="definition">Definition at line <a class="el" href="vmstats_8c_source.html#l00045">45</a> of file <a class="el" href="vmstats_8c_source.html">vmstats.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   45</span>                    {</div>
+<div class="line"><span class="lineno">   46</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> i;</div>
+<div class="line"><span class="lineno">   47</span> </div>
+<div class="line"><span class="lineno">   48</span>    spinlock_acquire(&amp;<a class="code hl_variable" href="vmstats_8c.html#acada69d71f49d31b1767882902e3aedc">vmstats_lock</a>);</div>
+<div class="line"><span class="lineno">   49</span> </div>
+<div class="line"><span class="lineno">   50</span>    <span class="keywordflow">for</span>(i = 0; i &lt; <a class="code hl_define" href="#a01e87c0ed91acb14aa23cba26c10ff46">VMSTATS_NUM</a>; i++) {</div>
+<div class="line"><span class="lineno">   51</span>        <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[i] = 0;</div>
+<div class="line"><span class="lineno">   52</span>    }</div>
+<div class="line"><span class="lineno">   53</span>    <a class="code hl_variable" href="vmstats_8c.html#ad1790f542c4df3d4d18a2b24c45dd135">vmstats_active</a> = <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">   54</span> </div>
+<div class="line"><span class="lineno">   55</span>    spinlock_release(&amp;<a class="code hl_variable" href="vmstats_8c.html#acada69d71f49d31b1767882902e3aedc">vmstats_lock</a>);</div>
+<div class="line"><span class="lineno">   56</span>}</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="vmstats_8c_source.html#l00011">vmstats_active</a>, <a class="el" href="vmstats_8c_source.html#l00014">vmstats_counts</a>, <a class="el" href="vmstats_8c_source.html#l00012">vmstats_lock</a>, and <a class="el" href="vmstats_8h_source.html#l00009">VMSTATS_NUM</a>.</p>
 <div class="dynheader">
@@ -319,7 +333,7 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="vmstats_8h_a9bb05bbf2c28bb450303866cef1af33d_icgraph.png" border="0" usemap="#avmstats_8h_a9bb05bbf2c28bb450303866cef1af33d_icgraph" loading="lazy" alt=""/></div>
 <map name="avmstats_8h_a9bb05bbf2c28bb450303866cef1af33d_icgraph" id="avmstats_8h_a9bb05bbf2c28bb450303866cef1af33d_icgraph">
-<area shape="rect" title=" " alt="" coords="154,5,246,31"/>
+<area shape="rect" title="Initializes all virtual memory statistics and activates the vmstats module." alt="" coords="154,5,246,31"/>
 <area shape="rect" href="pagevm_8c.html#afbe8484429bff9c5cc21ad43dfaf9b00" title=" " alt="" coords="5,5,106,31"/>
 <area shape="poly" title=" " alt="" coords="138,21,106,21,106,16,138,16"/>
 </map>
@@ -341,32 +355,34 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Prints all collected virtual memory statistics to the console. </p>
 <p>Shows all collected statistics, by printing them on the standard output. Provides warning messages if statistics constraints are not respected. Invoked at shutdown of virtual memory manager (on system shutdown) </p>
 
-<p class="definition">Definition at line <a class="el" href="vmstats_8c_source.html#l00073">73</a> of file <a class="el" href="vmstats_8c_source.html">vmstats.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   73</span>                    {</div>
-<div class="line"><span class="lineno">   74</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> i;</div>
-<div class="line"><span class="lineno">   75</span> </div>
-<div class="line"><span class="lineno">   76</span>    kprintf(<span class="stringliteral">&quot;--Virtual memory statistics--\n&quot;</span>);</div>
-<div class="line"><span class="lineno">   77</span>    <span class="keywordflow">for</span>(i = 0; i &lt; <a class="code hl_define" href="#a01e87c0ed91acb14aa23cba26c10ff46">VMSTATS_NUM</a>; i++) {</div>
-<div class="line"><span class="lineno">   78</span>        kprintf(<span class="stringliteral">&quot;%s: %d\n&quot;</span>, <a class="code hl_variable" href="vmstats_8c.html#aef7532fdbee470235df89909afce21ed">vmstats_names</a>[i], <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[i]);</div>
-<div class="line"><span class="lineno">   79</span>    }</div>
-<div class="line"><span class="lineno">   80</span> </div>
-<div class="line"><span class="lineno">   81</span>    <span class="keywordflow">if</span>(<a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba130067e1f3eeb18b192087bbd1249141">VMSTAT_TLB_MISS</a>] != (<a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba1c21a5838de70a88af2dd1f83141cd8d">VMSTAT_TLB_MISS_FREE</a>] + <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba3fff2b7b88293af20192f536fec3e7c7">VMSTAT_TLB_MISS_REPLACE</a>])) {</div>
-<div class="line"><span class="lineno">   82</span>        kprintf(<span class="stringliteral">&quot;Warning: sum of TLB faults with free (%d) and with replace (%d) not equal to number of TLB faults (%d)\n&quot;</span>,</div>
-<div class="line"><span class="lineno">   83</span>                    <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba1c21a5838de70a88af2dd1f83141cd8d">VMSTAT_TLB_MISS_FREE</a>], <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba3fff2b7b88293af20192f536fec3e7c7">VMSTAT_TLB_MISS_REPLACE</a>], <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba130067e1f3eeb18b192087bbd1249141">VMSTAT_TLB_MISS</a>]);</div>
-<div class="line"><span class="lineno">   84</span>    }</div>
-<div class="line"><span class="lineno">   85</span> </div>
-<div class="line"><span class="lineno">   86</span>    <span class="keywordflow">if</span>(<a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba130067e1f3eeb18b192087bbd1249141">VMSTAT_TLB_MISS</a>] != (<a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04bac49ca4b16d11ec8da00ffc7d38fe7414">VMSTAT_TLB_RELOAD</a>] + <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba61472ca2d368d00e5a905b199006eb1d">VMSTAT_PAGE_FAULT_ZERO</a>] + <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba2bf886bc4d3ed79fa9ea250b96fea28f">VMSTAT_PAGE_FAULT_DISK</a>])) {</div>
-<div class="line"><span class="lineno">   87</span>        kprintf(<span class="stringliteral">&quot;Warning: sum of TLB reloads (%d), zeroed-page faults (%d) and page faults from disk (%d) not equal to number of TLB faults (%d)\n&quot;</span>,</div>
-<div class="line"><span class="lineno">   88</span>                    <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04bac49ca4b16d11ec8da00ffc7d38fe7414">VMSTAT_TLB_RELOAD</a>], <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba61472ca2d368d00e5a905b199006eb1d">VMSTAT_PAGE_FAULT_ZERO</a>], <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba2bf886bc4d3ed79fa9ea250b96fea28f">VMSTAT_PAGE_FAULT_DISK</a>], <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba130067e1f3eeb18b192087bbd1249141">VMSTAT_TLB_MISS</a>]);</div>
-<div class="line"><span class="lineno">   89</span>    }</div>
-<div class="line"><span class="lineno">   90</span> </div>
-<div class="line"><span class="lineno">   91</span>    <span class="keywordflow">if</span>(<a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba2bf886bc4d3ed79fa9ea250b96fea28f">VMSTAT_PAGE_FAULT_DISK</a>] != (<a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba38bdadbbaa88115818eab0fb50180521">VMSTAT_PAGE_FAULT_ELF</a>] + <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba51a7fada1718c5007db6f7f85c146397">VMSTAT_PAGE_FAULT_SWAPFILE</a>])) {</div>
-<div class="line"><span class="lineno">   92</span>        kprintf(<span class="stringliteral">&quot;Warning: sum of page faults from ELF (%d) and from swapfile (%d) not equal to number of page faults from disk (%d)\n&quot;</span>,</div>
-<div class="line"><span class="lineno">   93</span>                    <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba38bdadbbaa88115818eab0fb50180521">VMSTAT_PAGE_FAULT_ELF</a>], <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba51a7fada1718c5007db6f7f85c146397">VMSTAT_PAGE_FAULT_SWAPFILE</a>], <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba2bf886bc4d3ed79fa9ea250b96fea28f">VMSTAT_PAGE_FAULT_DISK</a>]);</div>
-<div class="line"><span class="lineno">   94</span>    }</div>
-<div class="line"><span class="lineno">   95</span>}</div>
+<p class="definition">Definition at line <a class="el" href="vmstats_8c_source.html#l00087">87</a> of file <a class="el" href="vmstats_8c_source.html">vmstats.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   87</span>                    {</div>
+<div class="line"><span class="lineno">   88</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> i;</div>
+<div class="line"><span class="lineno">   89</span> </div>
+<div class="line"><span class="lineno">   90</span>    kprintf(<span class="stringliteral">&quot;--Virtual memory statistics--\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   91</span>    <span class="keywordflow">for</span>(i = 0; i &lt; <a class="code hl_define" href="#a01e87c0ed91acb14aa23cba26c10ff46">VMSTATS_NUM</a>; i++) {</div>
+<div class="line"><span class="lineno">   92</span>        kprintf(<span class="stringliteral">&quot;%s: %d\n&quot;</span>, <a class="code hl_variable" href="vmstats_8c.html#aef7532fdbee470235df89909afce21ed">vmstats_names</a>[i], <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[i]);</div>
+<div class="line"><span class="lineno">   93</span>    }</div>
+<div class="line"><span class="lineno">   94</span> </div>
+<div class="line"><span class="lineno">   95</span>    <span class="keywordflow">if</span>(<a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba130067e1f3eeb18b192087bbd1249141">VMSTAT_TLB_MISS</a>] != (<a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba1c21a5838de70a88af2dd1f83141cd8d">VMSTAT_TLB_MISS_FREE</a>] + <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba3fff2b7b88293af20192f536fec3e7c7">VMSTAT_TLB_MISS_REPLACE</a>])) {</div>
+<div class="line"><span class="lineno">   96</span>        kprintf(<span class="stringliteral">&quot;Warning: sum of TLB faults with free (%d) and with replace (%d) not equal to number of TLB faults (%d)\n&quot;</span>,</div>
+<div class="line"><span class="lineno">   97</span>                    <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba1c21a5838de70a88af2dd1f83141cd8d">VMSTAT_TLB_MISS_FREE</a>], <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba3fff2b7b88293af20192f536fec3e7c7">VMSTAT_TLB_MISS_REPLACE</a>], <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba130067e1f3eeb18b192087bbd1249141">VMSTAT_TLB_MISS</a>]);</div>
+<div class="line"><span class="lineno">   98</span>    }</div>
+<div class="line"><span class="lineno">   99</span> </div>
+<div class="line"><span class="lineno">  100</span>    <span class="keywordflow">if</span>(<a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba130067e1f3eeb18b192087bbd1249141">VMSTAT_TLB_MISS</a>] != (<a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04bac49ca4b16d11ec8da00ffc7d38fe7414">VMSTAT_TLB_RELOAD</a>] + <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba61472ca2d368d00e5a905b199006eb1d">VMSTAT_PAGE_FAULT_ZERO</a>] + <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba2bf886bc4d3ed79fa9ea250b96fea28f">VMSTAT_PAGE_FAULT_DISK</a>])) {</div>
+<div class="line"><span class="lineno">  101</span>        kprintf(<span class="stringliteral">&quot;Warning: sum of TLB reloads (%d), zeroed-page faults (%d) and page faults from disk (%d) not equal to number of TLB faults (%d)\n&quot;</span>,</div>
+<div class="line"><span class="lineno">  102</span>                    <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04bac49ca4b16d11ec8da00ffc7d38fe7414">VMSTAT_TLB_RELOAD</a>], <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba61472ca2d368d00e5a905b199006eb1d">VMSTAT_PAGE_FAULT_ZERO</a>], <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba2bf886bc4d3ed79fa9ea250b96fea28f">VMSTAT_PAGE_FAULT_DISK</a>], <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba130067e1f3eeb18b192087bbd1249141">VMSTAT_TLB_MISS</a>]);</div>
+<div class="line"><span class="lineno">  103</span>    }</div>
+<div class="line"><span class="lineno">  104</span> </div>
+<div class="line"><span class="lineno">  105</span>    <span class="keywordflow">if</span>(<a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba2bf886bc4d3ed79fa9ea250b96fea28f">VMSTAT_PAGE_FAULT_DISK</a>] != (<a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba38bdadbbaa88115818eab0fb50180521">VMSTAT_PAGE_FAULT_ELF</a>] + <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba51a7fada1718c5007db6f7f85c146397">VMSTAT_PAGE_FAULT_SWAPFILE</a>])) {</div>
+<div class="line"><span class="lineno">  106</span>        kprintf(<span class="stringliteral">&quot;Warning: sum of page faults from ELF (%d) and from swapfile (%d) not equal to number of page faults from disk (%d)\n&quot;</span>,</div>
+<div class="line"><span class="lineno">  107</span>                    <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba38bdadbbaa88115818eab0fb50180521">VMSTAT_PAGE_FAULT_ELF</a>], <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba51a7fada1718c5007db6f7f85c146397">VMSTAT_PAGE_FAULT_SWAPFILE</a>], <a class="code hl_variable" href="vmstats_8c.html#a33e25d7dfa27a1178dc812659ba96f80">vmstats_counts</a>[<a class="code hl_enumvalue" href="#a4ae83667009bdd3e42fefc57d703d04ba2bf886bc4d3ed79fa9ea250b96fea28f">VMSTAT_PAGE_FAULT_DISK</a>]);</div>
+<div class="line"><span class="lineno">  108</span>    }</div>
+<div class="line"><span class="lineno">  109</span>}</div>
 <div class="ttc" id="avmstats_8c_html_aef7532fdbee470235df89909afce21ed"><div class="ttname"><a href="vmstats_8c.html#aef7532fdbee470235df89909afce21ed">vmstats_names</a></div><div class="ttdeci">static const char * vmstats_names[VMSTATS_NUM]</div><div class="ttdef"><b>Definition</b> <a href="vmstats_8c_source.html#l00016">vmstats.c:16</a></div></div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="vmstats_8h_source.html#l00018">VMSTAT_PAGE_FAULT_DISK</a>, <a class="el" href="vmstats_8h_source.html#l00019">VMSTAT_PAGE_FAULT_ELF</a>, <a class="el" href="vmstats_8h_source.html#l00020">VMSTAT_PAGE_FAULT_SWAPFILE</a>, <a class="el" href="vmstats_8h_source.html#l00017">VMSTAT_PAGE_FAULT_ZERO</a>, <a class="el" href="vmstats_8h_source.html#l00012">VMSTAT_TLB_MISS</a>, <a class="el" href="vmstats_8h_source.html#l00013">VMSTAT_TLB_MISS_FREE</a>, <a class="el" href="vmstats_8h_source.html#l00014">VMSTAT_TLB_MISS_REPLACE</a>, <a class="el" href="vmstats_8h_source.html#l00016">VMSTAT_TLB_RELOAD</a>, <a class="el" href="vmstats_8c_source.html#l00014">vmstats_counts</a>, <a class="el" href="vmstats_8c_source.html#l00016">vmstats_names</a>, and <a class="el" href="vmstats_8h_source.html#l00009">VMSTATS_NUM</a>.</p>
@@ -375,7 +391,7 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="vmstats_8h_a83acb0dd8652cc0ec4271fadb756b780_icgraph.png" border="0" usemap="#avmstats_8h_a83acb0dd8652cc0ec4271fadb756b780_icgraph" loading="lazy" alt=""/></div>
 <map name="avmstats_8h_a83acb0dd8652cc0ec4271fadb756b780_icgraph" id="avmstats_8h_a83acb0dd8652cc0ec4271fadb756b780_icgraph">
-<area shape="rect" title=" " alt="" coords="156,5,262,31"/>
+<area shape="rect" title="Prints all collected virtual memory statistics to the console." alt="" coords="156,5,262,31"/>
 <area shape="rect" href="pagevm_8c.html#a8d9c4d55bb42a926fd280802ceaa1b7f" title=" " alt="" coords="5,5,108,31"/>
 <area shape="poly" title=" " alt="" coords="140,21,108,21,108,16,140,16"/>
 </map>

@@ -1,6 +1,6 @@
 <map id="free_page_user" name="free_page_user">
-<area shape="rect" id="Node000001" title=" " alt="" coords="721,5,831,31"/>
-<area shape="rect" id="Node000002" href="$coremap_8c.html#a7226d480a78f7082769976d90762bc1f" title=" " alt="" coords="563,5,673,31"/>
+<area shape="rect" id="Node000001" title="Free a single user page and update replacement bookkeeping." alt="" coords="721,5,831,31"/>
+<area shape="rect" id="Node000002" href="$coremap_8c.html#a7226d480a78f7082769976d90762bc1f" title="Public wrapper to free a user page." alt="" coords="563,5,673,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="705,21,673,21,673,16,705,16"/>
 <area shape="rect" id="Node000003" href="$pt_8c.html#ad880827e5a1957fa82992cd570137dde" title="Clears all resources associated with a page table." alt="" coords="397,5,515,31"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="547,21,515,21,515,16,547,16"/>

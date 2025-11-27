@@ -1,12 +1,12 @@
 <map id="alloc_kpages" name="alloc_kpages">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,56,103,82"/>
-<area shape="rect" id="Node000002" href="$coremap_8c.html#acfe23a6e1152767c3e5d47da8ab5e6ee" title=" " alt="" coords="151,31,301,56"/>
+<area shape="rect" id="Node000001" title="Kernel&#45;facing wrapper to allocate npages kernel pages." alt="" coords="5,56,103,82"/>
+<area shape="rect" id="Node000002" href="$coremap_8c.html#acfe23a6e1152767c3e5d47da8ab5e6ee" title="Allocate contiguous pages for kernel use." alt="" coords="151,31,301,56"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,59,135,54,135,60,103,64"/>
 <area shape="rect" id="Node000005" href="$pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6" title=" " alt="" coords="159,80,292,106"/>
 <area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="103,73,144,79,144,84,103,78"/>
-<area shape="rect" id="Node000003" href="$coremap_8c.html#ad531c642425af878e86e88ada8a9424b" title=" " alt="" coords="349,5,486,31"/>
+<area shape="rect" id="Node000003" href="$coremap_8c.html#ad531c642425af878e86e88ada8a9424b" title="Find and allocate a contiguous block of freed frames." alt="" coords="349,5,486,31"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="301,31,333,27,334,32,302,36"/>
-<area shape="rect" id="Node000004" href="$coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d" title=" " alt="" coords="534,31,665,56"/>
+<area shape="rect" id="Node000004" href="$coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d" title="Check whether the coremap has been initialized." alt="" coords="534,31,665,56"/>
 <area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="301,41,519,41,519,46,301,46"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="487,25,519,30,519,35,486,30"/>
 </map>

@@ -147,11 +147,17 @@ Enumerations</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:adeeb005a294cb295fc5d56886620f8ce" id="r_adeeb005a294cb295fc5d56886620f8ce"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adeeb005a294cb295fc5d56886620f8ce">coremap_init</a> (void)</td></tr>
+<tr class="memdesc:adeeb005a294cb295fc5d56886620f8ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the coremap and related replacement structures.  <br /></td></tr>
 <tr class="memitem:a4c9b180f120aeefe3382157e4dacb55f" id="r_a4c9b180f120aeefe3382157e4dacb55f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4c9b180f120aeefe3382157e4dacb55f">coremap_shutdown</a> (void)</td></tr>
+<tr class="memdesc:a4c9b180f120aeefe3382157e4dacb55f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shutdown the coremap and free allocated resources.  <br /></td></tr>
 <tr class="memitem:afc1a189c35c382a24cd5876d86c862c0" id="r_afc1a189c35c382a24cd5876d86c862c0"><td class="memItemLeft" align="right" valign="top">vaddr_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afc1a189c35c382a24cd5876d86c862c0">alloc_kpages</a> (unsigned npages)</td></tr>
+<tr class="memdesc:afc1a189c35c382a24cd5876d86c862c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Kernel-facing wrapper to allocate <span class="tt">npages</span> kernel pages.  <br /></td></tr>
 <tr class="memitem:aab791f4b91ed9ad7b7fb668e93d88c53" id="r_aab791f4b91ed9ad7b7fb668e93d88c53"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aab791f4b91ed9ad7b7fb668e93d88c53">free_kpages</a> (vaddr_t addr)</td></tr>
+<tr class="memdesc:aab791f4b91ed9ad7b7fb668e93d88c53"><td class="mdescLeft">&#160;</td><td class="mdescRight">Free kernel-space pages previously allocated with alloc_kpages.  <br /></td></tr>
 <tr class="memitem:a1ba1ca143d2f3017b6807a8321a3f812" id="r_a1ba1ca143d2f3017b6807a8321a3f812"><td class="memItemLeft" align="right" valign="top">paddr_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1ba1ca143d2f3017b6807a8321a3f812">alloc_user_page</a> (vaddr_t vaddr)</td></tr>
+<tr class="memdesc:a1ba1ca143d2f3017b6807a8321a3f812"><td class="mdescLeft">&#160;</td><td class="mdescRight">Public wrapper for user page allocation.  <br /></td></tr>
 <tr class="memitem:a7226d480a78f7082769976d90762bc1f" id="r_a7226d480a78f7082769976d90762bc1f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7226d480a78f7082769976d90762bc1f">free_user_page</a> (paddr_t paddr)</td></tr>
+<tr class="memdesc:a7226d480a78f7082769976d90762bc1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Public wrapper to free a user page.  <br /></td></tr>
 </table>
 <a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
 <a id="a205188aabc6460b0a120fdec4d0e7c1e" name="a205188aabc6460b0a120fdec4d0e7c1e"></a>
@@ -203,42 +209,51 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Allocates kernel-space pages. Calls <a class="el" href="coremap_8c.html#acfe23a6e1152767c3e5d47da8ab5e6ee">allocate_kernel_pages()</a> to allocate pages and then converts physical address to virtual address. </p>
 
-<p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00410">410</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  410</span>                                      {</div>
-<div class="line"><span class="lineno">  411</span>    paddr_t physical_address;</div>
-<div class="line"><span class="lineno">  412</span> </div>
-<div class="line"><span class="lineno">  413</span>    <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">  414</span><span class="comment">       Assert we are in a context where sleeping is safe, i.e.:</span></div>
-<div class="line"><span class="lineno">  415</span><span class="comment">       It asserts that the current CPU is not holding any spinlocks, ensuring that it&#39;s safe to enter a potentially blocking state.</span></div>
-<div class="line"><span class="lineno">  416</span><span class="comment">       It asserts that the current thread is not running within an interrupt handler, ensuring that the context is appropriate for sleeping.</span></div>
-<div class="line"><span class="lineno">  417</span><span class="comment">    */</span></div>
-<div class="line"><span class="lineno">  418</span>    <a class="code hl_function" href="pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6">pagevm_can_sleep</a>(); </div>
-<div class="line"><span class="lineno">  419</span> </div>
-<div class="line"><span class="lineno">  420</span>    physical_address = <a class="code hl_function" href="coremap_8c.html#acfe23a6e1152767c3e5d47da8ab5e6ee">allocate_kernel_pages</a>(npages);</div>
-<div class="line"><span class="lineno">  421</span>    <span class="keywordflow">if</span> (physical_address == 0) {</div>
-<div class="line"><span class="lineno">  422</span>        <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  423</span>    }</div>
-<div class="line"><span class="lineno">  424</span>    <span class="keywordflow">return</span> PADDR_TO_KVADDR(physical_address); <span class="comment">/* Convert physical address to kernel virtual address */</span></div>
-<div class="line"><span class="lineno">  425</span>}</div>
-<div class="ttc" id="acoremap_8c_html_acfe23a6e1152767c3e5d47da8ab5e6ee"><div class="ttname"><a href="coremap_8c.html#acfe23a6e1152767c3e5d47da8ab5e6ee">allocate_kernel_pages</a></div><div class="ttdeci">static paddr_t allocate_kernel_pages(unsigned long npages)</div><div class="ttdef"><b>Definition</b> <a href="coremap_8c_source.html#l00110">coremap.c:110</a></div></div>
+<p>Kernel-facing wrapper to allocate <span class="tt">npages</span> kernel pages. </p>
+<p>Ensures the caller is in a context where sleeping is allowed (pagevm_can_sleep), calls the internal allocator to obtain physical pages and converts the returned physical address to a kernel virtual address (KSEG0).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">npages</td><td>Number of contiguous pages requested. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Kernel virtual address of the first page on success, 0 on failure. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00469">469</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  469</span>                                      {</div>
+<div class="line"><span class="lineno">  470</span>    paddr_t physical_address;</div>
+<div class="line"><span class="lineno">  471</span> </div>
+<div class="line"><span class="lineno">  472</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  473</span><span class="comment">       Assert we are in a context where sleeping is safe, i.e.:</span></div>
+<div class="line"><span class="lineno">  474</span><span class="comment">       It asserts that the current CPU is not holding any spinlocks, ensuring that it&#39;s safe to enter a potentially blocking state.</span></div>
+<div class="line"><span class="lineno">  475</span><span class="comment">       It asserts that the current thread is not running within an interrupt handler, ensuring that the context is appropriate for sleeping.</span></div>
+<div class="line"><span class="lineno">  476</span><span class="comment">    */</span></div>
+<div class="line"><span class="lineno">  477</span>    <a class="code hl_function" href="pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6">pagevm_can_sleep</a>(); </div>
+<div class="line"><span class="lineno">  478</span> </div>
+<div class="line"><span class="lineno">  479</span>    physical_address = <a class="code hl_function" href="coremap_8c.html#acfe23a6e1152767c3e5d47da8ab5e6ee">allocate_kernel_pages</a>(npages);</div>
+<div class="line"><span class="lineno">  480</span>    <span class="keywordflow">if</span> (physical_address == 0) {</div>
+<div class="line"><span class="lineno">  481</span>        <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  482</span>    }</div>
+<div class="line"><span class="lineno">  483</span>    <span class="keywordflow">return</span> PADDR_TO_KVADDR(physical_address); <span class="comment">/* Convert physical address to kernel virtual address */</span></div>
+<div class="line"><span class="lineno">  484</span>}</div>
+<div class="ttc" id="acoremap_8c_html_acfe23a6e1152767c3e5d47da8ab5e6ee"><div class="ttname"><a href="coremap_8c.html#acfe23a6e1152767c3e5d47da8ab5e6ee">allocate_kernel_pages</a></div><div class="ttdeci">static paddr_t allocate_kernel_pages(unsigned long npages)</div><div class="ttdoc">Allocate contiguous pages for kernel use.</div><div class="ttdef"><b>Definition</b> <a href="coremap_8c_source.html#l00133">coremap.c:133</a></div></div>
 <div class="ttc" id="apagevm_8c_html_a1e8ce456e04cfc2ced5fea191a3425d6"><div class="ttname"><a href="pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6">pagevm_can_sleep</a></div><div class="ttdeci">void pagevm_can_sleep(void)</div><div class="ttdef"><b>Definition</b> <a href="pagevm_8c_source.html#l00031">pagevm.c:31</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="coremap_8c_source.html#l00110">allocate_kernel_pages()</a>, and <a class="el" href="pagevm_8c_source.html#l00031">pagevm_can_sleep()</a>.</p>
+<p class="reference">References <a class="el" href="coremap_8c_source.html#l00133">allocate_kernel_pages()</a>, and <a class="el" href="pagevm_8c_source.html#l00031">pagevm_can_sleep()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="coremap_8h_afc1a189c35c382a24cd5876d86c862c0_cgraph.png" border="0" usemap="#acoremap_8h_afc1a189c35c382a24cd5876d86c862c0_cgraph" loading="lazy" alt=""/></div>
 <map name="acoremap_8h_afc1a189c35c382a24cd5876d86c862c0_cgraph" id="acoremap_8h_afc1a189c35c382a24cd5876d86c862c0_cgraph">
-<area shape="rect" title=" " alt="" coords="5,56,103,82"/>
-<area shape="rect" href="coremap_8c.html#acfe23a6e1152767c3e5d47da8ab5e6ee" title=" " alt="" coords="151,31,301,56"/>
+<area shape="rect" title="Kernel&#45;facing wrapper to allocate npages kernel pages." alt="" coords="5,56,103,82"/>
+<area shape="rect" href="coremap_8c.html#acfe23a6e1152767c3e5d47da8ab5e6ee" title="Allocate contiguous pages for kernel use." alt="" coords="151,31,301,56"/>
 <area shape="poly" title=" " alt="" coords="103,59,135,54,135,60,103,64"/>
 <area shape="rect" href="pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6" title=" " alt="" coords="159,80,292,106"/>
 <area shape="poly" title=" " alt="" coords="103,73,144,79,144,84,103,78"/>
-<area shape="rect" href="coremap_8c.html#ad531c642425af878e86e88ada8a9424b" title=" " alt="" coords="349,5,486,31"/>
+<area shape="rect" href="coremap_8c.html#ad531c642425af878e86e88ada8a9424b" title="Find and allocate a contiguous block of freed frames." alt="" coords="349,5,486,31"/>
 <area shape="poly" title=" " alt="" coords="301,31,333,27,334,32,302,36"/>
-<area shape="rect" href="coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d" title=" " alt="" coords="534,31,665,56"/>
+<area shape="rect" href="coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d" title="Check whether the coremap has been initialized." alt="" coords="534,31,665,56"/>
 <area shape="poly" title=" " alt="" coords="301,41,519,41,519,46,301,46"/>
 <area shape="poly" title=" " alt="" coords="487,25,519,30,519,35,486,30"/>
 </map>
@@ -248,48 +263,50 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="coremap_8h_afc1a189c35c382a24cd5876d86c862c0_icgraph.png" border="0" usemap="#acoremap_8h_afc1a189c35c382a24cd5876d86c862c0_icgraph" loading="lazy" alt=""/></div>
 <map name="acoremap_8h_afc1a189c35c382a24cd5876d86c862c0_icgraph" id="acoremap_8h_afc1a189c35c382a24cd5876d86c862c0_icgraph">
-<area shape="rect" title=" " alt="" coords="1194,180,1291,206"/>
-<area shape="rect" href="kmalloc_8c.html#ab2a485320eaba5f766c95b7cfc2a399a" title=" " alt="" coords="1027,180,1146,206"/>
-<area shape="poly" title=" " alt="" coords="1178,196,1146,196,1146,190,1178,190"/>
-<area shape="rect" href="kmalloc_8c.html#a5bd7d7d81a0fccf80ceaf466acfdf0b2" title=" " alt="" coords="717,180,839,206"/>
-<area shape="poly" title=" " alt="" coords="1186,213,1146,221,1074,229,1017,231,960,229,887,221,826,209,827,204,888,216,960,223,1017,226,1073,224,1146,216,1185,208"/>
-<area shape="rect" href="kmalloc_8c.html#abcadc9c338f26c6c02616608dc6d81d3" title=" " alt="" coords="603,155,669,180"/>
-<area shape="poly" title=" " alt="" coords="1185,178,1146,170,1007,159,871,157,753,162,670,167,669,162,753,156,871,152,1008,154,1146,165,1186,173"/>
-<area shape="rect" href="kmalloc_8c.html#ae91e5db1b1599b0a7815444c95db7270" title=" " alt="" coords="887,180,979,206"/>
-<area shape="poly" title=" " alt="" coords="1011,196,979,196,979,190,1011,190"/>
-<area shape="poly" title=" " alt="" coords="872,196,840,196,840,190,872,190"/>
-<area shape="poly" title=" " alt="" coords="701,182,669,176,670,171,702,177"/>
-<area shape="rect" href="addrspace_8c.html#ab7c229f21204bb1b44ab76a0713ff01f" title=" " alt="" coords="143,5,221,31"/>
-<area shape="poly" title=" " alt="" coords="612,145,585,118,553,94,511,72,466,55,374,33,288,22,221,20,222,15,289,17,375,27,468,50,513,67,556,89,589,114,616,141"/>
-<area shape="rect" href="coremap_8c.html#adeeb005a294cb295fc5d56886620f8ce" title=" " alt="" coords="459,255,555,280"/>
-<area shape="poly" title=" " alt="" coords="615,194,588,220,556,246,538,257,536,252,553,241,584,216,611,190"/>
-<area shape="rect" href="pt_8c.html#a5cdf67adcc4642bdbe46b80109fdcfe3" title="Creates and initializes a new page table for a segment." alt="" coords="469,104,545,130"/>
-<area shape="poly" title=" " alt="" coords="587,151,541,133,543,128,589,146"/>
-<area shape="rect" href="segment_8c.html#a76d35656fe7ae7594426849cb1d9228d" title="Creates a new segment." alt="" coords="307,203,392,228"/>
-<area shape="poly" title=" " alt="" coords="587,176,460,195,393,209,392,204,459,190,587,171"/>
-<area shape="rect" href="swapfile_8c.html#aecac407d799dab293cab398185a74f35" title=" " alt="" coords="469,205,545,231"/>
-<area shape="poly" title=" " alt="" coords="589,189,543,207,541,202,587,184"/>
-<area shape="rect" href="addrspace_8c.html#abb34eec3d9a85e6f6c877654863ff4e6" title=" " alt="" coords="5,55,76,80"/>
-<area shape="poly" title=" " alt="" coords="129,39,77,58,75,53,127,34"/>
-<area shape="rect" href="pagevm_8c.html#afbe8484429bff9c5cc21ad43dfaf9b00" title=" " alt="" coords="300,253,400,279"/>
-<area shape="poly" title=" " alt="" coords="444,270,400,269,400,264,444,264"/>
-<area shape="rect" href="pt_8c.html#a95e182dfab466748d771b838c1ee916b" title="Creates a copy of an existing page table." alt="" coords="316,153,383,179"/>
-<area shape="poly" title=" " alt="" coords="456,136,385,158,383,153,454,130"/>
-<area shape="rect" href="segment_8c.html#af937af1fcc98521e39ae52004c676f44" title="Defines a stack segment and allocates its page table." alt="" coords="288,104,411,130"/>
-<area shape="poly" title=" " alt="" coords="454,120,412,120,412,114,454,114"/>
-<area shape="rect" href="segment_8c.html#aa77a15ca58c255c01474d54a8c1a6738" title="Allocates and initializes the page table for a segment." alt="" coords="304,55,396,80"/>
-<area shape="poly" title=" " alt="" coords="454,103,392,83,394,78,456,98"/>
-<area shape="rect" href="addrspace_8c.html#a471c1d9932aee8b4c2a5143acd6cd2e7" title=" " alt="" coords="124,177,240,203"/>
-<area shape="poly" title=" " alt="" coords="301,138,289,143,212,179,209,174,287,138,299,133"/>
-<area shape="rect" href="segment_8c.html#a0839619eeb1ad182b7ad8fa857807c7b" title="Performs a deep copy of a segment into a destination segment." alt="" coords="143,104,220,130"/>
-<area shape="poly" title=" " alt="" coords="273,120,221,120,221,114,273,114"/>
-<area shape="poly" title=" " alt="" coords="127,101,75,82,77,77,129,96"/>
-<area shape="poly" title=" " alt="" coords="290,88,222,108,220,103,288,83"/>
-<area shape="rect" href="addrspace_8c.html#adfafc791395b81f6b800c9c5d3009d0f" title=" " alt="" coords="124,55,240,80"/>
-<area shape="poly" title=" " alt="" coords="288,70,240,70,240,65,288,65"/>
-<area shape="poly" title=" " alt="" coords="292,209,240,202,241,196,292,204"/>
-<area shape="poly" title=" " alt="" coords="296,198,287,194,237,162,198,132,201,128,240,158,289,189,298,194"/>
-<area shape="poly" title=" " alt="" coords="455,237,395,255,393,250,453,232"/>
+<area shape="rect" title="Kernel&#45;facing wrapper to allocate npages kernel pages." alt="" coords="1197,229,1294,255"/>
+<area shape="rect" href="kmalloc_8c.html#ab2a485320eaba5f766c95b7cfc2a399a" title=" " alt="" coords="1030,229,1149,255"/>
+<area shape="poly" title=" " alt="" coords="1181,245,1149,245,1149,240,1181,240"/>
+<area shape="rect" href="kmalloc_8c.html#a5bd7d7d81a0fccf80ceaf466acfdf0b2" title=" " alt="" coords="720,229,842,255"/>
+<area shape="poly" title=" " alt="" coords="1189,262,1149,270,1077,278,1020,281,963,278,890,270,829,258,830,253,891,265,963,273,1020,275,1076,273,1149,265,1188,257"/>
+<area shape="rect" href="kmalloc_8c.html#abcadc9c338f26c6c02616608dc6d81d3" title=" " alt="" coords="606,204,672,230"/>
+<area shape="poly" title=" " alt="" coords="1188,227,1149,219,1010,208,874,207,756,211,673,217,672,211,756,206,874,201,1011,203,1149,214,1189,222"/>
+<area shape="rect" href="kmalloc_8c.html#ae91e5db1b1599b0a7815444c95db7270" title=" " alt="" coords="890,229,982,255"/>
+<area shape="poly" title=" " alt="" coords="1014,245,982,245,982,240,1014,240"/>
+<area shape="poly" title=" " alt="" coords="875,245,843,245,843,240,875,240"/>
+<area shape="poly" title=" " alt="" coords="704,231,672,225,673,220,705,226"/>
+<area shape="rect" href="addrspace_8c.html#ab7c229f21204bb1b44ab76a0713ff01f" title=" " alt="" coords="471,204,549,230"/>
+<area shape="poly" title=" " alt="" coords="590,220,550,220,550,214,590,214"/>
+<area shape="rect" href="coremap_8c.html#adeeb005a294cb295fc5d56886620f8ce" title="Initialize the coremap and related replacement structures." alt="" coords="462,303,558,328"/>
+<area shape="poly" title=" " alt="" coords="617,243,590,269,559,294,541,305,539,300,556,289,587,265,613,239"/>
+<area shape="rect" href="pt_8c.html#a5cdf67adcc4642bdbe46b80109fdcfe3" title="Creates and initializes a new page table for a segment." alt="" coords="472,79,548,104"/>
+<area shape="poly" title=" " alt="" coords="612,195,523,107,527,103,615,191"/>
+<area shape="rect" href="segment_8c.html#a76d35656fe7ae7594426849cb1d9228d" title="Creates a new segment." alt="" coords="310,153,395,179"/>
+<area shape="poly" title=" " alt="" coords="590,203,557,194,471,180,395,172,396,166,472,174,558,189,591,198"/>
+<area shape="rect" href="swapfile_8c.html#aecac407d799dab293cab398185a74f35" title="Initialize the swap subsystem." alt="" coords="472,253,548,279"/>
+<area shape="poly" title=" " alt="" coords="592,237,546,255,545,250,590,233"/>
+<area shape="rect" href="addrspace_8c.html#abb34eec3d9a85e6f6c877654863ff4e6" title=" " alt="" coords="5,129,76,155"/>
+<area shape="poly" title=" " alt="" coords="455,224,388,226,304,224,212,214,123,194,86,177,57,158,60,153,89,173,125,189,213,209,304,219,388,221,455,218"/>
+<area shape="rect" href="pagevm_8c.html#afbe8484429bff9c5cc21ad43dfaf9b00" title=" " alt="" coords="302,279,403,304"/>
+<area shape="poly" title=" " alt="" coords="447,309,403,302,404,297,447,303"/>
+<area shape="rect" href="pt_8c.html#a95e182dfab466748d771b838c1ee916b" title="Creates a copy of an existing page table." alt="" coords="319,104,386,130"/>
+<area shape="poly" title=" " alt="" coords="458,103,387,114,386,109,457,97"/>
+<area shape="rect" href="segment_8c.html#af937af1fcc98521e39ae52004c676f44" title="Defines a stack segment and allocates its page table." alt="" coords="291,55,414,80"/>
+<area shape="poly" title=" " alt="" coords="457,86,414,80,415,74,458,81"/>
+<area shape="rect" href="segment_8c.html#aa77a15ca58c255c01474d54a8c1a6738" title="Allocates and initializes the page table for a segment." alt="" coords="306,5,399,31"/>
+<area shape="poly" title=" " alt="" coords="470,73,413,45,388,34,390,29,415,40,472,68"/>
+<area shape="rect" href="addrspace_8c.html#a471c1d9932aee8b4c2a5143acd6cd2e7" title=" " alt="" coords="125,104,242,130"/>
+<area shape="poly" title=" " alt="" coords="292,88,231,106,229,101,291,83"/>
+<area shape="rect" href="segment_8c.html#a0839619eeb1ad182b7ad8fa857807c7b" title="Performs a deep copy of a segment into a destination segment." alt="" coords="145,55,222,80"/>
+<area shape="poly" title=" " alt="" coords="275,70,222,70,222,65,275,65"/>
+<area shape="poly" title=" " alt="" coords="134,89,125,94,63,131,60,126,122,89,132,85"/>
+<area shape="poly" title=" " alt="" coords="292,38,223,59,222,54,291,33"/>
+<area shape="rect" href="addrspace_8c.html#adfafc791395b81f6b800c9c5d3009d0f" title=" " alt="" coords="125,5,242,31"/>
+<area shape="poly" title=" " alt="" coords="291,21,242,21,242,16,291,16"/>
+<area shape="poly" title=" " alt="" coords="295,152,229,133,231,128,296,147"/>
+<area shape="poly" title=" " alt="" coords="296,148,289,144,274,131,265,118,256,106,241,94,221,83,224,78,245,89,260,103,269,115,278,128,293,140,299,144"/>
+<area shape="rect" href="addrspace_8c.html#aa04e6aab1d6f6f2f6d2d1a3a841c0ea8" title=" " alt="" coords="124,153,243,179"/>
+<area shape="poly" title=" " alt="" coords="294,169,243,169,243,164,294,164"/>
+<area shape="poly" title=" " alt="" coords="457,277,404,286,403,281,456,272"/>
 </map>
 </div>
 
@@ -309,50 +326,61 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Wrapper for user page allocation </p>
 
-<p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00441">441</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  441</span>                                       {</div>
-<div class="line"><span class="lineno">  442</span>    paddr_t paddr;</div>
-<div class="line"><span class="lineno">  443</span> </div>
-<div class="line"><span class="lineno">  444</span>    <span class="comment">/*</span></div>
-<div class="line"><span class="lineno">  445</span><span class="comment">       Assert we are in a context where sleeping is safe, i.e.:</span></div>
-<div class="line"><span class="lineno">  446</span><span class="comment">       It asserts that the current CPU is not holding any spinlocks, ensuring that it&#39;s safe to enter a potentially blocking state.</span></div>
-<div class="line"><span class="lineno">  447</span><span class="comment">       It asserts that the current thread is not running within an interrupt handler, ensuring that the context is appropriate for sleeping.</span></div>
-<div class="line"><span class="lineno">  448</span><span class="comment">    */</span></div>
-<div class="line"><span class="lineno">  449</span>    <a class="code hl_function" href="pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6">pagevm_can_sleep</a>(); </div>
-<div class="line"><span class="lineno">  450</span> </div>
-<div class="line"><span class="lineno">  451</span>    paddr = <a class="code hl_function" href="coremap_8c.html#ab4a6082ad90d259ad02afcaa75bc23b6">allocate_user_page</a>(vaddr);</div>
-<div class="line"><span class="lineno">  452</span>    <span class="keywordflow">return</span> paddr;</div>
-<div class="line"><span class="lineno">  453</span>}</div>
-<div class="ttc" id="acoremap_8c_html_ab4a6082ad90d259ad02afcaa75bc23b6"><div class="ttname"><a href="coremap_8c.html#ab4a6082ad90d259ad02afcaa75bc23b6">allocate_user_page</a></div><div class="ttdeci">static paddr_t allocate_user_page(vaddr_t associated_vaddr)</div><div class="ttdef"><b>Definition</b> <a href="coremap_8c_source.html#l00168">coremap.c:168</a></div></div>
+<p>Public wrapper for user page allocation. </p>
+<p>Ensures it is safe to sleep, then calls the internal allocator to obtain a physical frame for the provided user virtual address.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">vaddr</td><td>Page-aligned user virtual address to associate with the new page. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Physical address of the allocated frame on success, 0 on failure. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00513">513</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  513</span>                                       {</div>
+<div class="line"><span class="lineno">  514</span>    paddr_t paddr;</div>
+<div class="line"><span class="lineno">  515</span> </div>
+<div class="line"><span class="lineno">  516</span>    <span class="comment">/*</span></div>
+<div class="line"><span class="lineno">  517</span><span class="comment">       Assert we are in a context where sleeping is safe, i.e.:</span></div>
+<div class="line"><span class="lineno">  518</span><span class="comment">       It asserts that the current CPU is not holding any spinlocks, ensuring that it&#39;s safe to enter a potentially blocking state.</span></div>
+<div class="line"><span class="lineno">  519</span><span class="comment">       It asserts that the current thread is not running within an interrupt handler, ensuring that the context is appropriate for sleeping.</span></div>
+<div class="line"><span class="lineno">  520</span><span class="comment">    */</span></div>
+<div class="line"><span class="lineno">  521</span>    <a class="code hl_function" href="pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6">pagevm_can_sleep</a>(); </div>
+<div class="line"><span class="lineno">  522</span> </div>
+<div class="line"><span class="lineno">  523</span>    paddr = <a class="code hl_function" href="coremap_8c.html#ab4a6082ad90d259ad02afcaa75bc23b6">allocate_user_page</a>(vaddr);</div>
+<div class="line"><span class="lineno">  524</span>    <span class="keywordflow">return</span> paddr;</div>
+<div class="line"><span class="lineno">  525</span>}</div>
+<div class="ttc" id="acoremap_8c_html_ab4a6082ad90d259ad02afcaa75bc23b6"><div class="ttname"><a href="coremap_8c.html#ab4a6082ad90d259ad02afcaa75bc23b6">allocate_user_page</a></div><div class="ttdeci">static paddr_t allocate_user_page(vaddr_t associated_vaddr)</div><div class="ttdoc">Allocate a single page for a user address space, performing replacement if needed.</div><div class="ttdef"><b>Definition</b> <a href="coremap_8c_source.html#l00206">coremap.c:206</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="coremap_8c_source.html#l00168">allocate_user_page()</a>, and <a class="el" href="pagevm_8c_source.html#l00031">pagevm_can_sleep()</a>.</p>
+<p class="reference">References <a class="el" href="coremap_8c_source.html#l00206">allocate_user_page()</a>, and <a class="el" href="pagevm_8c_source.html#l00031">pagevm_can_sleep()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="coremap_8h_a1ba1ca143d2f3017b6807a8321a3f812_cgraph.png" border="0" usemap="#acoremap_8h_a1ba1ca143d2f3017b6807a8321a3f812_cgraph" loading="lazy" alt=""/></div>
 <map name="acoremap_8h_a1ba1ca143d2f3017b6807a8321a3f812_cgraph" id="acoremap_8h_a1ba1ca143d2f3017b6807a8321a3f812_cgraph">
-<area shape="rect" title=" " alt="" coords="5,107,121,132"/>
-<area shape="rect" href="coremap_8c.html#ab4a6082ad90d259ad02afcaa75bc23b6" title=" " alt="" coords="169,81,302,107"/>
-<area shape="poly" title=" " alt="" coords="121,108,153,104,153,109,122,114"/>
-<area shape="rect" href="pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6" title=" " alt="" coords="169,131,302,156"/>
-<area shape="poly" title=" " alt="" coords="122,125,153,129,153,135,121,130"/>
-<area shape="rect" href="coremap_8c.html#ad531c642425af878e86e88ada8a9424b" title=" " alt="" coords="350,5,487,31"/>
-<area shape="poly" title=" " alt="" coords="268,78,371,35,373,40,270,83"/>
-<area shape="rect" href="coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d" title=" " alt="" coords="536,31,667,56"/>
-<area shape="poly" title=" " alt="" coords="302,82,520,52,521,57,303,88"/>
-<area shape="rect" href="segment_8c.html#af1d394fbb006295e18d7d083357930ba" title="Marks a page of a segment as swapped out." alt="" coords="366,107,471,132"/>
-<area shape="poly" title=" " alt="" coords="303,101,351,108,350,113,302,106"/>
-<area shape="rect" href="swapfile_8c.html#ae531f93235464d46afbe87567f07e94e" title=" " alt="" coords="380,156,457,182"/>
-<area shape="poly" title=" " alt="" coords="277,105,303,116,351,142,367,149,365,154,349,147,301,121,275,110"/>
-<area shape="poly" title=" " alt="" coords="488,25,521,30,520,35,487,30"/>
-<area shape="rect" href="pt_8c.html#a60f5b79597e9d72e53b4b48b19128c8b" title="Marks a page in the page table as swapped out." alt="" coords="554,107,649,132"/>
-<area shape="poly" title=" " alt="" coords="472,117,538,117,538,122,472,122"/>
-<area shape="rect" href="pt_8c.html#a2737376ccdeaaf8b57b69fb5e4186cd5" title="Computes the page table index corresponding to a given virtual address." alt="" coords="716,107,847,132"/>
-<area shape="poly" title=" " alt="" coords="649,117,700,117,700,122,649,122"/>
-<area shape="rect" href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93" title=" " alt="" coords="535,156,668,182"/>
-<area shape="poly" title=" " alt="" coords="458,166,520,166,520,172,458,172"/>
+<area shape="rect" title="Public wrapper for user page allocation." alt="" coords="5,132,121,158"/>
+<area shape="rect" href="coremap_8c.html#ab4a6082ad90d259ad02afcaa75bc23b6" title="Allocate a single page for a user address space, performing replacement if needed." alt="" coords="169,107,302,132"/>
+<area shape="poly" title=" " alt="" coords="121,134,153,129,153,134,122,139"/>
+<area shape="rect" href="pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6" title=" " alt="" coords="169,156,302,182"/>
+<area shape="poly" title=" " alt="" coords="122,150,153,155,153,160,121,156"/>
+<area shape="rect" href="coremap_8c.html#ad531c642425af878e86e88ada8a9424b" title="Find and allocate a contiguous block of freed frames." alt="" coords="364,5,502,31"/>
+<area shape="poly" title=" " alt="" coords="255,104,297,77,349,48,378,35,380,40,351,53,300,81,258,108"/>
+<area shape="rect" href="coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d" title="Check whether the coremap has been initialized." alt="" coords="565,31,696,56"/>
+<area shape="poly" title=" " alt="" coords="294,103,349,92,549,54,550,60,351,97,295,109"/>
+<area shape="rect" href="addrspace_8c.html#a1988d756155145715ef9cc3f535a335d" title=" " alt="" coords="350,107,516,132"/>
+<area shape="poly" title=" " alt="" coords="302,117,334,117,334,122,302,122"/>
+<area shape="rect" href="segment_8c.html#af1d394fbb006295e18d7d083357930ba" title="Marks a page of a segment as swapped out." alt="" coords="380,156,486,182"/>
+<area shape="poly" title=" " alt="" coords="291,130,366,149,364,155,289,136"/>
+<area shape="rect" href="swapfile_8c.html#ae531f93235464d46afbe87567f07e94e" title="Write a physical page to the swapfile and allocate a swap slot." alt="" coords="394,205,472,231"/>
+<area shape="poly" title=" " alt="" coords="283,130,304,141,319,155,328,168,337,180,351,192,380,205,378,210,349,196,333,184,324,171,315,158,300,146,280,135"/>
+<area shape="poly" title=" " alt="" coords="502,24,550,31,550,36,502,30"/>
+<area shape="rect" href="pt_8c.html#a60f5b79597e9d72e53b4b48b19128c8b" title="Marks a page in the page table as swapped out." alt="" coords="583,156,678,182"/>
+<area shape="poly" title=" " alt="" coords="486,166,567,166,567,172,486,172"/>
+<area shape="rect" href="pt_8c.html#a2737376ccdeaaf8b57b69fb5e4186cd5" title="Computes the page table index corresponding to a given virtual address." alt="" coords="745,156,876,182"/>
+<area shape="poly" title=" " alt="" coords="678,166,729,166,729,172,678,172"/>
+<area shape="rect" href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93" title="Increments the specified virtual memory statistic." alt="" coords="564,205,697,231"/>
+<area shape="poly" title=" " alt="" coords="472,216,549,216,549,221,472,221"/>
 </map>
 </div>
 <div class="dynheader">
@@ -360,7 +388,7 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="coremap_8h_a1ba1ca143d2f3017b6807a8321a3f812_icgraph.png" border="0" usemap="#acoremap_8h_a1ba1ca143d2f3017b6807a8321a3f812_icgraph" loading="lazy" alt=""/></div>
 <map name="acoremap_8h_a1ba1ca143d2f3017b6807a8321a3f812_icgraph" id="acoremap_8h_a1ba1ca143d2f3017b6807a8321a3f812_icgraph">
-<area shape="rect" title=" " alt="" coords="125,5,240,31"/>
+<area shape="rect" title="Public wrapper for user page allocation." alt="" coords="125,5,240,31"/>
 <area shape="rect" href="pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606" title=" " alt="" coords="5,5,77,31"/>
 <area shape="poly" title=" " alt="" coords="109,21,77,21,77,16,109,16"/>
 </map>
@@ -382,41 +410,44 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Initializes the coremap structure and sets up memory management. Allocates memory for coremap entries and initializes each entry. It's called at the bootstrap (by <a class="el" href="pagevm_8c.html">pagevm.c</a>) </p>
 
-<p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00360">360</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  360</span>                        {</div>
-<div class="line"><span class="lineno">  361</span>    <span class="keywordtype">int</span> i;</div>
-<div class="line"><span class="lineno">  362</span> </div>
-<div class="line"><span class="lineno">  363</span>    <span class="comment">/* Calculate the total number of RAM frames based on system RAM size */</span></div>
-<div class="line"><span class="lineno">  364</span>    <a class="code hl_variable" href="coremap_8c.html#a556223aa7b75aeb339cc5b76b25c8c1f">total_ram_frames</a> = ((int)ram_getsize()) / PAGE_SIZE;</div>
-<div class="line"><span class="lineno">  365</span> </div>
-<div class="line"><span class="lineno">  366</span>    <span class="comment">/* Allocate memory for coremap entries */</span></div>
-<div class="line"><span class="lineno">  367</span>    <a class="code hl_variable" href="coremap_8c.html#a422120f34a0c28bd06c916cd6e555517">coremap</a> = <a class="code hl_function" href="kmalloc_8c.html#abcadc9c338f26c6c02616608dc6d81d3">kmalloc</a>(<span class="keyword">sizeof</span>(<span class="keyword">struct</span> <a class="code hl_struct" href="structcoremap__entry.html">coremap_entry</a>) * <a class="code hl_variable" href="coremap_8c.html#a556223aa7b75aeb339cc5b76b25c8c1f">total_ram_frames</a>);</div>
-<div class="line"><span class="lineno">  368</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="coremap_8c.html#a422120f34a0c28bd06c916cd6e555517">coremap</a> == NULL) {</div>
-<div class="line"><span class="lineno">  369</span>        panic(<span class="stringliteral">&quot;Failed to allocate memory for coremap&quot;</span>);</div>
-<div class="line"><span class="lineno">  370</span>    }</div>
-<div class="line"><span class="lineno">  371</span> </div>
-<div class="line"><span class="lineno">  372</span>    <span class="comment">/* Initialize each coremap entry */</span></div>
-<div class="line"><span class="lineno">  373</span>    <span class="keywordflow">for</span> (i = 0; i &lt; <a class="code hl_variable" href="coremap_8c.html#a556223aa7b75aeb339cc5b76b25c8c1f">total_ram_frames</a>; i++) {</div>
-<div class="line"><span class="lineno">  374</span>        <a class="code hl_variable" href="coremap_8c.html#a422120f34a0c28bd06c916cd6e555517">coremap</a>[i].entry_type = <a class="code hl_enumvalue" href="#a205188aabc6460b0a120fdec4d0e7c1eae008da3921c36ec2402237324e95250e">COREMAP_UNTRACKED</a>; <span class="comment">/* Entry type as untracked initially */</span></div>
-<div class="line"><span class="lineno">  375</span>        <a class="code hl_variable" href="coremap_8c.html#a422120f34a0c28bd06c916cd6e555517">coremap</a>[i].virtual_address = 0;</div>
-<div class="line"><span class="lineno">  376</span>        <a class="code hl_variable" href="coremap_8c.html#a422120f34a0c28bd06c916cd6e555517">coremap</a>[i].address_space = NULL;</div>
-<div class="line"><span class="lineno">  377</span>        <a class="code hl_variable" href="coremap_8c.html#a422120f34a0c28bd06c916cd6e555517">coremap</a>[i].allocation_size = 0;</div>
-<div class="line"><span class="lineno">  378</span>        <a class="code hl_variable" href="coremap_8c.html#a422120f34a0c28bd06c916cd6e555517">coremap</a>[i].next_allocated = <a class="code hl_variable" href="coremap_8c.html#aec53af7ee2aae45ee3dfeb74c9ff9055">invalid_reference</a>;</div>
-<div class="line"><span class="lineno">  379</span>        <a class="code hl_variable" href="coremap_8c.html#a422120f34a0c28bd06c916cd6e555517">coremap</a>[i].previous_allocated = <a class="code hl_variable" href="coremap_8c.html#aec53af7ee2aae45ee3dfeb74c9ff9055">invalid_reference</a>;</div>
-<div class="line"><span class="lineno">  380</span>    }</div>
-<div class="line"><span class="lineno">  381</span> </div>
-<div class="line"><span class="lineno">  382</span>    <span class="comment">/* Initialize linked list variables */</span></div>
-<div class="line"><span class="lineno">  383</span>    <a class="code hl_variable" href="coremap_8c.html#aec53af7ee2aae45ee3dfeb74c9ff9055">invalid_reference</a> = <a class="code hl_variable" href="coremap_8c.html#a556223aa7b75aeb339cc5b76b25c8c1f">total_ram_frames</a>;</div>
-<div class="line"><span class="lineno">  384</span>    <a class="code hl_variable" href="coremap_8c.html#afb9f7ee9e1e29fd71a54f1cb477e0d2f">last_allocated_page</a> = <a class="code hl_variable" href="coremap_8c.html#aec53af7ee2aae45ee3dfeb74c9ff9055">invalid_reference</a>;</div>
-<div class="line"><span class="lineno">  385</span>    <a class="code hl_variable" href="coremap_8c.html#a73ca3ebcdd59494775d578aba557ec63">current_victim_page</a> = <a class="code hl_variable" href="coremap_8c.html#aec53af7ee2aae45ee3dfeb74c9ff9055">invalid_reference</a>;</div>
-<div class="line"><span class="lineno">  386</span> </div>
-<div class="line"><span class="lineno">  387</span>    <span class="comment">/* Set coremap as initialized */</span></div>
-<div class="line"><span class="lineno">  388</span>    spinlock_acquire(&amp;<a class="code hl_variable" href="coremap_8c.html#ad5a6be9a6536724ef337b2aa4ace7584">coremap_lock</a>);</div>
-<div class="line"><span class="lineno">  389</span>    <a class="code hl_variable" href="coremap_8c.html#aa50d8d4b7201d6938f56ed16627470be">is_coremap_initialized</a> = <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">  390</span>    spinlock_release(&amp;<a class="code hl_variable" href="coremap_8c.html#ad5a6be9a6536724ef337b2aa4ace7584">coremap_lock</a>);</div>
-<div class="line"><span class="lineno">  391</span>}</div>
+<p>Initialize the coremap and related replacement structures. </p>
+<p>Allocates internal memory for the coremap array based on the amount of physical RAM, initializes each entry as untracked, and sets up the replacement list sentinels (invalid_reference, last_allocated_page, current_victim_page). Marks the coremap as active.</p>
+<p>This function is intended to be called at bootstrap (e.g. from pagevm). </p>
+
+<p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00409">409</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  409</span>                        {</div>
+<div class="line"><span class="lineno">  410</span>    <span class="keywordtype">int</span> i;</div>
+<div class="line"><span class="lineno">  411</span> </div>
+<div class="line"><span class="lineno">  412</span>    <span class="comment">/* Calculate the total number of RAM frames based on system RAM size */</span></div>
+<div class="line"><span class="lineno">  413</span>    <a class="code hl_variable" href="coremap_8c.html#a556223aa7b75aeb339cc5b76b25c8c1f">total_ram_frames</a> = ((int)ram_getsize()) / PAGE_SIZE;</div>
+<div class="line"><span class="lineno">  414</span> </div>
+<div class="line"><span class="lineno">  415</span>    <span class="comment">/* Allocate memory for coremap entries */</span></div>
+<div class="line"><span class="lineno">  416</span>    <a class="code hl_variable" href="coremap_8c.html#a422120f34a0c28bd06c916cd6e555517">coremap</a> = <a class="code hl_function" href="kmalloc_8c.html#abcadc9c338f26c6c02616608dc6d81d3">kmalloc</a>(<span class="keyword">sizeof</span>(<span class="keyword">struct</span> <a class="code hl_struct" href="structcoremap__entry.html">coremap_entry</a>) * <a class="code hl_variable" href="coremap_8c.html#a556223aa7b75aeb339cc5b76b25c8c1f">total_ram_frames</a>);</div>
+<div class="line"><span class="lineno">  417</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="coremap_8c.html#a422120f34a0c28bd06c916cd6e555517">coremap</a> == NULL) {</div>
+<div class="line"><span class="lineno">  418</span>        panic(<span class="stringliteral">&quot;Failed to allocate memory for coremap&quot;</span>);</div>
+<div class="line"><span class="lineno">  419</span>    }</div>
+<div class="line"><span class="lineno">  420</span> </div>
+<div class="line"><span class="lineno">  421</span>    <span class="comment">/* Initialize each coremap entry */</span></div>
+<div class="line"><span class="lineno">  422</span>    <span class="keywordflow">for</span> (i = 0; i &lt; <a class="code hl_variable" href="coremap_8c.html#a556223aa7b75aeb339cc5b76b25c8c1f">total_ram_frames</a>; i++) {</div>
+<div class="line"><span class="lineno">  423</span>        <a class="code hl_variable" href="coremap_8c.html#a422120f34a0c28bd06c916cd6e555517">coremap</a>[i].entry_type = <a class="code hl_enumvalue" href="#a205188aabc6460b0a120fdec4d0e7c1eae008da3921c36ec2402237324e95250e">COREMAP_UNTRACKED</a>; <span class="comment">/* Entry type as untracked initially */</span></div>
+<div class="line"><span class="lineno">  424</span>        <a class="code hl_variable" href="coremap_8c.html#a422120f34a0c28bd06c916cd6e555517">coremap</a>[i].virtual_address = 0;</div>
+<div class="line"><span class="lineno">  425</span>        <a class="code hl_variable" href="coremap_8c.html#a422120f34a0c28bd06c916cd6e555517">coremap</a>[i].address_space = NULL;</div>
+<div class="line"><span class="lineno">  426</span>        <a class="code hl_variable" href="coremap_8c.html#a422120f34a0c28bd06c916cd6e555517">coremap</a>[i].allocation_size = 0;</div>
+<div class="line"><span class="lineno">  427</span>        <a class="code hl_variable" href="coremap_8c.html#a422120f34a0c28bd06c916cd6e555517">coremap</a>[i].next_allocated = <a class="code hl_variable" href="coremap_8c.html#aec53af7ee2aae45ee3dfeb74c9ff9055">invalid_reference</a>;</div>
+<div class="line"><span class="lineno">  428</span>        <a class="code hl_variable" href="coremap_8c.html#a422120f34a0c28bd06c916cd6e555517">coremap</a>[i].previous_allocated = <a class="code hl_variable" href="coremap_8c.html#aec53af7ee2aae45ee3dfeb74c9ff9055">invalid_reference</a>;</div>
+<div class="line"><span class="lineno">  429</span>    }</div>
+<div class="line"><span class="lineno">  430</span> </div>
+<div class="line"><span class="lineno">  431</span>    <span class="comment">/* Initialize linked list variables */</span></div>
+<div class="line"><span class="lineno">  432</span>    <a class="code hl_variable" href="coremap_8c.html#aec53af7ee2aae45ee3dfeb74c9ff9055">invalid_reference</a> = <a class="code hl_variable" href="coremap_8c.html#a556223aa7b75aeb339cc5b76b25c8c1f">total_ram_frames</a>;</div>
+<div class="line"><span class="lineno">  433</span>    <a class="code hl_variable" href="coremap_8c.html#afb9f7ee9e1e29fd71a54f1cb477e0d2f">last_allocated_page</a> = <a class="code hl_variable" href="coremap_8c.html#aec53af7ee2aae45ee3dfeb74c9ff9055">invalid_reference</a>;</div>
+<div class="line"><span class="lineno">  434</span>    <a class="code hl_variable" href="coremap_8c.html#a73ca3ebcdd59494775d578aba557ec63">current_victim_page</a> = <a class="code hl_variable" href="coremap_8c.html#aec53af7ee2aae45ee3dfeb74c9ff9055">invalid_reference</a>;</div>
+<div class="line"><span class="lineno">  435</span> </div>
+<div class="line"><span class="lineno">  436</span>    <span class="comment">/* Set coremap as initialized */</span></div>
+<div class="line"><span class="lineno">  437</span>    spinlock_acquire(&amp;<a class="code hl_variable" href="coremap_8c.html#ad5a6be9a6536724ef337b2aa4ace7584">coremap_lock</a>);</div>
+<div class="line"><span class="lineno">  438</span>    <a class="code hl_variable" href="coremap_8c.html#aa50d8d4b7201d6938f56ed16627470be">is_coremap_initialized</a> = <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  439</span>    spinlock_release(&amp;<a class="code hl_variable" href="coremap_8c.html#ad5a6be9a6536724ef337b2aa4ace7584">coremap_lock</a>);</div>
+<div class="line"><span class="lineno">  440</span>}</div>
 <div class="ttc" id="acoremap_8c_html_a422120f34a0c28bd06c916cd6e555517"><div class="ttname"><a href="coremap_8c.html#a422120f34a0c28bd06c916cd6e555517">coremap</a></div><div class="ttdeci">static struct coremap_entry * coremap</div><div class="ttdef"><b>Definition</b> <a href="coremap_8c_source.html#l00030">coremap.c:30</a></div></div>
 <div class="ttc" id="acoremap_8c_html_a556223aa7b75aeb339cc5b76b25c8c1f"><div class="ttname"><a href="coremap_8c.html#a556223aa7b75aeb339cc5b76b25c8c1f">total_ram_frames</a></div><div class="ttdeci">static int total_ram_frames</div><div class="ttdef"><b>Definition</b> <a href="coremap_8c_source.html#l00031">coremap.c:31</a></div></div>
 <div class="ttc" id="acoremap_8c_html_a73ca3ebcdd59494775d578aba557ec63"><div class="ttname"><a href="coremap_8c.html#a73ca3ebcdd59494775d578aba557ec63">current_victim_page</a></div><div class="ttdeci">static unsigned long current_victim_page</div><div class="ttdef"><b>Definition</b> <a href="coremap_8c_source.html#l00037">coremap.c:37</a></div></div>
@@ -433,26 +464,26 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="coremap_8h_adeeb005a294cb295fc5d56886620f8ce_cgraph.png" border="0" usemap="#acoremap_8h_adeeb005a294cb295fc5d56886620f8ce_cgraph" loading="lazy" alt=""/></div>
 <map name="acoremap_8h_adeeb005a294cb295fc5d56886620f8ce_cgraph" id="acoremap_8h_adeeb005a294cb295fc5d56886620f8ce_cgraph">
-<area shape="rect" title=" " alt="" coords="5,81,101,107"/>
+<area shape="rect" title="Initialize the coremap and related replacement structures." alt="" coords="5,81,101,107"/>
 <area shape="rect" href="kmalloc_8c.html#abcadc9c338f26c6c02616608dc6d81d3" title=" " alt="" coords="149,81,215,107"/>
 <area shape="poly" title=" " alt="" coords="101,92,133,92,133,97,101,97"/>
-<area shape="rect" href="coremap_8c.html#afc1a189c35c382a24cd5876d86c862c0" title=" " alt="" coords="743,56,840,82"/>
+<area shape="rect" href="coremap_8c.html#afc1a189c35c382a24cd5876d86c862c0" title="Kernel&#45;facing wrapper to allocate npages kernel pages." alt="" coords="743,56,840,82"/>
 <area shape="poly" title=" " alt="" coords="215,85,299,69,417,53,555,44,626,43,695,48,728,52,727,57,695,53,626,49,555,49,418,59,300,75,216,90"/>
 <area shape="rect" href="kmalloc_8c.html#a5bd7d7d81a0fccf80ceaf466acfdf0b2" title=" " alt="" coords="263,132,385,158"/>
 <area shape="poly" title=" " alt="" coords="216,103,273,124,271,129,215,108"/>
-<area shape="rect" href="coremap_8c.html#acfe23a6e1152767c3e5d47da8ab5e6ee" title=" " alt="" coords="888,7,1039,32"/>
+<area shape="rect" href="coremap_8c.html#acfe23a6e1152767c3e5d47da8ab5e6ee" title="Allocate contiguous pages for kernel use." alt="" coords="888,7,1039,32"/>
 <area shape="poly" title=" " alt="" coords="838,53,901,35,902,40,840,58"/>
 <area shape="rect" href="pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6" title=" " alt="" coords="897,56,1030,82"/>
 <area shape="poly" title=" " alt="" coords="841,66,882,66,882,72,841,72"/>
-<area shape="rect" href="coremap_8c.html#ad531c642425af878e86e88ada8a9424b" title=" " alt="" coords="1087,5,1224,31"/>
+<area shape="rect" href="coremap_8c.html#ad531c642425af878e86e88ada8a9424b" title="Find and allocate a contiguous block of freed frames." alt="" coords="1087,5,1224,31"/>
 <area shape="poly" title=" " alt="" coords="1039,16,1071,16,1071,21,1039,22"/>
-<area shape="rect" href="coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d" title=" " alt="" coords="1272,81,1402,107"/>
+<area shape="rect" href="coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d" title="Check whether the coremap has been initialized." alt="" coords="1272,81,1402,107"/>
 <area shape="poly" title=" " alt="" coords="1032,30,1257,76,1256,81,1031,36"/>
 <area shape="poly" title=" " alt="" coords="1189,29,1292,73,1290,77,1187,34"/>
 <area shape="poly" title=" " alt="" coords="346,129,386,109,433,92,511,76,591,67,728,64,728,69,591,73,512,81,434,97,388,114,349,134"/>
 <area shape="rect" href="kmalloc_8c.html#ae91e5db1b1599b0a7815444c95db7270" title=" " alt="" coords="435,107,526,132"/>
 <area shape="poly" title=" " alt="" coords="385,132,419,127,420,132,386,138"/>
-<area shape="rect" href="coremap_8c.html#aab791f4b91ed9ad7b7fb668e93d88c53" title=" " alt="" coords="746,157,838,183"/>
+<area shape="rect" href="coremap_8c.html#aab791f4b91ed9ad7b7fb668e93d88c53" title="Free kernel&#45;space pages previously allocated with alloc_kpages." alt="" coords="746,157,838,183"/>
 <area shape="poly" title=" " alt="" coords="386,145,730,164,730,170,386,151"/>
 <area shape="rect" href="kmalloc_8c.html#ae768721a45264143f1e26593f8d892e2" title=" " alt="" coords="442,208,519,234"/>
 <area shape="poly" title=" " alt="" coords="354,156,440,199,438,203,351,161"/>
@@ -463,7 +494,7 @@ Here is the call graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="677,104,735,84,737,89,678,109"/>
 <area shape="poly" title=" " alt="" coords="678,130,737,150,735,155,677,135"/>
 <area shape="poly" title=" " alt="" coords="838,158,888,149,1087,120,1256,100,1257,105,1087,126,889,154,839,163"/>
-<area shape="rect" href="coremap_8c.html#aba4a1060ed4793459b5e886f938c16ff" title=" " alt="" coords="1113,157,1198,183"/>
+<area shape="rect" href="coremap_8c.html#aba4a1060ed4793459b5e886f938c16ff" title="Free a contiguous block of physical pages." alt="" coords="1113,157,1198,183"/>
 <area shape="poly" title=" " alt="" coords="838,168,1097,168,1097,173,838,173"/>
 <area shape="poly" title=" " alt="" coords="1187,154,1290,111,1292,116,1189,159"/>
 </map>
@@ -473,7 +504,7 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="coremap_8h_adeeb005a294cb295fc5d56886620f8ce_icgraph.png" border="0" usemap="#acoremap_8h_adeeb005a294cb295fc5d56886620f8ce_icgraph" loading="lazy" alt=""/></div>
 <map name="acoremap_8h_adeeb005a294cb295fc5d56886620f8ce_icgraph" id="acoremap_8h_adeeb005a294cb295fc5d56886620f8ce_icgraph">
-<area shape="rect" title=" " alt="" coords="154,5,249,31"/>
+<area shape="rect" title="Initialize the coremap and related replacement structures." alt="" coords="154,5,249,31"/>
 <area shape="rect" href="pagevm_8c.html#afbe8484429bff9c5cc21ad43dfaf9b00" title=" " alt="" coords="5,5,106,31"/>
 <area shape="poly" title=" " alt="" coords="138,21,106,21,106,16,138,16"/>
 </map>
@@ -495,17 +526,19 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Shuts down coremap and frees allocated resources. </p>
 
-<p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00396">396</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  396</span>                            {</div>
-<div class="line"><span class="lineno">  397</span>    spinlock_acquire(&amp;<a class="code hl_variable" href="coremap_8c.html#ad5a6be9a6536724ef337b2aa4ace7584">coremap_lock</a>);</div>
-<div class="line"><span class="lineno">  398</span>    <a class="code hl_variable" href="coremap_8c.html#aa50d8d4b7201d6938f56ed16627470be">is_coremap_initialized</a> = 0;</div>
-<div class="line"><span class="lineno">  399</span>    spinlock_release(&amp;<a class="code hl_variable" href="coremap_8c.html#ad5a6be9a6536724ef337b2aa4ace7584">coremap_lock</a>);</div>
-<div class="line"><span class="lineno">  400</span> </div>
-<div class="line"><span class="lineno">  401</span>    <span class="comment">/* Free the handler (i.e. the array coremap)*/</span></div>
-<div class="line"><span class="lineno">  402</span>    <a class="code hl_function" href="kmalloc_8c.html#a069f85a5001d71bc44d8be6532a4e432">kfree</a>(<a class="code hl_variable" href="coremap_8c.html#a422120f34a0c28bd06c916cd6e555517">coremap</a>);</div>
-<div class="line"><span class="lineno">  403</span>}</div>
+<p>Shutdown the coremap and free allocated resources. </p>
+<p>Marks the coremap as inactive and releases the memory allocated for the coremap array. Callers must ensure there are no concurrent coremap operations in progress when invoking this function. </p>
+
+<p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00449">449</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  449</span>                            {</div>
+<div class="line"><span class="lineno">  450</span>    spinlock_acquire(&amp;<a class="code hl_variable" href="coremap_8c.html#ad5a6be9a6536724ef337b2aa4ace7584">coremap_lock</a>);</div>
+<div class="line"><span class="lineno">  451</span>    <a class="code hl_variable" href="coremap_8c.html#aa50d8d4b7201d6938f56ed16627470be">is_coremap_initialized</a> = 0;</div>
+<div class="line"><span class="lineno">  452</span>    spinlock_release(&amp;<a class="code hl_variable" href="coremap_8c.html#ad5a6be9a6536724ef337b2aa4ace7584">coremap_lock</a>);</div>
+<div class="line"><span class="lineno">  453</span> </div>
+<div class="line"><span class="lineno">  454</span>    <span class="comment">/* Free the handler (i.e. the array coremap)*/</span></div>
+<div class="line"><span class="lineno">  455</span>    <a class="code hl_function" href="kmalloc_8c.html#a069f85a5001d71bc44d8be6532a4e432">kfree</a>(<a class="code hl_variable" href="coremap_8c.html#a422120f34a0c28bd06c916cd6e555517">coremap</a>);</div>
+<div class="line"><span class="lineno">  456</span>}</div>
 <div class="ttc" id="akmalloc_8c_html_a069f85a5001d71bc44d8be6532a4e432"><div class="ttname"><a href="kmalloc_8c.html#a069f85a5001d71bc44d8be6532a4e432">kfree</a></div><div class="ttdeci">void kfree(void *ptr)</div><div class="ttdef"><b>Definition</b> <a href="kmalloc_8c_source.html#l01212">kmalloc.c:1212</a></div></div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="coremap_8c_source.html#l00030">coremap</a>, <a class="el" href="coremap_8c_source.html#l00025">coremap_lock</a>, <a class="el" href="coremap_8c_source.html#l00032">is_coremap_initialized</a>, and <a class="el" href="kmalloc_8c_source.html#l01212">kfree()</a>.</p>
@@ -514,16 +547,16 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="coremap_8h_a4c9b180f120aeefe3382157e4dacb55f_cgraph.png" border="0" usemap="#acoremap_8h_a4c9b180f120aeefe3382157e4dacb55f_cgraph" loading="lazy" alt=""/></div>
 <map name="acoremap_8h_a4c9b180f120aeefe3382157e4dacb55f_cgraph" id="acoremap_8h_a4c9b180f120aeefe3382157e4dacb55f_cgraph">
-<area shape="rect" title=" " alt="" coords="5,56,140,82"/>
+<area shape="rect" title="Shutdown the coremap and free allocated resources." alt="" coords="5,56,140,82"/>
 <area shape="rect" href="kmalloc_8c.html#a069f85a5001d71bc44d8be6532a4e432" title=" " alt="" coords="188,56,238,82"/>
 <area shape="poly" title=" " alt="" coords="140,66,172,66,172,72,140,72"/>
-<area shape="rect" href="coremap_8c.html#aab791f4b91ed9ad7b7fb668e93d88c53" title=" " alt="" coords="442,31,534,56"/>
+<area shape="rect" href="coremap_8c.html#aab791f4b91ed9ad7b7fb668e93d88c53" title="Free kernel&#45;space pages previously allocated with alloc_kpages." alt="" coords="442,31,534,56"/>
 <area shape="poly" title=" " alt="" coords="238,64,426,46,427,52,239,69"/>
 <area shape="rect" href="kmalloc_8c.html#a576ebe37723aab3ede43f5adf883d0e5" title=" " alt="" coords="286,81,392,107"/>
 <area shape="poly" title=" " alt="" coords="239,71,272,78,271,83,238,76"/>
-<area shape="rect" href="coremap_8c.html#aba4a1060ed4793459b5e886f938c16ff" title=" " alt="" coords="584,5,669,31"/>
+<area shape="rect" href="coremap_8c.html#aba4a1060ed4793459b5e886f938c16ff" title="Free a contiguous block of physical pages." alt="" coords="584,5,669,31"/>
 <area shape="poly" title=" " alt="" coords="534,32,568,26,569,31,535,38"/>
-<area shape="rect" href="coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d" title=" " alt="" coords="717,31,847,56"/>
+<area shape="rect" href="coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d" title="Check whether the coremap has been initialized." alt="" coords="717,31,847,56"/>
 <area shape="poly" title=" " alt="" coords="534,41,701,41,701,46,534,46"/>
 <area shape="poly" title=" " alt="" coords="670,22,702,28,701,33,669,28"/>
 <area shape="poly" title=" " alt="" coords="378,78,433,59,435,64,380,83"/>
@@ -540,7 +573,7 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="coremap_8h_a4c9b180f120aeefe3382157e4dacb55f_icgraph.png" border="0" usemap="#acoremap_8h_a4c9b180f120aeefe3382157e4dacb55f_icgraph" loading="lazy" alt=""/></div>
 <map name="acoremap_8h_a4c9b180f120aeefe3382157e4dacb55f_icgraph" id="acoremap_8h_a4c9b180f120aeefe3382157e4dacb55f_icgraph">
-<area shape="rect" title=" " alt="" coords="156,5,290,31"/>
+<area shape="rect" title="Shutdown the coremap and free allocated resources." alt="" coords="156,5,290,31"/>
 <area shape="rect" href="pagevm_8c.html#a8d9c4d55bb42a926fd280802ceaa1b7f" title=" " alt="" coords="5,5,108,31"/>
 <area shape="poly" title=" " alt="" coords="140,21,108,21,108,16,140,16"/>
 </map>
@@ -562,30 +595,38 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Frees a range of memory pages allocated to the kernel. Calls <a class="el" href="coremap_8c.html#aba4a1060ed4793459b5e886f938c16ff">free_pages()</a> to free the pages and update coremap. </p>
 
-<p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00431">431</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  431</span>                               {</div>
-<div class="line"><span class="lineno">  432</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d">is_coremap_active</a>()) {</div>
-<div class="line"><span class="lineno">  433</span>        paddr_t physical_address = addr - MIPS_KSEG0; <span class="comment">// MIPS_KSEG0 is the base address of the direct-mapped segment in the architecture.</span></div>
-<div class="line"><span class="lineno">  434</span>        <span class="keywordtype">long</span> first_page = physical_address / PAGE_SIZE;</div>
-<div class="line"><span class="lineno">  435</span>        KASSERT(<a class="code hl_variable" href="coremap_8c.html#a556223aa7b75aeb339cc5b76b25c8c1f">total_ram_frames</a> &gt; first_page);</div>
-<div class="line"><span class="lineno">  436</span>        <a class="code hl_function" href="coremap_8c.html#aba4a1060ed4793459b5e886f938c16ff">free_pages</a>(physical_address, <a class="code hl_variable" href="coremap_8c.html#a422120f34a0c28bd06c916cd6e555517">coremap</a>[first_page].allocation_size);</div>
-<div class="line"><span class="lineno">  437</span>    }</div>
-<div class="line"><span class="lineno">  438</span>}</div>
-<div class="ttc" id="acoremap_8c_html_a94f8e95382191465a828ebde7efe8d2d"><div class="ttname"><a href="coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d">is_coremap_active</a></div><div class="ttdeci">static bool is_coremap_active()</div><div class="ttdef"><b>Definition</b> <a href="coremap_8c_source.html#l00043">coremap.c:43</a></div></div>
-<div class="ttc" id="acoremap_8c_html_aba4a1060ed4793459b5e886f938c16ff"><div class="ttname"><a href="coremap_8c.html#aba4a1060ed4793459b5e886f938c16ff">free_pages</a></div><div class="ttdeci">static int free_pages(paddr_t address, unsigned long npages)</div><div class="ttdef"><b>Definition</b> <a href="coremap_8c_source.html#l00141">coremap.c:141</a></div></div>
+<p>Free kernel-space pages previously allocated with alloc_kpages. </p>
+<p>Converts the provided KSEG0 virtual address to a physical address and frees the block using the internal free_pages helper. Assumes the address points to the first page of a block previously allocated by the coremap.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">addr</td><td>Kernel virtual address of the block to free. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00495">495</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  495</span>                               {</div>
+<div class="line"><span class="lineno">  496</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d">is_coremap_active</a>()) {</div>
+<div class="line"><span class="lineno">  497</span>        paddr_t physical_address = addr - MIPS_KSEG0; <span class="comment">// MIPS_KSEG0 is the base address of the direct-mapped segment in the architecture.</span></div>
+<div class="line"><span class="lineno">  498</span>        <span class="keywordtype">long</span> first_page = physical_address / PAGE_SIZE;</div>
+<div class="line"><span class="lineno">  499</span>        KASSERT(<a class="code hl_variable" href="coremap_8c.html#a556223aa7b75aeb339cc5b76b25c8c1f">total_ram_frames</a> &gt; first_page);</div>
+<div class="line"><span class="lineno">  500</span>        <a class="code hl_function" href="coremap_8c.html#aba4a1060ed4793459b5e886f938c16ff">free_pages</a>(physical_address, <a class="code hl_variable" href="coremap_8c.html#a422120f34a0c28bd06c916cd6e555517">coremap</a>[first_page].allocation_size);</div>
+<div class="line"><span class="lineno">  501</span>    }</div>
+<div class="line"><span class="lineno">  502</span>}</div>
+<div class="ttc" id="acoremap_8c_html_a94f8e95382191465a828ebde7efe8d2d"><div class="ttname"><a href="coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d">is_coremap_active</a></div><div class="ttdeci">static bool is_coremap_active()</div><div class="ttdoc">Check whether the coremap has been initialized.</div><div class="ttdef"><b>Definition</b> <a href="coremap_8c_source.html#l00047">coremap.c:47</a></div></div>
+<div class="ttc" id="acoremap_8c_html_aba4a1060ed4793459b5e886f938c16ff"><div class="ttname"><a href="coremap_8c.html#aba4a1060ed4793459b5e886f938c16ff">free_pages</a></div><div class="ttdeci">static int free_pages(paddr_t address, unsigned long npages)</div><div class="ttdoc">Free a contiguous block of physical pages.</div><div class="ttdef"><b>Definition</b> <a href="coremap_8c_source.html#l00171">coremap.c:171</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="coremap_8h_source.html#l00031">coremap_entry::allocation_size</a>, <a class="el" href="coremap_8c_source.html#l00030">coremap</a>, <a class="el" href="coremap_8c_source.html#l00141">free_pages()</a>, <a class="el" href="coremap_8c_source.html#l00043">is_coremap_active()</a>, and <a class="el" href="coremap_8c_source.html#l00031">total_ram_frames</a>.</p>
+<p class="reference">References <a class="el" href="coremap_8h_source.html#l00031">coremap_entry::allocation_size</a>, <a class="el" href="coremap_8c_source.html#l00030">coremap</a>, <a class="el" href="coremap_8c_source.html#l00171">free_pages()</a>, <a class="el" href="coremap_8c_source.html#l00047">is_coremap_active()</a>, and <a class="el" href="coremap_8c_source.html#l00031">total_ram_frames</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="coremap_8h_aab791f4b91ed9ad7b7fb668e93d88c53_cgraph.png" border="0" usemap="#acoremap_8h_aab791f4b91ed9ad7b7fb668e93d88c53_cgraph" loading="lazy" alt=""/></div>
 <map name="acoremap_8h_aab791f4b91ed9ad7b7fb668e93d88c53_cgraph" id="acoremap_8h_aab791f4b91ed9ad7b7fb668e93d88c53_cgraph">
-<area shape="rect" title=" " alt="" coords="5,31,98,56"/>
-<area shape="rect" href="coremap_8c.html#aba4a1060ed4793459b5e886f938c16ff" title=" " alt="" coords="146,5,231,31"/>
+<area shape="rect" title="Free kernel&#45;space pages previously allocated with alloc_kpages." alt="" coords="5,31,98,56"/>
+<area shape="rect" href="coremap_8c.html#aba4a1060ed4793459b5e886f938c16ff" title="Free a contiguous block of physical pages." alt="" coords="146,5,231,31"/>
 <area shape="poly" title=" " alt="" coords="98,32,130,26,131,31,99,38"/>
-<area shape="rect" href="coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d" title=" " alt="" coords="279,31,409,56"/>
+<area shape="rect" href="coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d" title="Check whether the coremap has been initialized." alt="" coords="279,31,409,56"/>
 <area shape="poly" title=" " alt="" coords="98,41,263,41,263,46,98,46"/>
 <area shape="poly" title=" " alt="" coords="232,22,264,28,263,33,231,28"/>
 </map>
@@ -595,67 +636,69 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="coremap_8h_aab791f4b91ed9ad7b7fb668e93d88c53_icgraph.png" border="0" usemap="#acoremap_8h_aab791f4b91ed9ad7b7fb668e93d88c53_icgraph" loading="lazy" alt=""/></div>
 <map name="acoremap_8h_aab791f4b91ed9ad7b7fb668e93d88c53_icgraph" id="acoremap_8h_aab791f4b91ed9ad7b7fb668e93d88c53_icgraph">
-<area shape="rect" title=" " alt="" coords="1233,145,1325,170"/>
-<area shape="rect" href="kmalloc_8c.html#ab2a485320eaba5f766c95b7cfc2a399a" title=" " alt="" coords="1066,221,1185,246"/>
-<area shape="poly" title=" " alt="" coords="1239,180,1154,223,1152,218,1236,175"/>
-<area shape="rect" href="kmalloc_8c.html#a5bd7d7d81a0fccf80ceaf466acfdf0b2" title=" " alt="" coords="756,221,878,246"/>
-<area shape="poly" title=" " alt="" coords="1218,167,1084,185,927,211,872,223,871,217,926,206,1083,180,1217,162"/>
-<area shape="rect" href="kmalloc_8c.html#a069f85a5001d71bc44d8be6532a4e432" title=" " alt="" coords="650,69,700,94"/>
-<area shape="poly" title=" " alt="" coords="1245,138,1216,122,1184,109,1115,93,1044,83,903,74,783,76,701,82,700,76,782,71,903,69,1044,77,1116,88,1186,104,1219,117,1248,134"/>
-<area shape="rect" href="kmalloc_8c.html#a576ebe37723aab3ede43f5adf883d0e5" title=" " alt="" coords="1072,119,1178,145"/>
-<area shape="poly" title=" " alt="" coords="1217,150,1178,144,1179,138,1218,145"/>
-<area shape="rect" href="kmalloc_8c.html#ae91e5db1b1599b0a7815444c95db7270" title=" " alt="" coords="926,221,1018,246"/>
-<area shape="poly" title=" " alt="" coords="1050,236,1018,236,1018,231,1050,231"/>
-<area shape="poly" title=" " alt="" coords="911,236,879,236,879,231,911,231"/>
-<area shape="rect" href="kmalloc_8c.html#abcadc9c338f26c6c02616608dc6d81d3" title=" " alt="" coords="642,243,708,269"/>
-<area shape="poly" title=" " alt="" coords="741,248,709,254,708,248,740,243"/>
-<area shape="rect" href="addrspace_8c.html#ab7c229f21204bb1b44ab76a0713ff01f" title=" " alt="" coords="143,402,221,428"/>
-<area shape="poly" title=" " alt="" coords="659,283,632,316,595,346,547,371,496,389,444,403,391,412,295,420,221,420,221,414,295,414,391,406,442,397,495,384,545,366,592,342,628,313,655,280"/>
-<area shape="rect" href="coremap_8c.html#adeeb005a294cb295fc5d56886620f8ce" title=" " alt="" coords="479,205,574,230"/>
-<area shape="poly" title=" " alt="" coords="626,246,574,232,575,227,627,241"/>
-<area shape="rect" href="pt_8c.html#a5cdf67adcc4642bdbe46b80109fdcfe3" title="Creates and initializes a new page table for a segment." alt="" coords="489,306,564,332"/>
-<area shape="poly" title=" " alt="" coords="629,278,560,308,558,303,627,273"/>
-<area shape="rect" href="segment_8c.html#a76d35656fe7ae7594426849cb1d9228d" title="Creates a new segment." alt="" coords="307,205,392,230"/>
-<area shape="poly" title=" " alt="" coords="626,258,548,255,459,245,392,232,393,226,460,240,548,249,626,253"/>
-<area shape="rect" href="swapfile_8c.html#aecac407d799dab293cab398185a74f35" title=" " alt="" coords="488,155,565,181"/>
-<area shape="poly" title=" " alt="" coords="647,235,621,214,592,195,564,182,566,177,595,190,624,209,650,231"/>
-<area shape="rect" href="addrspace_8c.html#abb34eec3d9a85e6f6c877654863ff4e6" title=" " alt="" coords="5,194,76,220"/>
-<area shape="poly" title=" " alt="" coords="128,398,122,393,88,349,65,300,50,254,42,220,47,219,55,253,70,298,93,346,126,389,131,394"/>
-<area shape="rect" href="pagevm_8c.html#afbe8484429bff9c5cc21ad43dfaf9b00" title=" " alt="" coords="300,155,400,181"/>
-<area shape="poly" title=" " alt="" coords="463,203,398,184,399,179,465,198"/>
-<area shape="rect" href="pt_8c.html#a95e182dfab466748d771b838c1ee916b" title="Creates a copy of an existing page table." alt="" coords="316,254,383,280"/>
-<area shape="poly" title=" " alt="" coords="473,306,383,279,385,274,474,301"/>
-<area shape="rect" href="segment_8c.html#af937af1fcc98521e39ae52004c676f44" title="Defines a stack segment and allocates its page table." alt="" coords="288,303,411,329"/>
-<area shape="poly" title=" " alt="" coords="473,321,412,320,412,314,473,315"/>
-<area shape="rect" href="segment_8c.html#aa77a15ca58c255c01474d54a8c1a6738" title="Allocates and initializes the page table for a segment." alt="" coords="304,353,396,378"/>
-<area shape="poly" title=" " alt="" coords="474,335,397,356,395,351,473,330"/>
-<area shape="rect" href="addrspace_8c.html#a471c1d9932aee8b4c2a5143acd6cd2e7" title=" " alt="" coords="124,229,240,254"/>
-<area shape="poly" title=" " alt="" coords="299,300,287,295,208,257,211,253,289,290,301,295"/>
-<area shape="rect" href="segment_8c.html#a0839619eeb1ad182b7ad8fa857807c7b" title="Performs a deep copy of a segment into a destination segment." alt="" coords="143,291,220,317"/>
-<area shape="poly" title=" " alt="" coords="273,313,221,310,221,304,273,308"/>
-<area shape="poly" title=" " alt="" coords="146,285,122,269,58,222,61,218,125,265,149,281"/>
-<area shape="poly" title=" " alt="" coords="297,349,218,320,220,315,299,344"/>
-<area shape="rect" href="addrspace_8c.html#adfafc791395b81f6b800c9c5d3009d0f" title=" " alt="" coords="124,353,240,378"/>
-<area shape="poly" title=" " alt="" coords="288,368,240,368,240,363,288,363"/>
-<area shape="poly" title=" " alt="" coords="292,228,241,236,240,231,292,223"/>
-<area shape="poly" title=" " alt="" coords="300,239,289,244,205,293,202,288,287,239,297,234"/>
-<area shape="poly" title=" " alt="" coords="473,171,400,171,400,166,473,166"/>
-<area shape="poly" title=" " alt="" coords="650,107,624,127,595,147,566,159,564,154,592,142,621,123,647,102"/>
-<area shape="rect" href="addrspace_8c.html#a0fe3a41e0fff1baaa9840c0f98d4c3a5" title=" " alt="" coords="139,57,224,82"/>
-<area shape="poly" title=" " alt="" coords="648,60,623,40,593,25,541,13,488,8,435,10,382,16,288,36,218,59,216,54,287,31,381,11,434,5,488,3,542,8,595,20,626,36,651,56"/>
-<area shape="rect" href="coremap_8c.html#a4c9b180f120aeefe3382157e4dacb55f" title=" " alt="" coords="459,106,594,132"/>
-<area shape="poly" title=" " alt="" coords="635,94,581,108,580,103,634,89"/>
-<area shape="rect" href="pt_8c.html#a723dda7c1673258af1d2adee614b0e96" title="Releases all memory resources held by a page table." alt="" coords="485,57,568,82"/>
-<area shape="poly" title=" " alt="" coords="635,81,568,75,568,70,635,76"/>
-<area shape="rect" href="segment_8c.html#a0ace4264a97a30146480814b9bc5da5a" title="Destroys the given segment, freeing all associated resources." alt="" coords="304,57,396,82"/>
-<area shape="poly" title=" " alt="" coords="638,64,593,47,541,41,488,43,439,50,397,59,396,54,438,44,488,37,541,35,594,42,640,59"/>
-<area shape="poly" title=" " alt="" coords="159,95,57,195,53,192,155,91"/>
-<area shape="rect" href="pagevm_8c.html#a8d9c4d55bb42a926fd280802ceaa1b7f" title=" " alt="" coords="298,106,401,132"/>
-<area shape="poly" title=" " alt="" coords="444,122,401,122,401,116,444,116"/>
-<area shape="poly" title=" " alt="" coords="469,72,396,72,396,67,469,67"/>
-<area shape="poly" title=" " alt="" coords="301,91,289,96,71,196,69,191,287,91,299,86"/>
-<area shape="poly" title=" " alt="" coords="288,72,225,72,225,67,288,67"/>
-<area shape="poly" title=" " alt="" coords="1057,132,918,122,756,103,700,91,701,86,756,98,918,117,1057,127"/>
+<area shape="rect" title="Free kernel&#45;space pages previously allocated with alloc_kpages." alt="" coords="1236,230,1328,255"/>
+<area shape="rect" href="kmalloc_8c.html#ab2a485320eaba5f766c95b7cfc2a399a" title=" " alt="" coords="1069,154,1188,179"/>
+<area shape="poly" title=" " alt="" coords="1239,224,1155,182,1157,177,1242,220"/>
+<area shape="rect" href="kmalloc_8c.html#a5bd7d7d81a0fccf80ceaf466acfdf0b2" title=" " alt="" coords="759,154,881,179"/>
+<area shape="poly" title=" " alt="" coords="1220,238,1086,220,929,194,874,182,875,177,930,189,1087,215,1221,233"/>
+<area shape="rect" href="kmalloc_8c.html#a069f85a5001d71bc44d8be6532a4e432" title=" " alt="" coords="653,306,703,331"/>
+<area shape="poly" title=" " alt="" coords="1251,266,1222,283,1189,296,1119,312,1047,322,906,331,785,329,703,324,704,318,786,324,906,326,1047,317,1118,306,1187,290,1219,278,1248,262"/>
+<area shape="rect" href="kmalloc_8c.html#a576ebe37723aab3ede43f5adf883d0e5" title=" " alt="" coords="1075,255,1182,281"/>
+<area shape="poly" title=" " alt="" coords="1221,255,1182,262,1181,256,1220,250"/>
+<area shape="rect" href="kmalloc_8c.html#ae91e5db1b1599b0a7815444c95db7270" title=" " alt="" coords="929,154,1021,179"/>
+<area shape="poly" title=" " alt="" coords="1053,169,1021,169,1021,164,1053,164"/>
+<area shape="poly" title=" " alt="" coords="914,169,882,169,882,164,914,164"/>
+<area shape="rect" href="kmalloc_8c.html#abcadc9c338f26c6c02616608dc6d81d3" title=" " alt="" coords="645,142,711,167"/>
+<area shape="poly" title=" " alt="" coords="743,162,711,160,712,154,743,157"/>
+<area shape="rect" href="addrspace_8c.html#ab7c229f21204bb1b44ab76a0713ff01f" title=" " alt="" coords="144,6,222,31"/>
+<area shape="poly" title=" " alt="" coords="658,130,631,97,595,67,548,44,498,27,445,16,393,11,297,9,223,15,222,10,297,4,394,5,446,11,499,22,550,39,598,63,635,93,662,127"/>
+<area shape="rect" href="coremap_8c.html#adeeb005a294cb295fc5d56886620f8ce" title="Initialize the coremap and related replacement structures." alt="" coords="482,179,577,205"/>
+<area shape="poly" title=" " alt="" coords="630,169,578,182,577,177,629,164"/>
+<area shape="rect" href="pt_8c.html#a5cdf67adcc4642bdbe46b80109fdcfe3" title="Creates and initializes a new page table for a segment." alt="" coords="492,78,567,103"/>
+<area shape="poly" title=" " alt="" coords="631,137,560,106,562,101,633,132"/>
+<area shape="rect" href="segment_8c.html#a76d35656fe7ae7594426849cb1d9228d" title="Creates a new segment." alt="" coords="310,179,395,205"/>
+<area shape="poly" title=" " alt="" coords="629,157,551,160,463,169,396,183,395,177,462,164,551,155,629,152"/>
+<area shape="rect" href="swapfile_8c.html#aecac407d799dab293cab398185a74f35" title="Initialize the swap subsystem." alt="" coords="491,228,568,254"/>
+<area shape="poly" title=" " alt="" coords="653,179,627,200,598,219,569,232,567,227,595,215,624,196,650,175"/>
+<area shape="rect" href="addrspace_8c.html#abb34eec3d9a85e6f6c877654863ff4e6" title=" " alt="" coords="5,204,76,230"/>
+<area shape="poly" title=" " alt="" coords="153,43,126,69,100,105,78,143,50,205,45,203,74,141,96,103,122,66,150,39"/>
+<area shape="rect" href="pagevm_8c.html#afbe8484429bff9c5cc21ad43dfaf9b00" title=" " alt="" coords="302,228,403,254"/>
+<area shape="poly" title=" " alt="" coords="468,212,402,230,401,225,466,206"/>
+<area shape="rect" href="pt_8c.html#a95e182dfab466748d771b838c1ee916b" title="Creates a copy of an existing page table." alt="" coords="319,31,386,57"/>
+<area shape="poly" title=" " alt="" coords="476,79,386,55,387,50,477,74"/>
+<area shape="rect" href="segment_8c.html#af937af1fcc98521e39ae52004c676f44" title="Defines a stack segment and allocates its page table." alt="" coords="291,130,414,155"/>
+<area shape="poly" title=" " alt="" coords="477,108,400,131,398,126,476,103"/>
+<area shape="rect" href="segment_8c.html#aa77a15ca58c255c01474d54a8c1a6738" title="Allocates and initializes the page table for a segment." alt="" coords="306,80,399,106"/>
+<area shape="poly" title=" " alt="" coords="476,94,399,95,399,90,476,88"/>
+<area shape="rect" href="addrspace_8c.html#a471c1d9932aee8b4c2a5143acd6cd2e7" title=" " alt="" coords="125,179,242,205"/>
+<area shape="poly" title=" " alt="" coords="292,163,231,181,229,176,291,157"/>
+<area shape="rect" href="segment_8c.html#a0839619eeb1ad182b7ad8fa857807c7b" title="Performs a deep copy of a segment into a destination segment." alt="" coords="145,130,222,155"/>
+<area shape="poly" title=" " alt="" coords="275,145,222,145,222,140,275,140"/>
+<area shape="poly" title=" " alt="" coords="134,164,125,169,63,206,60,201,122,164,132,159"/>
+<area shape="poly" title=" " alt="" coords="292,113,223,134,222,129,291,108"/>
+<area shape="rect" href="addrspace_8c.html#adfafc791395b81f6b800c9c5d3009d0f" title=" " alt="" coords="125,80,242,106"/>
+<area shape="poly" title=" " alt="" coords="291,96,242,96,242,90,291,90"/>
+<area shape="poly" title=" " alt="" coords="295,194,242,194,242,189,295,189"/>
+<area shape="poly" title=" " alt="" coords="295,178,222,156,223,151,296,173"/>
+<area shape="rect" href="addrspace_8c.html#aa04e6aab1d6f6f2f6d2d1a3a841c0ea8" title=" " alt="" coords="124,228,243,254"/>
+<area shape="poly" title=" " alt="" coords="296,211,231,230,229,225,295,206"/>
+<area shape="poly" title=" " alt="" coords="476,244,403,244,403,238,476,238"/>
+<area shape="poly" title=" " alt="" coords="639,300,595,275,558,257,560,252,598,271,642,295"/>
+<area shape="rect" href="addrspace_8c.html#a0fe3a41e0fff1baaa9840c0f98d4c3a5" title=" " alt="" coords="141,279,226,305"/>
+<area shape="poly" title=" " alt="" coords="637,317,596,313,388,301,226,295,226,290,389,296,597,308,637,311"/>
+<area shape="rect" href="coremap_8c.html#a4c9b180f120aeefe3382157e4dacb55f" title="Shutdown the coremap and free allocated resources." alt="" coords="462,430,597,455"/>
+<area shape="poly" title=" " alt="" coords="664,346,636,384,598,420,579,431,576,427,595,416,632,380,659,343"/>
+<area shape="rect" href="pt_8c.html#a723dda7c1673258af1d2adee614b0e96" title="Releases all memory resources held by a page table." alt="" coords="488,380,571,406"/>
+<area shape="poly" title=" " alt="" coords="640,341,598,363,560,382,558,377,595,359,638,336"/>
+<area shape="rect" href="segment_8c.html#a0ace4264a97a30146480814b9bc5da5a" title="Destroys the given segment, freeing all associated resources." alt="" coords="306,330,399,355"/>
+<area shape="poly" title=" " alt="" coords="637,324,399,342,399,336,637,319"/>
+<area shape="poly" title=" " alt="" coords="134,274,122,269,61,233,64,228,125,264,136,270"/>
+<area shape="rect" href="pagevm_8c.html#a8d9c4d55bb42a926fd280802ceaa1b7f" title=" " alt="" coords="302,430,404,455"/>
+<area shape="poly" title=" " alt="" coords="447,445,404,445,404,440,447,440"/>
+<area shape="poly" title=" " alt="" coords="472,380,398,358,400,353,474,374"/>
+<area shape="poly" title=" " alt="" coords="291,350,252,350,208,346,164,336,122,319,96,300,74,276,46,232,50,229,79,273,100,296,125,315,166,331,209,341,252,345,291,345"/>
+<area shape="poly" title=" " alt="" coords="292,327,225,307,227,302,293,322"/>
+<area shape="poly" title=" " alt="" coords="1060,273,921,283,759,302,704,314,703,309,759,297,921,278,1060,268"/>
 </map>
 </div>
 
@@ -675,26 +718,34 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Wrapper for user page deallocation </p>
 
-<p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00456">456</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  456</span>                                   {</div>
-<div class="line"><span class="lineno">  457</span>    <a class="code hl_function" href="coremap_8c.html#a66034d885f76488504e1b88c2beeebf3">free_page_user</a>(paddr);</div>
-<div class="line"><span class="lineno">  458</span>}</div>
-<div class="ttc" id="acoremap_8c_html_a66034d885f76488504e1b88c2beeebf3"><div class="ttname"><a href="coremap_8c.html#a66034d885f76488504e1b88c2beeebf3">free_page_user</a></div><div class="ttdeci">static void free_page_user(paddr_t paddr)</div><div class="ttdef"><b>Definition</b> <a href="coremap_8c_source.html#l00298">coremap.c:298</a></div></div>
+<p>Public wrapper to free a user page. </p>
+<p>Calls the internal free_page_user implementation to remove the page from replacement bookkeeping and mark the frame as free.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">paddr</td><td>Physical address of the page to free. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="coremap_8c_source.html#l00535">535</a> of file <a class="el" href="coremap_8c_source.html">coremap.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  535</span>                                   {</div>
+<div class="line"><span class="lineno">  536</span>    <a class="code hl_function" href="coremap_8c.html#a66034d885f76488504e1b88c2beeebf3">free_page_user</a>(paddr);</div>
+<div class="line"><span class="lineno">  537</span>}</div>
+<div class="ttc" id="acoremap_8c_html_a66034d885f76488504e1b88c2beeebf3"><div class="ttname"><a href="coremap_8c.html#a66034d885f76488504e1b88c2beeebf3">free_page_user</a></div><div class="ttdeci">static void free_page_user(paddr_t paddr)</div><div class="ttdoc">Free a single user page and update replacement bookkeeping.</div><div class="ttdef"><b>Definition</b> <a href="coremap_8c_source.html#l00342">coremap.c:342</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="coremap_8c_source.html#l00298">free_page_user()</a>.</p>
+<p class="reference">References <a class="el" href="coremap_8c_source.html#l00342">free_page_user()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="coremap_8h_a7226d480a78f7082769976d90762bc1f_cgraph.png" border="0" usemap="#acoremap_8h_a7226d480a78f7082769976d90762bc1f_cgraph" loading="lazy" alt=""/></div>
 <map name="acoremap_8h_a7226d480a78f7082769976d90762bc1f_cgraph" id="acoremap_8h_a7226d480a78f7082769976d90762bc1f_cgraph">
-<area shape="rect" title=" " alt="" coords="5,31,116,56"/>
-<area shape="rect" href="coremap_8c.html#a66034d885f76488504e1b88c2beeebf3" title=" " alt="" coords="164,31,274,56"/>
+<area shape="rect" title="Public wrapper to free a user page." alt="" coords="5,31,116,56"/>
+<area shape="rect" href="coremap_8c.html#a66034d885f76488504e1b88c2beeebf3" title="Free a single user page and update replacement bookkeeping." alt="" coords="164,31,274,56"/>
 <area shape="poly" title=" " alt="" coords="116,41,148,41,148,46,116,46"/>
-<area shape="rect" href="coremap_8c.html#aba4a1060ed4793459b5e886f938c16ff" title=" " alt="" coords="322,5,407,31"/>
+<area shape="rect" href="coremap_8c.html#aba4a1060ed4793459b5e886f938c16ff" title="Free a contiguous block of physical pages." alt="" coords="322,5,407,31"/>
 <area shape="poly" title=" " alt="" coords="274,31,306,26,307,31,275,37"/>
-<area shape="rect" href="coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d" title=" " alt="" coords="455,31,586,56"/>
+<area shape="rect" href="coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d" title="Check whether the coremap has been initialized." alt="" coords="455,31,586,56"/>
 <area shape="poly" title=" " alt="" coords="275,41,440,41,440,46,275,46"/>
 <area shape="poly" title=" " alt="" coords="408,22,440,28,439,33,407,28"/>
 </map>
@@ -704,7 +755,7 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="coremap_8h_a7226d480a78f7082769976d90762bc1f_icgraph.png" border="0" usemap="#acoremap_8h_a7226d480a78f7082769976d90762bc1f_icgraph" loading="lazy" alt=""/></div>
 <map name="acoremap_8h_a7226d480a78f7082769976d90762bc1f_icgraph" id="acoremap_8h_a7226d480a78f7082769976d90762bc1f_icgraph">
-<area shape="rect" title=" " alt="" coords="563,5,673,31"/>
+<area shape="rect" title="Public wrapper to free a user page." alt="" coords="563,5,673,31"/>
 <area shape="rect" href="pt_8c.html#ad880827e5a1957fa82992cd570137dde" title="Clears all resources associated with a page table." alt="" coords="397,5,515,31"/>
 <area shape="poly" title=" " alt="" coords="547,21,515,21,515,16,547,16"/>
 <area shape="rect" href="segment_8c.html#a0ace4264a97a30146480814b9bc5da5a" title="Destroys the given segment, freeing all associated resources." alt="" coords="257,5,349,31"/>

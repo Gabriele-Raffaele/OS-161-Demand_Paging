@@ -1,5 +1,5 @@
 <map id="free_user_page" name="free_user_page">
-<area shape="rect" id="Node000001" title=" " alt="" coords="563,5,673,31"/>
+<area shape="rect" id="Node000001" title="Public wrapper to free a user page." alt="" coords="563,5,673,31"/>
 <area shape="rect" id="Node000002" href="$pt_8c.html#ad880827e5a1957fa82992cd570137dde" title="Clears all resources associated with a page table." alt="" coords="397,5,515,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="547,21,515,21,515,16,547,16"/>
 <area shape="rect" id="Node000003" href="$segment_8c.html#a0ace4264a97a30146480814b9bc5da5a" title="Destroys the given segment, freeing all associated resources." alt="" coords="257,5,349,31"/>

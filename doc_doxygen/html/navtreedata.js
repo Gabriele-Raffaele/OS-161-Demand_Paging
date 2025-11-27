@@ -36,7 +36,7 @@ var NAVTREE =
     [ "Files", "files.html", [
       [ "File List", "files.html", "files_dup" ],
       [ "Globals", "globals.html", [
-        [ "All", "globals.html", null ],
+        [ "All", "globals.html", "globals_dup" ],
         [ "Functions", "globals_func.html", null ],
         [ "Variables", "globals_vars.html", null ],
         [ "Enumerations", "globals_enum.html", null ],
@@ -50,7 +50,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "addrspace_8c.html",
-"vm__tlb_8c.html#ad3097c84b8f939de3c8d889e8ae13722"
+"swapfile_8c.html#aa520c47810cb62bb3c03cea1910fb919"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

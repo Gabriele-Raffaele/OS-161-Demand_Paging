@@ -93,10 +93,80 @@ $(function(){initNavTree('structaddrspace__t.html','',''); });
 <div class="contents">
 
 <p><code>#include &lt;<a class="el" href="addrspace_8h_source.html">addrspace.h</a>&gt;</code></p>
+<div class="dynheader">
+Collaboration diagram for addrspace_t:</div>
+<div class="dyncontent">
+<div class="center"><img src="structaddrspace__t__coll__graph.png" border="0" usemap="#aaddrspace__t_coll__map" loading="lazy" alt="Collaboration graph"/></div>
+<map name="aaddrspace__t_coll__map" id="aaddrspace__t_coll__map">
+<area shape="rect" title=" " alt="" coords="5,239,98,265"/>
+<area shape="rect" href="structps__t.html" title=" " alt="" coords="28,102,75,128"/>
+<area shape="poly" title=" " alt="" coords="54,143,54,239,49,239,49,143"/>
+<area shape="rect" href="structpt__t.html" title=" " alt="" coords="30,5,73,31"/>
+<area shape="poly" title=" " alt="" coords="54,46,54,101,49,101,49,46"/>
+</map>
+<center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Data Fields</h2></td></tr>
+<tr class="memitem:a6b3d962f05324d8ed9bb4276c196e1d8" id="r_a6b3d962f05324d8ed9bb4276c196e1d8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structps__t.html">ps_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6b3d962f05324d8ed9bb4276c196e1d8">seg_code</a></td></tr>
+<tr class="memitem:a23b0f019e5cedbc068b4c5beb6d9f13c" id="r_a23b0f019e5cedbc068b4c5beb6d9f13c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structps__t.html">ps_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a23b0f019e5cedbc068b4c5beb6d9f13c">seg_data</a></td></tr>
+<tr class="memitem:a4b5337db16cbb87456766d0e3f44af4a" id="r_a4b5337db16cbb87456766d0e3f44af4a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structps__t.html">ps_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4b5337db16cbb87456766d0e3f44af4a">seg_stack</a></td></tr>
+</table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="addrspace_8h_source.html#l00058">58</a> of file <a class="el" href="addrspace_8h_source.html">addrspace.h</a>.</p>
-</div><hr/>The documentation for this struct was generated from the following file:<ul>
+<div class="textblock"><p>Data structure representing a process's virtual address space.</p>
+<p>Maintains the information necessary to translate virtual addresses into physical ones and manage memory regions. </p>
+
+<p class="definition">Definition at line <a class="el" href="addrspace_8h_source.html#l00063">63</a> of file <a class="el" href="addrspace_8h_source.html">addrspace.h</a>.</p>
+</div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Field Documentation</h2>
+<a id="a6b3d962f05324d8ed9bb4276c196e1d8" name="a6b3d962f05324d8ed9bb4276c196e1d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b3d962f05324d8ed9bb4276c196e1d8">&#9670;&#160;</a></span>seg_code</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structps__t.html">ps_t</a>* addrspace_t::seg_code</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="addrspace_8h_source.html#l00075">75</a> of file <a class="el" href="addrspace_8h_source.html">addrspace.h</a>.</p>
+
+</div>
+</div>
+<a id="a23b0f019e5cedbc068b4c5beb6d9f13c" name="a23b0f019e5cedbc068b4c5beb6d9f13c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23b0f019e5cedbc068b4c5beb6d9f13c">&#9670;&#160;</a></span>seg_data</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structps__t.html">ps_t</a>* addrspace_t::seg_data</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="addrspace_8h_source.html#l00076">76</a> of file <a class="el" href="addrspace_8h_source.html">addrspace.h</a>.</p>
+
+</div>
+</div>
+<a id="a4b5337db16cbb87456766d0e3f44af4a" name="a4b5337db16cbb87456766d0e3f44af4a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b5337db16cbb87456766d0e3f44af4a">&#9670;&#160;</a></span>seg_stack</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structps__t.html">ps_t</a>* addrspace_t::seg_stack</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="addrspace_8h_source.html#l00077">77</a> of file <a class="el" href="addrspace_8h_source.html">addrspace.h</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
 <li>kern/include/<a class="el" href="addrspace_8h_source.html">addrspace.h</a></li>
 </ul>
 </div><!-- contents -->

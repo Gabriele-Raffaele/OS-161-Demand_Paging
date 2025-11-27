@@ -1,5 +1,5 @@
 <map id="free_pages" name="free_pages">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,91,31"/>
-<area shape="rect" id="Node000002" href="$coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d" title=" " alt="" coords="139,5,269,31"/>
+<area shape="rect" id="Node000001" title="Free a contiguous block of physical pages." alt="" coords="5,5,91,31"/>
+<area shape="rect" id="Node000002" href="$coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d" title="Check whether the coremap has been initialized." alt="" coords="139,5,269,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,16,123,16,123,21,91,21"/>
 </map>
