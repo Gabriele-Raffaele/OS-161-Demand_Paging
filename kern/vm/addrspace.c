@@ -274,6 +274,9 @@ int as_complete_load(addrspace_t *as)
 }
 
 
+
+#if OPT_PAGING
+
 /**
  * Set up a memory segment at the virtual address VADDR with a size of MEMSIZE.
  * The segment in memory will range from VADDR up to (but not including) VADDR + MEMSIZE.
@@ -283,8 +286,6 @@ int as_complete_load(addrspace_t *as)
  * placeholders and are not yet implemented. When implementing the VM system, these 
  * flags may be used to enforce specific permissions.
  */
-#if OPT_PAGING
-
 int as_define_region(addrspace_t *as, vaddr_t vaddr, size_t memsize, size_t file_size,
                      off_t offset, struct vnode *v, int readable, int writeable, int executable)
 {
@@ -381,7 +382,6 @@ int as_define_region(addrspace_t *as, vaddr_t vaddr, size_t memsize,int readable
  *
  * @return 0 on success, or a kernel error code on failure.
  */
-
 int as_define_stack(addrspace_t *as, vaddr_t *initstackptr)
 {
 
@@ -408,6 +408,7 @@ int as_define_stack(addrspace_t *as, vaddr_t *initstackptr)
 	return 0;
 }
 
+#if OPT_PAGING
 /**
  * Locate the segment that contains a given virtual address.
  *
@@ -416,7 +417,6 @@ int as_define_stack(addrspace_t *as, vaddr_t *initstackptr)
  *
  * @return Pointer to the segment descriptor, or NULL if not found.
  */
-#if OPT_PAGING
 ps_t *as_find_segment(addrspace_t *as, vaddr_t vaddr)
 {
     ps_t *ps;
