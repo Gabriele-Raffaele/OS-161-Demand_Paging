@@ -1,5 +1,4 @@
-/** 
- * Author: Gabriele Raffaele - 2025
+/* Author: Gabriele Raffaele - 2025
  * Page table handling module
  */
 
