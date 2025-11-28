@@ -41,7 +41,7 @@ La documentazione include:
 
 La documentazione è consultabile aprendo il file  **[doc_doxygen/html/index.html](./doc_doxygen/html/index.html)** tramite browser.
 <p align="center">
-  <img src="doc_example.png" alt="Esempio di documentazione Doxygen" width="70%">
+  <img src="./doc_example.png" alt="Esempio di documentazione Doxygen" width="70%">
 </p>
 
 ## Codice sorgente
