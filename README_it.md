@@ -2,31 +2,33 @@
 
 ## Introduzione
 
-Il progetto svolto riguarda la realizzazione di un gestore della memoria virtuale, che sfrutti il demand paging e il loading dinamico; il suo nome è _pagevm_, come si nota da uno dei file presenti nel progetto.
+Il progetto realizzato consiste nello sviluppo di un sistema di gestione della memoria virtuale basato su **demand paging** e **caricamento dinamico delle pagine**, identificato all’interno del codice con il nome *pagevm*.
 
-I file aggiunti alla configurazione DUMBVM seguono le indicazioni fornite nella traccia del progetto, a cui si aggiunge il file pagevm.c (e relativo header file), contenente le funzioni di base per la gestione della memoria (dettagliate in seguito).
+Alla configurazione originaria di **DUMBVM** sono stati aggiunti i file previsti dalla traccia del progetto, insieme al modulo pagevm.c (e al relativo header), che implementa le principali funzionalità di gestione della memoria — descritte in dettaglio nelle sezioni successive.
 
-Il progetto è stato svolto nella variante denominata *C1.1*, con page table indipendenti per ogni processo (ulteriori dettagli sono forniti nelle sezioni successive).
+L’implementazione segue la variante **C1.1**, nella quale ogni processo mantiene una propria **page table indipendente**, con le relative strutture dati e meccanismi illustrati nei paragrafi che seguono.
 
 ## Composizione e suddivisione carichi di lavoro
 
-Il carico di lavoro è stato suddiviso in maniera abbastanza netta tra i componenti del gruppo, utilizzando una repository condivisa su Github:
+Il carico di lavoro è stato suddiviso in maniera netta tra i componenti del gruppo, utilizzando una repository condivisa su Github:
 
 - Alessia Cancemi (s347156): address space e gestore della memoria, modifica a file già esistenti in *DUMBVM*;
-- Gabriele Raffaele (): segmenti, page table, astrazione per il TLB, con wrapper per funzioni già esistenti;
+- Gabriele Raffaele (s331156): segmenti, page table, astrazione per il TLB, con wrapper per funzioni già esistenti;
 - Giuseppe Vacante (s332155): coremap e gestione dello swapfile, statistiche per il TLB
 
 Ogni componente del gruppo ha gestito in modo autonomo l'implementazione dei moduli, compresa la cura della documentazione e della propria parte di report, dopo aver concordato inizialmente l'interfaccia definita negli header file e le dipendenze tra essi.
 
-La comunicazione è avvenuta principalmente con videochiamate a cadenza settimanale, di durata pari a 2-3 ore ciascuna, durante le quali si è discusso il lavoro effettuato ed è stato pianificato quello da svolgere.
+La comunicazione è avvenuta in modalità ibrida: principalmente tramite videochiamate settimanali della durata di 2–3 ore, durante le quali si è discusso il lavoro svolto e pianificato quello successivo, ma anche attraverso momenti di confronto in presenza quando necessario.
 
 ## Architettura del progetto
 
-Il progetto è stato realizzato utilizzando una sorta di _layer architecture_, con rare eccezioni, per cui ogni modulo fornisce astrazioni di un livello specifico, con dipendenze (quasi) unidirezionali. La descrizione dei moduli segue il loro livello di astrazione:
+L’implementazione segue una struttura riconducibile a una **layered architecture**: ogni modulo fornisce astrazioni a un livello specifico e le dipendenze seguono una direzione pressoché unidirezionale.
 
-- ad alto livello, si interfacciano con moduli già esistenti, tra cui _runprogram.c_, _loadelf.c_, _main.c_, _trap.c_;
-- ai livelli inferiori, forniscono servizi intermedi: segmento e page table sono dipendenze dell'address space (uno direttamente, l'altro indirettamente), coremap è dipendenza di diversi moduli (tra cui page table e quelli di livello superiore), analogamente a swapfile;
-- altri sono moduli ausiliari: l'astrazione per il TLB è utilizzata in diversi moduli per accedere alle sue funzionalità, le statistiche sono calcolate solo invocando funzioni di interfaccia.
+La descrizione dei moduli è quindi organizzata in base al loro livello di astrazione:
+
+- **Livello alto**: comprende i moduli che si interfacciano con componenti già presenti nel sistema, come *runprogram.c*, *loadelf.c*, *main.c* e *trap.c.*
+- **Livelli intermedi**: qui si collocano i servizi che supportano la gestione della memoria virtuale. I segmenti e la page table costituiscono dipendenze dirette e indirette dell’address space; la coremap, così come lo swapfile, fornisce funzionalità utilizzate sia da questi moduli intermedi sia da quelli di livello superiore.
+- **Moduli ausiliari**: includono l’astrazione del TLB, impiegata da diversi componenti per accedere alle sue operazioni, e il modulo per le statistiche, che espone esclusivamente funzioni di interfaccia per la raccolta dei dati.
 
 ## Documentazione
 
@@ -37,7 +39,11 @@ La documentazione include:
 - descrizione delle strutture dati
 - panoramica dei moduli del VM system
 
-È possibile consultarla cliccando **[qui](./doc_doxygen/html/index.html)** 
+La documentazione è consultabile aprendo il file  **[doc_doxygen/html/index.html](./doc_doxygen/html/index.html)** tramite browser.
+<p align="center">
+  <img src="doc_example.png" alt="Esempio di documentazione Doxygen" width="70%">
+</p>
+
 ## Codice sorgente
 
 ### Address space
@@ -106,7 +112,7 @@ Un requisito fondamentale nella gestione della memoria virtuale è mappare un in
 - as_find_segment: Verifica dei confini (base e limite) dei segmenti.
 - as_find_segment_coarse: Questa è la versione utilizzata prevalentemente nel sistema. Gli indirizzi virtuali specificati negli header ELF spesso non sono allineati alla pagina (es. un segmento dati può iniziare a metà di una pagina). Se usassimo un controllo rigoroso, l'accesso alla prima parte di quella pagina genererebbe un errore. La versione "coarse" allinea verso il basso l'indirizzo base del segmento (al multiplo di PAGE_SIZE precedente) e verso l'alto il limite superiore.
 
-   Nota: Sebbene necessaria per il funzionamento del paging, questa tecnica espande leggermente la regione accessibile, rischiando di includere indirizzi che non appartengono logicamente al segmento. Questo rischio è stato valutato ed è considerato un compromesso accettabile per garantire la corretta paginazione degli eseguibili non allineati.
+  Nota: Sebbene necessaria per il funzionamento del paging, questa tecnica espande leggermente la regione accessibile, rischiando di includere indirizzi che non appartengono logicamente al segmento. Questo rischio è stato valutato ed è considerato un compromesso accettabile per garantire la corretta paginazione degli eseguibili non allineati.
 
 ### Gestore della memoria (pagevm)
 
