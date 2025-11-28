@@ -606,14 +606,19 @@ Di seguito si riportano le modifiche (minoritarie, ma necessarie) effettuate ad 
 
 #### trap.c
 
-All'interno della funzione _kill_curthread_, in caso di:
+trap.c rappresenta il modulo che gestisce qualunque eccezione prodotto dall'hardware. 
+Ogni volta che la CPU incontra una situazione che non può risolvere autonomamente, il controllo viene trasferito al kernel tramite exception.s, che costruisce un trapframe e richiama mips_trap().
 
-- TLB miss in read/write;
-- TLB hit in caso di richiesta di write (memory store) su segmento di memoria read-only;
+A differenza di DUMBVM, il modello con Paging introduce una gestione molto più robusta delle eccezioni. Nel sistema base (DUMBVM), un errore di memoria dell'utente porta sempre al panic del kernel, quindi a un crash totale del sistema. 
 
-viene eseguita una stampa di errore, seguita da una chiamata alla system call _sys__exit_, per effettuare la terminazione _graceful_ del processo, liberando le risorse allocate; ciò avviene di solito in seguito alla restituzione di un valore non nullo da parte della funzione _vm_fault_.
+Con l'implementazione del paging, invece, trap.c inserisce:
+- le eccezioni di tipo TLB (EX_TLBL, EX_TLBS, EX_MOD) vengono inoltrate a vm_fault().
+- se il fault è gestibile, il kernel aggiorna la TLB e il processo riprende normalmente,
+- se il fault non è recuperabile, il kernel non va in panic, ma termina correttamente solo il processo coinvolto tramite sys__exit(), liberando le risorse e continuando a eseguire gli altri processi.
+  
+Tale comportamento è implementato nella funzione _kill_curthread_, che in caso di TLB miss o di tentativo di scrittura su una pagina marcata come read-only stampa un messaggio di errore e invoca direttamente sys__exit(). Questo percorso viene attivato quando vm_fault() restituisce un valore non nullo, indicando un accesso a memoria invalido.
 
-In questo modo, è possibile evitare un _panic_ del sistema operativo, qualora si verifichi un errore di questo tipo, permettendo sia l'esecuzione di ulteriori test (o la ripetizione dello stesso); inoltre, ciò permette di terminare correttamente il sistema operativo (con il comando _q_), tracciando le statistiche per il test _faulter_.
+In questo modo il sistema evita un crash completo e consente sia l’esecuzione di ulteriori test sia la corretta terminazione dell’ambiente con il comando _q_, mantenendo la possibilità di registrare le statistiche richieste da test come _faulter_.
 
 Tale modifica è valida solo quando l'opzione condizionale _OPT_PAGING_ è abilitata.
 
