@@ -13,7 +13,7 @@ L’implementazione segue la variante **C1.1**, nella quale ogni processo mantie
 Il carico di lavoro è stato suddiviso in maniera netta tra i componenti del gruppo, utilizzando una repository condivisa su Github:
 
 - Alessia Cancemi (s347156): address space e gestore della memoria, modifica a file già esistenti in *DUMBVM*;
-- Gabriele Raffaele (s331156): segmenti, page table, astrazione per il TLB, con wrapper per funzioni già esistenti;
+- Gabriele Raffaele (s331156): segmenti, page table, astrazione per il TLB con wrapper per funzioni già esistenti;
 - Giuseppe Vacante (s332155): coremap e gestione dello swapfile, statistiche per il TLB
 
 Ogni componente del gruppo ha gestito in modo autonomo l'implementazione dei moduli, compresa la cura della documentazione e della propria parte di report, dopo aver concordato inizialmente l'interfaccia definita negli header file e le dipendenze tra essi.
@@ -676,10 +676,10 @@ Di seguito si riportano le statistiche registrate per ogni test: ognuno è stato
 
 | Nome test | TLB faults | TLB faults (free) | TLB faults (replace) | TLB invalidations | TLB reloads | Page faults (zeroed) | Page faults (disk) | Page faults (ELF) | Page faults (swapfile) | Swapfile writes |
 | :-------: | :--------: | :---------------: | :------------------: | :---------------: | :---------: | :------------------: | :----------------: | :---------------: | :--------------------: | :-------------: |
-|   palin   |   13889   |       13889       |          0          |       7789       |    13884    |          1          |         4         |         4         |           0           |        0        |
-|  matmult  |    4342    |       4323       |          19          |       1222       |    3534    |         380         |        428        |         3         |          425          |       733       |
+|   palin   |   13979  |       13979     |          0          |       7809    |    13974    |          1          |         4         |         4         |           0           |        0        |
+|  matmult  |    4355    |       4336       |          19          |       1230       |    3547f    |         380         |        428        |         3         |          425          |       733       |
 |   sort   |    7052    |       7014       |          38          |       3144       |    5316    |         289         |        1447        |         4         |          1443          |      1661      |
 |   zero   |    143    |        143        |          0          |        139        |     137     |          3          |         3         |         3         |           0           |        0        |
-|  faulter  |     61     |        61        |          0          |        132        |     58     |          2          |         1         |         1         |           0           |        0        |
-|   ctest   |   248591   |      248579      |          12          |      249633      |   123627   |         257         |       124707       |         3         |         124704         |     124889     |
+|  faulter  |     61     |        61        |          0          |        131     |     58     |          2          |         1         |         1         |           0           |        0        |
+|   ctest   |   248591   |      248579      |          12          |      249633      |   124707   |         257         |       124707       |         3         |         124704         |     124889     |
 |   huge   |    7459    |       7441       |          18          |       6752       |    3880    |         512         |        3067        |         3         |          3064          |      3506      |
