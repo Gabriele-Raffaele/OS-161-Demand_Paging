@@ -664,38 +664,28 @@ Di seguito si riportano le modifiche (minoritarie, ma necessarie) effettuate ad 
 
 #### trap.c
 
-trap.c rappresenta il modulo che gestisce qualunque eccezione prodotto dall'hardware.
-Ogni volta che la CPU incontra una situazione che non può risolvere autonomamente, il controllo viene trasferito al kernel tramite exception.s, che costruisce un trapframe e richiama mips_trap().
+All’interno della funzione _kill_curthread_, quando si verificano un TLB miss in lettura/scrittura oppure un tentativo di scrittura su una pagina contrassegnata come read-only, il kernel emette un messaggio di errore e richiama sys__exit(), così da chiudere il processo in modo ordinato e rilasciare tutte le risorse associate. 
 
-A differenza di DUMBVM, il modello con Paging introduce una gestione molto più robusta delle eccezioni. Nel sistema base (DUMBVM), un errore di memoria dell'utente porta sempre al panic del kernel, quindi a un crash totale del sistema.
-
-Con l'implementazione del paging, invece, trap.c inserisce:
-
-- le eccezioni di tipo TLB (EX_TLBL, EX_TLBS, EX_MOD) vengono inoltrate a vm_fault().
-- se il fault è gestibile, il kernel aggiorna la TLB e il processo riprende normalmente,
-- se il fault non è recuperabile, il kernel non va in panic, ma termina correttamente solo il processo coinvolto tramite sys__exit(), liberando le risorse e continuando a eseguire gli altri processi.
-
-Tale comportamento è implementato nella funzione _kill_curthread_, che in caso di TLB miss o di tentativo di scrittura su una pagina marcata come read-only stampa un messaggio di errore e invoca direttamente sys__exit(). Questo percorso viene attivato quando vm_fault() restituisce un valore non nullo, indicando un accesso a memoria invalido.
-
-In questo modo il sistema evita un crash completo e consente sia l’esecuzione di ulteriori test sia la corretta terminazione dell’ambiente con il comando _q_, mantenendo la possibilità di registrare le statistiche richieste da test come _faulter_.
+Questo comportamento si attiva tipicamente quando vm_fault() restituisce un valore diverso da zero, segnalando un accesso a memoria non valido.
+In questo modo il sistema evita di andare in panic e rimane operativo, consentendo di proseguire con altri test (o ripetere quello corrente) e permettendo una chiusura corretta dell’ambiente con il comando q, oltre a garantire la registrazione delle statistiche necessarie per test come faulter.
 
 Tale modifica è valida solo quando l'opzione condizionale _OPT_PAGING_ è abilitata.
 
 #### runprogram.c
 
-In questa implementazione, è stata aggiunta una modifica con un flag condizionale (utilizzando #if !OPT_PAGING) per determinare se il file rimane aperto o viene chiuso subito dopo il caricamento dell'eseguibile. Se l'opzione di paging (OPT_PAGING) è disabilitata, il file viene chiuso immediatamente. Altrimenti, il file rimane aperto per essere chiuso successivamente durante la distruzione dello spazio di indirizzamento chiamando la _as_destroy_. Questa modifica è stata introdotta per supportare il loading dinamico, che necessita dell'accesso continuo al file eseguibile durante l'esecuzione del programma.
+In questa versione è stato introdotto un controllo condizionale (#if !OPT_PAGING) per stabilire se il vnode dell’eseguibile debba essere chiuso subito oppure mantenuto aperto dopo il caricamento. Quando il paging non è attivo, il file viene chiuso immediatamente poiché l’intero contenuto è già stato caricato in memoria. Con OPT_PAGING abilitato, invece, il vnode viene conservato e verrà chiuso solo durante la fase di distruzione dello address space tramite as_destroy(). Questa scelta è necessaria per il meccanismo di lazy loading, che richiede di poter leggere parti dell’eseguibile durante l’esecuzione in risposta ai page fault.
 
 &nbsp;
 
 #### loadelf.c
 
-In questa implementazione, il codice è stato modificato per supportare il loading dinamico, che consente di caricare pagine dell'eseguibile in memoria solo quando è abilitata l'opzione condizionale OPT_PAGING. In tal caso, _as_define_region_ viene chiamata con parametri aggiuntivi che includono l'offset del file, la dimensione in memoria, la dimensione del file e il puntatore al file. Questo consente alla funzione di gestire le regioni di memoria in modo da supportare la paginazione a richiesta.
+In questa versione, il codice è stato adattato per permettere il caricamento su richiesta dell’eseguibile, disponibile quando l’opzione OPT_PAGING è attiva. In tale configurazione, la chiamata a as_define_region include ulteriori informazioni — come offset nel file, dimensione della regione in memoria, quantità di dati presenti nel file e il relativo vnode — così da permettere alla gestione dello spazio di indirizzamento di associare correttamente le sezioni dell’eseguibile al file su disco e abilitare la paginazione su richiesta.
 
-La funzione _as_prepare_load_ viene chiamata per preparare il caricamento del programma nello spazio di indirizzamento. Tuttavia, se la paginazione a richiesta è attiva, il caricamento effettivo delle pagine dei segmenti in _load_segment_ non viene eseguito in questa fase.
+Successivamente viene invocata as_prepare_load, che si occupa di predisporre lo spazio di indirizzamento per il caricamento del programma. Tuttavia, quando il demand paging è attivo, il trasferimento reale dei dati tramite load_segment non avviene in questa fase: il contenuto dei segmenti verrà infatti caricato in memoria solo al verificarsi di un page fault durante l’esecuzione.
 
 #### main.c
 
-All'interno della funzione _boot_ è stata inserita la chiamata a _vm_shutdown_, per effettuare la terminazione del gestore della memoria virtuale permettendo, tra l'altro, la visualizzazione delle statistiche sul terminale; tale invocazione avviene solo quando l'opzione condizionale _OPT_PAGING_ è abilitata.
+Nella sequenza di arresto del sistema è stata aggiunta l’invocazione a vm_shutdown, così da consentire la chiusura ordinata del sottosistema di memoria virtuale e la stampa delle relative statistiche a schermo. Questa operazione viene eseguita esclusivamente quando la compilazione prevede l’opzione condizionale OPT_PAGING, poiché è necessaria solo nel caso in cui sia attivo il meccanismo di paging.
 
 ## Test
 
