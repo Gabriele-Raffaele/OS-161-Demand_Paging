@@ -32,14 +32,15 @@ La descrizione dei moduli è quindi organizzata in base al loro livello di astra
 
 ## Documentazione
 
-L’intero sottosistema di memoria (VM) del kernel è stato documentato utilizzando **Doxygen** e **Graphviz**.  
-La documentazione include:
+L’intero sottosistema di memoria (VM) del kernel è stato documentato utilizzando **Doxygen** e **Graphviz**.La documentazione include:
+
 - mappatura delle funzioni principali
 - diagrammi delle dipendenze
 - descrizione delle strutture dati
 - panoramica dei moduli del VM system
 
 La documentazione è consultabile aprendo il file  **[doc_doxygen/html/index.html](./doc_doxygen/html/index.html)** tramite browser.
+
 <p align="center">
   <img src="./doc_example.png" alt="Esempio di documentazione Doxygen" width="70%">
 </p>
@@ -53,6 +54,7 @@ Il modulo addrspace gestisce la rappresentazione logica della memoria di un proc
 Nel nostro progetto, l'address space non è un blocco compatto, ma un'aggregazione di tre segmenti distinti gestiti dinamicamente: code (testo del programma), data (variabili globali/statiche) e stack.
 
 #### Struttura Dati
+
 La struttura addrspace funge da wrapper per i puntatori ai descrittori dei singoli segmenti. Questa suddivisione permette una gestione mirata dei permessi e delle operazioni di caricamento per ogni specifica area di memoria.
 
 ```C
@@ -103,12 +105,14 @@ Si utilizzano le funzioni:
 ##### Define
 
 Le funzioni di definizione non allocano memoria fisica, ma configurano i metadati necessari per il demand paging:
+
 - as_define_region: Configura i segmenti codice e dati. Calcola la dimensione allineata alle pagine e passa le informazioni su file offset, permessi e vnode alla funzione seg_define.
 - as_define_stack: Configura lo stack. A differenza delle regioni mappate sul file ELF, lo stack viene definito con una dimensione fissa (18 pagine, definite in PAGEVM_STACKPAGES) e inizializzato tramite seg_define_stack.
 
 ##### Find (Risoluzione degli Indirizzi)
 
 Un requisito fondamentale nella gestione della memoria virtuale è mappare un indirizzo virtuale arbitrario al segmento corretto. Abbiamo implementato due strategie:
+
 - as_find_segment: Verifica dei confini (base e limite) dei segmenti.
 - as_find_segment_coarse: Questa è la versione utilizzata prevalentemente nel sistema. Gli indirizzi virtuali specificati negli header ELF spesso non sono allineati alla pagina (es. un segmento dati può iniziare a metà di una pagina). Se usassimo un controllo rigoroso, l'accesso alla prima parte di quella pagina genererebbe un errore. La versione "coarse" allinea verso il basso l'indirizzo base del segmento (al multiplo di PAGE_SIZE precedente) e verso l'alto il limite superiore.
 
@@ -132,30 +136,31 @@ void pagevm_can_sleep(void);
 #### Inizializzazione e Terminazione
 
 Queste routine gestiscono l'inizializzazione e la terminazione dell'ambiente globale di memoria virtuale.
+
 - vm_bootstrap: Viene invocata all'avvio del kernel. Il suo ruolo è inizializzare i sottosistemi:
-    1. Reset del puntatore vittima del TLB (vm_tlb_reset_current_victim).
-    2. Inizializzazione della Coremap (coremap_init), per gestire i frame fisici.
-    3. Inizializzazione dello Swapfile (swap_init), per abilitare la memoria             secondaria.
-    4. Attivazione del sistema di statistiche (vmstats_init).
+  1. Reset del puntatore vittima del TLB (vm_tlb_reset_current_victim).
+  2. Inizializzazione della Coremap (coremap_init), per gestire i frame fisici.
+  3. Inizializzazione dello Swapfile (swap_init), per abilitare la memoria             secondaria.
+  4. Attivazione del sistema di statistiche (vmstats_init).
 - vm_shutdown: Eseguita allo spegnimento, garantisce che i dati siano gestiti e le risorse liberate. Chiude lo swapfile, distrugge la coremap e, aspetto fondamentale per l'analisi delle prestazioni, invoca vmstats_show per stampare il report dettagliato dei fault e delle operazioni di I/O avvenute durante la sessione.
 
 #### Gestione dei Fault
 
 La funzione centrale di questo modulo è _vm_fault_, che implementa la logica centrale del demand paging. Viene invocata dal gestore delle eccezioni ogni volta che la CPU non trova una traduzione valida nel TLB (TLB Miss). La logica implementata segue un flusso decisionale per risolvere il fault:
 
-
-  1. **Verifica del Fault**:
-         - Verifica che il fault non sia avvenuto in un contesto atomico                     (interrupt handler), poiché il paging richiede operazioni bloccanti              (I/O su disco).
-         - Controlla la validità dell'address space del processo corrente.
-         - Verifica i permessi: se il processo tenta di scrivere                             (VM_FAULT_WRITE) su una pagina di sola lettura (es. segmento code),               il processo viene terminato.
-  2. **Identificazione del Segmento**: Utilizza as_find_segment_coarse per             determinare a quale segmento appartiene l'indirizzo virtuale che ha              causato il fault. Se l'indirizzo non cade in nessun segmento, si tratta di       un accesso illegale (Segmentation Fault) e il processo viene terminato.
-  3. **Gestione della Pagina**: Viene interrogata la page table del segmento           (tramite seg_get_paddr) per conoscere lo stato della pagina virtuale. Si         aprono tre scenari:
-     - Pagina non presente (Empty Entry): È la prima volta che si accede a              questa pagina. Viene allocato un nuovo frame fisico. Se la pagina                appartiene a un file (codice/dati), viene caricata dal file ELF                  (seg_load_page). Se è una pagina di stack, viene semplicemente azzerata          (zero-filled).
-     - Pagina in Swap (Swapped Entry): La pagina esisteva ma è stata spostata su        disco per fare spazio. Viene allocato un frame e il contenuto viene              recuperato dallo swapfile (seg_swap_in).
-     - Pagina in Memoria (Valid Entry): La pagina è già in RAM, ma la traduzione        mancava nel TLB (TLB Reload).
-  4. **Aggiornamento del TLB**: Una volta ottenuto l'indirizzo fisico valido,          questo deve essere inserito nel TLB. Viene selezionata una vittima nel TLB       usando una politica Round Robin (vm_tlb_write) per sovrascrivere una             vecchia traduzione.
+1. **Verifica del Fault**:
+   - Verifica che il fault non sia avvenuto in un contesto atomico                     (interrupt handler), poiché il paging richiede operazioni bloccanti              (I/O su disco).
+   - Controlla la validità dell'address space del processo corrente.
+   - Verifica i permessi: se il processo tenta di scrivere                             (VM_FAULT_WRITE) su una pagina di sola lettura (es. segmento code),               il processo viene terminato.
+2. **Identificazione del Segmento**: Utilizza as_find_segment_coarse per             determinare a quale segmento appartiene l'indirizzo virtuale che ha              causato il fault. Se l'indirizzo non cade in nessun segmento, si tratta di       un accesso illegale (Segmentation Fault) e il processo viene terminato.
+3. **Gestione della Pagina**: Viene interrogata la page table del segmento           (tramite seg_get_paddr) per conoscere lo stato della pagina virtuale. Si         aprono tre scenari:
+   - Pagina non presente (Empty Entry): È la prima volta che si accede a              questa pagina. Viene allocato un nuovo frame fisico. Se la pagina                appartiene a un file (codice/dati), viene caricata dal file ELF                  (seg_load_page). Se è una pagina di stack, viene semplicemente azzerata          (zero-filled).
+   - Pagina in Swap (Swapped Entry): La pagina esisteva ma è stata spostata su        disco per fare spazio. Viene allocato un frame e il contenuto viene              recuperato dallo swapfile (seg_swap_in).
+   - Pagina in Memoria (Valid Entry): La pagina è già in RAM, ma la traduzione        mancava nel TLB (TLB Reload).
+4. **Aggiornamento del TLB**: Una volta ottenuto l'indirizzo fisico valido,          questo deve essere inserito nel TLB. Viene selezionata una vittima nel TLB       usando una politica Round Robin (vm_tlb_write) per sovrascrivere una             vecchia traduzione.
 
 ##### Utilità
+
 - pagevm_can_sleep: Questa funzione è un controllo di sicurezza. Poiché le operazioni di paging (lettura da ELF o Swap) comportano latenza e attesa di I/O, il thread corrente viene messo in stato di sleep. Questa funzione assicura che il sistema di memoria non venga invocato in contesti in cui lo sleep è proibito (es. all'interno di un interrupt handler o quando si detiene uno spinlock critico), prevenendo deadlock del kernel.
 
 ### Segmento
@@ -501,11 +506,9 @@ Le operazioni di inizializzazione e incremento sono protette dal `vmstats_lock` 
 
 ### Coremap
 
-La coremap è una componente fondamentale per la gestione della memoria fisica all'interno del sistema di memoria virtuale. Funziona come un registro: ogni frame ha un proprio record che ne descrive lo stato, l'indirizzo virtuale associato e, nel caso delle pagine utente, il processo proprietario.
+La coremap è una componente fondamentale per la gestione della memoria fisica all'interno del sistema di memoria virtuale. Funziona come un registro: ogni frame ha la sua entry, che indica se la pagina è usata dal kernel o da un processo utente, se è libera, a quale indirizzo virtuale è associata e, nel caso delle pagine utente, a quale address space appartiene.
 
-Questa struttura dati, quindi, permette di tenere traccia dello stato di ogni pagina in memoria fisica, quindi consentendo al sistema di sapere quali pagine sono in uso, quali sono libere e quali dovranno essere sostituite o recuperate dal disco.
-
-Quando la memoria si esaurisce, la coremap guida la scelta di una pagina vittima (`current_victim_page`) da liberare o spostare su disco tramite meccanismi di swapping. In questo modo, kernel e processi utente condividono la memoria fisica in maniera controllata ed efficiente.
+Questa struttura permette al sistema di sapere in ogni momento quali frame sono disponibili e quali no, evitando ricerche disordinate o scansioni inutili. Inoltre, quando la RAM si riempie, la coremap è anche il punto da cui parte la scelta della **pagina vittima** da rimpiazzare: tramite una piccola coda FIFO interna, il sistema individua la pagina “più vecchia” tra quelle allocate dai processi e la prepara allo swap-out.
 
 #### Strutture dati
 
@@ -519,8 +522,8 @@ struct coremap_entry {
     unsigned long previous_allocated;   
     unsigned long next_allocated;   
   
-    vaddr_t virtual_address;          
-    addrspace_t *address_space;        
+    vaddr_t virtual_address;  
+    addrspace_t *address_space;  
 };
 ```
 
@@ -544,7 +547,7 @@ L'implementazione della coremap è fondamentale per la gestione della memoria al
 &nbsp;&nbsp;
 
 ```C
-void coremap_init(void);    
+void coremap_init(void);  
 void coremap_shutdown(void);  
 vaddr_t alloc_kpages(unsigned npages); 
 void free_kpages(vaddr_t addr);   
@@ -554,29 +557,54 @@ void free_user_page(paddr_t paddr);
 
 ##### Inizializzazione e Terminazione
 
-- _`coremap_init()`_: funzione che inizializza la coremap, allocando la memoria necessaria per gestire tutte le pagine di memoria fisica disponibili. Imposta l'entry_type come `COREMAP_UNTRACKED`, indicando che le pagine non sono ancora gestite, e tutte gli altri elementi della coremap_entry a un valore di default.
-- _`coremap_shutdown()`_: funzione responsabile dell'arresto e della pulizia della coremap, liberando la memoria allocata e disattivando la coremap quando il sistema non ne ha più bisogno.
+- _`coremap_init()`_: funzione che inizializza la coremap calcolando il numero totale di frame fisici (`total_ram_frames` tramite `ram_getsize()`), allocando l’array di **`coremap_entry`** e impostando ogni entry con `entry_type = COREMAP_UNTRACKED` e valori di default per gli altri campi. In questa fase vengono inizializzati anche i riferimenti per la gestione della coda FIFO (`invalid_reference`, `current_victim_page`, `last_allocated_page`). Infine, sotto protezione di `coremap_lock`, viene impostato il flag `is_coremap_initialized = true`, in modo che le altre funzioni possano verificare se la coremap è attiva.
+- _`coremap_shutdown()`_: funzione che disattiva la coremap impostando **`is_coremap_initialized` a 0 sotto *`coremap_lock` e rilascia la memoria allocata per l’array** `coremap`. È pensata per essere chiamata in fase di shutdown del sottosistema di memoria, quando non ci sono più operazioni di allocazione in corso.
 
 ##### Allocazione e Deallocazione pagine - Kernel
 
-- _`alloc_kpages(unsigned npages)`_: funzione che gestisce l'allocazione delle pagine per il kernel. Tenta di allocare _npages_ contigue, restituendo l'indirizzo virtuale del primo blocco. Se non ci sono pagine libere sufficienti, il sistema tenta di "rubare" memoria richiamando la funzione _ram_stealmem()_, fornita di default da os161 in ram.c, la quale ritorna l'indirizzo fisico di un frame che non è stato ancora utilizzato.
-- _`free_kpages(vaddr_t addr)`_: funzione che libera una serie di pagine allocate al kernel a partire dall'indirizzo che viene passato, segnandole come COREMAP_FREED nella coremap, rendendole disponibili per future allocazioni.
+- _`alloc_kpages(unsigned npages)`_: funzione che gestisce l'allocazione di un blocco di *npages* per il kernel. Internamente chiama `allocate_kernel_pages()`, che prova prima a usare frame liberati e tracciati dalla coremap (tramite `allocate_free_pages()` sotto `coremap_lock`). Se non trova spazio sufficiente, ricorre a `ram_stealmem()` protetta da `stealmem_lock`, prelevando memoria non ancora gestita. In caso di successo, se la coremap è attiva, le relative entry vengono marcate come `COREMAP_BUSY_KERNEL` e viene impostato `allocation_size` sulla prima pagina del blocco. Il valore restituito da `alloc_kpages()` è l’indirizzo virtuale in KSEG0 (ottenuto con `PADDR_TO_KVADDR`).
+- _`free_kpages(vaddr_t addr)`_: funzione che libera un blocco di pagine kernel precedentemente allocato con `alloc_kpages()`. Converte l’indirizzo virtuale in fisico, ricava l’indice del primo frame nella coremap e, tramite `allocation_size` di quella entry, determina quante pagine devono essere rilasciate. La funzione delega a `free_pages()` il lavoro di marcare le entry come `COREMAP_FREED` e azzerare i campi `virtual_address` e `address_space`, operazione che avviene sotto `coremap_lock` per garantire consistenza.
 
 ##### Allocazione e Deallocazione pagine - Processi utente
 
-- _`alloc_user_page(vaddr_t vaddr)`_: funzione che gestisce l'allocazione delle pagine per i processi utente. Cerca prima di utilizzare pagine libere e, se necessario, sostituisce una pagina esistente usando una strategia di sostituzione FIFO. Se una pagina viene sostituita, la funzione interagisce con lo swapfile per gestire il trasferimento della pagina vittima al disco. Inoltre è fondamentale, dal punto di vista implementativo, identificare il segmento che contiene la pagina selezionata come "vittima". Questo passaggio è essenziale per poter marcare come "swapped" l'entry della corretta page table corrispondente all'indirizzo virtuale e per salvare l'offset dello swapfile dove la pagina è stata memorizzata. La ricerca del segmento viene effettuata tramite la funzione
-  `ps_t *as_find_segment_coarse(addrspace_t *as, vaddr_t vaddr)` definita in _addrspace.h_.
-- _`free_user_page(paddr_t paddr)`_: funzione che libera le pagine allocate ai processi utente, rimuovendo la pagina dalla coda di allocazione e segnandola come COREMAP_FREED nella coremap.
+- _`alloc_user_page(vaddr_t vaddr)`_: funzione che si occupa di allocare una singola pagina per un processo utente. Prima di tutto, tramite pagevm_can_sleep(), verifica di essere in un contesto in cui è lecito dormire. Poi chiama la funzione interna allocate_user_page(), che:
+
+  1) recupera l’addrspace corrente (proc_getas()),
+  2) prova ad ottenere un frame libero tramite allocate_free_pages(1, COREMAP_BUSY_USER, as, vaddr),
+  3) se non ci sono frame liberi, tenta un’ultima volta con ram_stealmem(1) sotto stealmem_lock,
+  4) se anche questo fallisce, entra nella logica di page replacement:
+     * sotto page_replacement_lock legge gli indici current_victim_page e last_allocated_page,
+     * individua il frame vittima a partire da current_victim_page,
+     * chiama swap_out() passando l’indirizzo fisico della vittima per scriverne il contenuto nello swapfile e ottenere l’offset,
+     * sotto coremap_lock usa as_find_segment_coarse() per trovare il segmento a cui appartiene la pagina vittima e chiama seg_swap_out() per aggiornare la page table (marcando la pagina come “swapped” e salvando l’offset),
+     * riutilizza il frame vittima aggiornando virtual_address e address_space con i valori della nuova pagina,
+     * sistema i puntatori previous_allocated e next_allocated in modo che la pagina appena allocata finisca in fondo alla coda FIFO,
+     * aggiorna infine last_allocated_page e sposta current_victim_page sul prossimo elemento, sempre sotto page_replacement_lock.
+
+  Nel caso più semplice (frame libero trovato subito), la funzione aggiorna la entry della coremap e inserisce la pagina in fondo alla lista, collegandola con previous_allocated/next_allocated e aggiornando last_allocated_page (e, se necessario, anche current_victim_page).
+- _`free_user_page(paddr_t paddr)`_: funzione che libera una pagina utente a partire dal suo indirizzo fisico. Se la coremap è attiva, ricava l’indice del frame e verifica che `allocation_size` sia pari a 1 (come previsto per le pagine utente). Poi:
+
+  1. sotto `page_replacement_lock` acquisisce una copia di `current_victim_page` e `last_allocated_page`,
+  2. sotto `coremap_lock` rimuove la pagina dalla coda FIFO, aggiornando correttamente i link dei vicini (gestendo i casi in cui la pagina sia in testa, in coda o in mezzo alla lista) e azzera i campi `previous_allocated` e `next_allocated`,
+  3. chiama `free_pages(paddr, 1)` per segnare il frame come `COREMAP_FREED`,
+  4. aggiorna infine `current_victim_page` e `last_allocated_page` sulla base del nuovo stato della lista, sempre protetto da `page_replacement_lock`.
 
 ### Swapfile
 
-Lo swapfile è un'area del disco che il sistema operativo utilizza come estensione della memoria fisica del sistema. Quando per esempio la memoria RAM è piena e, ad esempio, serve spazio per nuove pagine, il sistema può spostare (swap out) alcune pagine dalla memoria al disco, all'interno del file di swap (swapfile), liberando così della memoria. Le pagine inserite all'interno dello swapfile possono poi essere recuperate tramite operazioni di swap in. 
+Lo swapfile è un file su disco utilizzato come estensione della memoria fisica. Quando il sistema non ha più frame liberi e una pagina deve comunque essere allocata, il kernel seleziona una pagina vittima e la trasferisce nel file di swap (operazione di swap out ). In questo modo il frame fisico viene liberato e può essere usato per soddisfare la nuova richiesta. Se successivamente la pagina vittima viene nuovamente richiesta da un processo, il kernel la recupera dal disco tramite una operazione di swap in.
 
-La gestione tramite swapfile è efficace poiché permette di estendere la memoria disponibile senza interrompere l’esecuzione dei processi. Internamente, il sistema utilizza una bitmap per tenere traccia degli slot liberi e occupati nello swapfile, così da sapere dove memorizzare o recuperare una pagina.
+Dal punto di vista concettuale, il ruolo dello swapfile è duplice:
+
+1. **Fornire spazio aggiuntivo** quando la RAM è insufficiente.
+2. **Conservare in modo persistente** il contenuto delle pagine vittime, in modo da poterle ricaricare correttamente quando servono.
+
+A livello interno, il sistema si affida a una *bitmap* per tracciare quali slot del file di swap sono occupati o liberi. Ogni bit rappresenta uno slot da una pagina: se il bit vale 1, quello slot contiene una pagina swappata; se vale 0, è disponibile. In questo modo il sistema può localizzare rapidamente uno spazio libero o ritrovare lo slot corrispondente a una pagina vittima.
 
 #### Implementazione
 
-L'implementazione dello swapfile prevede diverse funzioni per la gestione dello spazio di swap e il trasferimento delle pagine tra memoria fisica e disco. Lo swapfile è limitato a 9 MB (dimensione definita in _swapfile.h_) e se a tempo di esecuzione viene richiesto uno spazio di swap maggiore, il sistema panica indicando la violazione. I prototipi delle funzioni principali sono:
+L'implementazione dello swapfile prevede diverse funzioni per la gestione dello spazio di swap e il trasferimento delle pagine tra memoria fisica e disco. Lo swapfile è limitato a 9 MB (dimensione definita in _swapfile.h_) e se a tempo di esecuzione viene richiesto uno spazio di swap maggiore, il sistema panica indicando la violazione.
+
+I prototipi delle funzioni principali sono:
 
 ```C
 int swap_init(void);
@@ -588,17 +616,47 @@ void swap_shutdown(void);
 
 ##### Inizializzazione
 
-- _`swap_init()`_: funzione che inizializza lo swapfile e crea una bitmap utilizzata per tracciare quali slot di swap sono liberi o occupati. La bitmap contiene un bit per ogni pagina che può essere memorizzata nello swapfile, quindi il numero totale di bit corrisponde al numero di page-slot disponibili.
+- _`swap_init()`_: Questa funzione prepara l’intero sistema di swapping. Per prima cosa apre (o crea, se assente) il file di swap nel percorso definito da `SWAPFILE_PATH`. Una volta aperto, costruisce una bitmap: ogni bit rappresenta uno slot di una pagina all’interno dello swapfile, quindi la dimensione della bitmap è `SWAPFILE_SIZE / PAGE_SIZE`. La bitmap permette di sapere rapidamente quali slot sono liberi e quali già occupati.
+  Se abilitata la modalità di debug (`SWAP_DEBUG`), il file viene preventivamente riempito con zero, scrivendo ripetutamente blocchi da 1 KB: non è necessario per il funzionamento, ma un utile strumento diagnostico.
+  L’accesso al file e alla bitmap è protetto da uno spinlock (`swaplock`), poiché più thread potrebbero accedere alle aree di swap in contemporanea.
 
 ##### Operazioni di swapping
 
-- _`swap_out(paddr_t page_paddr, off_t *ret_offset)`_: funzione che scrive una pagina dalla memoria fisica al file di swap. Il parametro _page_paddr_ indica l'indirizzo fisico della pagina da spostare su disco. La funzione restituisce l'offset nel file di swap dove la pagina è stata memorizzata, permettendo di recuperarla in seguito. 
-- _`swap_in(paddr_t page_paddr, off_t swap_offset)`_: funzione che legge una pagina dal file di swap e la ripristina nella memoria fisica. Il parametro _swap_offset_ indica l'offset nel file di swap da cui recuperare la pagina.
+- _`swap_out(paddr_t page_paddr, off_t *ret_offset)`_: Questa funzione sposta una pagina dalla memoria fisica al file di swap.
+  Il flusso è il seguente:
+
+  1. **Acquisisce lo spinlock** **`swaplock`** per proteggere bitmap e operazioni concorrenti.
+  2. Usa **`bitmap_alloc()` **per trovare il primo slot libero nello swapfile. Se nessuno è disponibile, viene sollevato un `panic()`perché la memoria virtuale non può più estendersi.
+  3. Calcola l’offset fisico nel file: `offset = index * PAGE_SIZE`.
+  4. Rilascia il lock, dato che la bitmap non deve più essere modificata.
+  5. Scrive l’intera pagina fisica nel file usando un’operazione VFS (`VOP_WRITE`), tramite una struttura `uio `opportunamente inizializzata.
+  6. Controlla che la scrittura sia completa (verifica `u.uio_resid == 0`).
+  7. Restituisce l’offset attraverso il parametro `ret_offset`.
+
+  L’offset diventa quindi il riferimento univoco che permetterà in futuro di recuperare la pagina dallo swapfile.
+- _`swap_in(paddr_t page_paddr, off_t swap_offset)`_: Funzione complementare a `swap_out()`, usata durante un page fault quando serve ripristinare il contenuto di una pagina precedentemente swappata.
+  Il comportamento include:
+
+  1. Calcolo dell’indice bitmap da `swap_offset / PAGE_SIZE` e verifica (sotto lock) che lo slot risulti effettivamente occupato, evitando errori logici (ad esempio tentare di leggere da uno slot libero).
+  2. Lettura del contenuto dello swapfile all'indirizzo indicato, tramite `VOP_READ`.
+  3. Copia diretta del contenuto letto all'interno del frame fisico puntato da `page_paddr`.
+  4. Marcatura dello slot come libero tramite `bitmap_unmark()` (protetta da lock), così da permetterne il riutilizzo.
+
+  Anche qui si verifica che l’operazione di lettura sia completa (`u.uio_resid == 0`).
+  La funzione inoltre aggiorna le statistiche (VMSTAT) relative ai page fault provenienti da disco.
 
 ##### Pulizia e Terminazione
 
-- _`swap_free(off_t swap_offset)`_: funzione che libera lo spazio nel file di swap associato ad una pagina che non è più necessaria. Il parametro _swap_offset_ specifica l'offset della pagina nel file di swap da liberare.
-- _`swap_shutdown()`_: funzione che chiude e libera le risorse associate allo swapfile quando il sistema non ne ha più bisogno. Chiude il file di swap e rilascia la memoria utilizzata dalla bitmap.
+- _`swap_free(off_t swap_offset)`_: Questa funzione libera lo slot del file di swap associato all’offset indicato.
+  Non legge né modifica il contenuto del file: semplicemente individua il bit corrispondente nella bitmap e lo marca come libero.
+  È usata ad esempio quando una pagina swappata non serve più, come nel caso di un processo che termina e rilascia tutte le proprie pagine.
+- _`swap_shutdown()`_: Quando il sistema di memoria virtuale viene smontato, questa funzione:
+
+  - chiude il vnode del file di swap tramite  `vfs_close()`;
+  - distrugge la bitmap che tracciava gli slot;
+  - rilascia tutte le risorse interne.
+
+  È fondamentale che allo shutdown non vi siano operazioni concorrenti sullo swapfile, altrimenti potrebbero generarsi inconsistenze o crash.
 
 ### Modifiche ad altri file
 
@@ -606,16 +664,17 @@ Di seguito si riportano le modifiche (minoritarie, ma necessarie) effettuate ad 
 
 #### trap.c
 
-trap.c rappresenta il modulo che gestisce qualunque eccezione prodotto dall'hardware. 
+trap.c rappresenta il modulo che gestisce qualunque eccezione prodotto dall'hardware.
 Ogni volta che la CPU incontra una situazione che non può risolvere autonomamente, il controllo viene trasferito al kernel tramite exception.s, che costruisce un trapframe e richiama mips_trap().
 
-A differenza di DUMBVM, il modello con Paging introduce una gestione molto più robusta delle eccezioni. Nel sistema base (DUMBVM), un errore di memoria dell'utente porta sempre al panic del kernel, quindi a un crash totale del sistema. 
+A differenza di DUMBVM, il modello con Paging introduce una gestione molto più robusta delle eccezioni. Nel sistema base (DUMBVM), un errore di memoria dell'utente porta sempre al panic del kernel, quindi a un crash totale del sistema.
 
 Con l'implementazione del paging, invece, trap.c inserisce:
+
 - le eccezioni di tipo TLB (EX_TLBL, EX_TLBS, EX_MOD) vengono inoltrate a vm_fault().
 - se il fault è gestibile, il kernel aggiorna la TLB e il processo riprende normalmente,
 - se il fault non è recuperabile, il kernel non va in panic, ma termina correttamente solo il processo coinvolto tramite sys__exit(), liberando le risorse e continuando a eseguire gli altri processi.
-  
+
 Tale comportamento è implementato nella funzione _kill_curthread_, che in caso di TLB miss o di tentativo di scrittura su una pagina marcata come read-only stampa un messaggio di errore e invoca direttamente sys__exit(). Questo percorso viene attivato quando vm_fault() restituisce un valore non nullo, indicando un accesso a memoria invalido.
 
 In questo modo il sistema evita un crash completo e consente sia l’esecuzione di ulteriori test sia la corretta terminazione dell’ambiente con il comando _q_, mantenendo la possibilità di registrare le statistiche richieste da test come _faulter_.
@@ -676,10 +735,10 @@ Di seguito si riportano le statistiche registrate per ogni test: ognuno è stato
 
 | Nome test | TLB faults | TLB faults (free) | TLB faults (replace) | TLB invalidations | TLB reloads | Page faults (zeroed) | Page faults (disk) | Page faults (ELF) | Page faults (swapfile) | Swapfile writes |
 | :-------: | :--------: | :---------------: | :------------------: | :---------------: | :---------: | :------------------: | :----------------: | :---------------: | :--------------------: | :-------------: |
-|   palin   |   13979  |       13979     |          0          |       7809    |    13974    |          1          |         4         |         4         |           0           |        0        |
+|   palin   |   13979   |       13979       |          0          |       7809       |    13974    |          1          |         4         |         4         |           0           |        0        |
 |  matmult  |    4355    |       4336       |          19          |       1230       |    3547f    |         380         |        428        |         3         |          425          |       733       |
 |   sort   |    7052    |       7014       |          38          |       3144       |    5316    |         289         |        1447        |         4         |          1443          |      1661      |
 |   zero   |    143    |        143        |          0          |        139        |     137     |          3          |         3         |         3         |           0           |        0        |
-|  faulter  |     61     |        61        |          0          |        131     |     58     |          2          |         1         |         1         |           0           |        0        |
+|  faulter  |     61     |        61        |          0          |        131        |     58     |          2          |         1         |         1         |           0           |        0        |
 |   ctest   |   248591   |      248579      |          12          |      249633      |   124707   |         257         |       124707       |         3         |         124704         |     124889     |
 |   huge   |    7459    |       7441       |          18          |       6752       |    3880    |         512         |        3067        |         3         |          3064          |      3506      |
