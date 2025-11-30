@@ -633,33 +633,36 @@ void swap_shutdown(void);
 ##### Inizializzazione
 
 - _`swap_init()`_:  prepara il sottosistema di swapping aprendo (o creando, se necessario) il file di swap e costruendo la bitmap che tiene traccia degli slot disponibili al suo interno. Ogni bit della bitmap rappresenta una pagina del file di swap, quindi la sua dimensione è proporzionale al numero di pagine che il file può contenere.  
-  La bitmap permette di sapere rapidamente dove collocare una nuova pagina quando viene effettuato uno swap-out, senza dover cercare manualmente spazi liberi nel file.  
-  In modalità di debug, il file può essere riempito con zeri come supporto diagnostico. L’intero processo è sincronizzato per evitare accessi concorrenti da parte di più thread.
+  In modalità di debug, il file può essere riempito con zeri come supporto diagnostico. L’intero processo è sincronizzato per evitare accessi concorrenti.
 
 ##### Operazioni di swapping
 
-- _`swap_out(paddr_t page_paddr, off_t *ret_offset)`_: funzione che sposta il contenuto di un frame fisico all’interno dello swapfile, liberando così un frame in RAM.  
-  Quindi:
-    - viene prenotato uno slot libero nella bitmap, che individua la posizione esatta in cui salvare la pagina;
-  - la pagina fisica viene scritta nel file tramite le primitive del VFS;
-  - l’offset assegnato viene restituito al chiamante, che lo utilizzerà per identificare quella pagina in futuro.  
-  Se non ci sono più slot disponibili, lo swap non può proseguire e il sistema va in panic.  
-  L’intera operazione è svolta in maniera sicura tramite la sincronizzazione interna.
+- _`swap_out(paddr_t page_paddr, off_t *ret_offset)`_: invocata da _allocate_user_page_ si occupa di spostare il contenuto di un frame fisico all’interno dello swapfile, liberando così un frame in RAM.  
+ I passaggi principali sono:
+	1. Validazione degli argomenti: viene controllato che page_paddr sia diverso da 0 e che l’indirizzo fisico sia allineato alla dimensione di pagina.
+	2.	Allocazione di uno slot libero nello swapfile: acquisisce swaplock per proteggere l’accesso alla bitmap, mediante _bitmap_alloc_ viene trovato un indice libero nella bitmap. Se non ci sono slot liberi, il kernel va in panic.
+	3.	Calcolo dell’offset nel file, il quale è garantito essere < _SWAPFILE_SIZE_.
+	4.	Scrittura effettiva della pagina nel file di swap, mediante primitive. Inoltre verifica che l’operazione abbia scritto tutti i byte, in caso contrario, causa un panic.
+	5.	Restituzione dell’offset.
+	6.	Aggiornamento delle statistiche VM: incrementa il contatore VMSTAT_SWAPFILE_WRITE.
+
+  La funzione restituisce 0 in caso di successo.
 
 
 
-- _`swap_in(paddr_t page_paddr, off_t swap_offset)`_: funzionche che recupera una pagina precedentemente salvata nello swapfile e la riporta in memoria fisica.  
-  L’offset restituito da `swap_out()` identifica univocamente lo slot da cui leggere. La funzione:
-  - verifica che quello slot sia effettivamente occupato,
-  - legge la pagina dal file e la copia nel frame fisico indicato,
-  - libera lo slot nella bitmap, rendendolo disponibile per futuri swap-out.  
+- _`swap_in(paddr_t page_paddr, off_t swap_offset)`_: invocata da _seg_swap_in_, si occupa di recuperare una pagina precedentemente salvata nello swapfile e la riportarla in memoria fisica. L’offset restituito da `swap_out()` identifica univocamente lo slot da cui leggere. La funzione:
+    - verifica che quello slot sia effettivamente occupato,
+    - legge la pagina dal file e la copia nel frame fisico indicato,
+    - libera lo slot nella bitmap, rendendolo disponibile per futuri swap-out. 
+
   Anche qui viene controllato che la lettura sia completa e vengono aggiornate le statistiche di sistema relative ai page fault che richiedono accesso al disco.
+
 
 
 ##### Pulizia e Terminazione
 
 - _`swap_free(off_t swap_offset)`_: funzione che libera esplicitamente uno slot dello swapfile marcandolo come disponibile nella bitmap. Non modifica il contenuto del file, ma rende il relativo spazio riutilizzabile.  
-  Viene usata quando una pagina swappata non è più necessaria, ad esempio quando un processo termina e rilascia tutte le sue pagine.
+  Viene usata quando una pagina swappata non è più necessaria, ad esempio quando un processo termina e rilascia tutte le sue pagine. Viene invocata da _pt_clear_content_.
 
 - _`swap_shutdown()`_: funzione che smonta l’intero meccanismo di swapping chiudendo il file di swap e distruggendo la bitmap usata per gestirlo.  
   Va invocata quando il sistema di memoria virtuale viene disattivato, assicurandosi che non siano in corso altre operazioni di swap, in modo da evitare inconsistenze o accessi invalidi alle strutture dati.
