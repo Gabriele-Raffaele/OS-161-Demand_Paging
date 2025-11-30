@@ -254,7 +254,8 @@ Si utilizzano le funzioni:
   * la dimensione occupata in memoria (parole intere) è legata direttamente al numero di pagine, secondo la costante _PAGE_SIZE_;
   * il puntatore al vnode è _NULL_, in quanto non è necessario mantenere tale informazione: essa è utilizzata, nel caso delle altre regioni, per caricare pagine in memoria dall'eseguibile, cosa che non avviene nel caso dello stack.
 
-  Essa effettua anche l'allocazione della page table, per coerenza con il pattern seguito nella configurazione _DUMBVM_, in cui la funzione di preparazione non viene invocata sul segmento di stack.
+  Inoltre, poiché per lo stack non viene invocata la funzione _seg_prepare_, l’inizializzazione della page table viene eseguita direttamente in _seg_define_stack_ attraverso la chiamata a _pt_create_. Questo mantiene coerenza con il comportamento del sistema DUMBVM, in cui la configurazione dello stack avviene contestualmente alla sua definizione e non prevede una fase di preparazione separata.
+
 - _seg_prepare_: utilizzata per allocare la page table relativa ai segmenti codice e dati, invocata una volta per ognuno dei segmenti, all'interno di _as_prepare_load_;
 - _seg_copy_: effettua la copia in profondità di un segmento dato in un segmento destinazione, invocata in _as_copy_; si avvale dell'analoga funzione del modulo _pt_ per la copia della page table.
 
