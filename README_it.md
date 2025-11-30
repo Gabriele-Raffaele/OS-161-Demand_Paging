@@ -556,38 +556,28 @@ void free_user_page(paddr_t paddr);
 ```
 
 ##### Inizializzazione e Terminazione
+- _`coremap_init()`_: inizializza la coremap calcolando il numero totale di frame fisici (`total_ram_frames`), allocando l’array di `coremap_entry` e impostando ogni entry in uno stato iniziale (`COREMAP_UNTRACKED`, indirizzi e contatori azzerati). In questa fase vengono anche inizializzati i riferimenti usati per la politica di rimpiazzamento FIFO (`invalid_reference`, `current_victim_page`, `last_allocated_page`) e viene segnalato che la coremap è attiva, così che le altre funzioni possano utilizzarla in modo sicuro.
 
-- _`coremap_init()`_: funzione che inizializza la coremap calcolando il numero totale di frame fisici (`total_ram_frames` tramite `ram_getsize()`), allocando l’array di **`coremap_entry`** e impostando ogni entry con `entry_type = COREMAP_UNTRACKED` e valori di default per gli altri campi. In questa fase vengono inizializzati anche i riferimenti per la gestione della coda FIFO (`invalid_reference`, `current_victim_page`, `last_allocated_page`). Infine, sotto protezione di `coremap_lock`, viene impostato il flag `is_coremap_initialized = true`, in modo che le altre funzioni possano verificare se la coremap è attiva.
-- _`coremap_shutdown()`_: funzione che disattiva la coremap impostando **`is_coremap_initialized` a 0 sotto *`coremap_lock` e rilascia la memoria allocata per l’array** `coremap`. È pensata per essere chiamata in fase di shutdown del sottosistema di memoria, quando non ci sono più operazioni di allocazione in corso.
+- _`coremap_shutdown()`_: funzione che disattiva la coremap e rilascia la memoria utilizzata per l’array `coremap`. È pensata per essere chiamata quando il sottosistema di memoria viene smontato e non sono previste ulteriori operazioni di allocazione o rimpiazzamento.
 
 ##### Allocazione e Deallocazione pagine - Kernel
 
-- _`alloc_kpages(unsigned npages)`_: funzione che gestisce l'allocazione di un blocco di *npages* per il kernel. Internamente chiama `allocate_kernel_pages()`, che prova prima a usare frame liberati e tracciati dalla coremap (tramite `allocate_free_pages()` sotto `coremap_lock`). Se non trova spazio sufficiente, ricorre a `ram_stealmem()` protetta da `stealmem_lock`, prelevando memoria non ancora gestita. In caso di successo, se la coremap è attiva, le relative entry vengono marcate come `COREMAP_BUSY_KERNEL` e viene impostato `allocation_size` sulla prima pagina del blocco. Il valore restituito da `alloc_kpages()` è l’indirizzo virtuale in KSEG0 (ottenuto con `PADDR_TO_KVADDR`).
-- _`free_kpages(vaddr_t addr)`_: funzione che libera un blocco di pagine kernel precedentemente allocato con `alloc_kpages()`. Converte l’indirizzo virtuale in fisico, ricava l’indice del primo frame nella coremap e, tramite `allocation_size` di quella entry, determina quante pagine devono essere rilasciate. La funzione delega a `free_pages()` il lavoro di marcare le entry come `COREMAP_FREED` e azzerare i campi `virtual_address` e `address_space`, operazione che avviene sotto `coremap_lock` per garantire consistenza.
+- _`alloc_kpages(unsigned npages)`_: funzione che gestisce l’allocazione di un blocco contiguo di *npages* per il kernel. La richiesta viene inoltrata alla logica interna di allocazione, che prova prima a riutilizzare frame liberi già tracciati dalla coremap; se non ce ne sono a sufficienza, viene usata la funzione `ram_stealmem()` per ottenere memoria fisica non ancora gestita. In caso di successo, le entry corrispondenti vengono registrate come `COREMAP_BUSY_KERNEL` e sulla prima viene memorizzata la dimensione del blocco (`allocation_size`). La funzione restituisce l’indirizzo virtuale in KSEG0 del primo frame del blocco.
+
+- _`free_kpages(vaddr_t addr)`_: funzione che libera un blocco di pagine kernel precedentemente allocato con `alloc_kpages()`. A partire dall’indirizzo virtuale passato, risale all’indirizzo fisico e alla entry iniziale nella coremap, usa il campo `allocation_size` per sapere quante pagine far rientrare nello stato libero e affida a `free_pages()` l’aggiornamento delle entry (`COREMAP_FREED` e azzeramento dei metadati). In questo modo il blocco torna disponibile per future allocazioni, senza doversi ricordare esplicitamente quante pagine erano state richieste in origine.
 
 ##### Allocazione e Deallocazione pagine - Processi utente
 
-- _`alloc_user_page(vaddr_t vaddr)`_: funzione che si occupa di allocare una singola pagina per un processo utente. Prima di tutto, tramite pagevm_can_sleep(), verifica di essere in un contesto in cui è lecito dormire. Poi chiama la funzione interna allocate_user_page(), che:
+- _`alloc_user_page(vaddr_t vaddr)`_: funzione che alloca una singola pagina fisica per un processo utente, da mappare all’indirizzo virtuale `vaddr`. La funzione delega il lavoro a `allocate_user_page()`, che segue una logica a livelli:
+  1. prova a utilizzare un frame libero gestito dalla coremap;
+  2. se non basta, tenta di ottenere una pagina “nuova” tramite `ram_stealmem()`;
+  3. se anche questa strada fallisce, entra in gioco la politica di **page replacement** (swap-out) basata su FIFO: viene scelta una pagina vittima attraverso la coda interna mantenuta dalla coremap, il suo contenuto viene salvato nello swapfile e la relativa page table viene aggiornata tramite le funzioni dell’address space (`as_find_segment_coarse()` e `seg_swap_out()`) per segnare la pagina come “swapped” e memorizzare l’offset nello swapfile.
+  
+  Una volta gestita l’eventuale vittima, il frame fisico viene riutilizzato per la nuova pagina, aggiornando i campi della corrispondente `coremap_entry` (indirizzo virtuale, address space) e i puntatori della lista FIFO (`previous_allocated`/`next_allocated`) in modo che la nuova pagina venga inserita in coda. Nel caso più semplice, quando è disponibile un frame libero, la funzione si limita a registrare la pagina nella coremap e ad aggiungerla alla coda di allocazione.
 
-  1) recupera l’addrspace corrente (proc_getas()),
-  2) prova ad ottenere un frame libero tramite allocate_free_pages(1, COREMAP_BUSY_USER, as, vaddr),
-  3) se non ci sono frame liberi, tenta un’ultima volta con ram_stealmem(1) sotto stealmem_lock,
-  4) se anche questo fallisce, entra nella logica di page replacement:
-     * sotto page_replacement_lock legge gli indici current_victim_page e last_allocated_page,
-     * individua il frame vittima a partire da current_victim_page,
-     * chiama swap_out() passando l’indirizzo fisico della vittima per scriverne il contenuto nello swapfile e ottenere l’offset,
-     * sotto coremap_lock usa as_find_segment_coarse() per trovare il segmento a cui appartiene la pagina vittima e chiama seg_swap_out() per aggiornare la page table (marcando la pagina come “swapped” e salvando l’offset),
-     * riutilizza il frame vittima aggiornando virtual_address e address_space con i valori della nuova pagina,
-     * sistema i puntatori previous_allocated e next_allocated in modo che la pagina appena allocata finisca in fondo alla coda FIFO,
-     * aggiorna infine last_allocated_page e sposta current_victim_page sul prossimo elemento, sempre sotto page_replacement_lock.
+  
+- _`free_user_page(paddr_t paddr)`_: funzione che libera una pagina utente a partire dal suo indirizzo fisico. Determina l’entry corrispondente nella coremap, verifica che si tratti effettivamente di una pagina utente singola (`allocation_size == 1`), quindi la rimuove dalla coda FIFO mantenuta per il rimpiazzamento, gestendo correttamente i casi in cui la pagina si trovi all’inizio, alla fine o in mezzo alla lista. Dopo aver scollegato i puntatori di lista e resettato i campi dell’entry, la pagina viene marcata come `COREMAP_FREED` e i riferimenti alla pagina vittima corrente e all’ultima pagina allocata (`current_victim_page`, `last_allocated_page`) vengono aggiornati per riflettere il nuovo stato della coda. In questo modo la politica di sostituzione resta coerente anche al variare del set di pagine attive.
 
-  Nel caso più semplice (frame libero trovato subito), la funzione aggiorna la entry della coremap e inserisce la pagina in fondo alla lista, collegandola con previous_allocated/next_allocated e aggiornando last_allocated_page (e, se necessario, anche current_victim_page).
-- _`free_user_page(paddr_t paddr)`_: funzione che libera una pagina utente a partire dal suo indirizzo fisico. Se la coremap è attiva, ricava l’indice del frame e verifica che `allocation_size` sia pari a 1 (come previsto per le pagine utente). Poi:
-
-  1. sotto `page_replacement_lock` acquisisce una copia di `current_victim_page` e `last_allocated_page`,
-  2. sotto `coremap_lock` rimuove la pagina dalla coda FIFO, aggiornando correttamente i link dei vicini (gestendo i casi in cui la pagina sia in testa, in coda o in mezzo alla lista) e azzera i campi `previous_allocated` e `next_allocated`,
-  3. chiama `free_pages(paddr, 1)` per segnare il frame come `COREMAP_FREED`,
-  4. aggiorna infine `current_victim_page` e `last_allocated_page` sulla base del nuovo stato della lista, sempre protetto da `page_replacement_lock`.
 
 ### Swapfile
 
@@ -616,47 +606,37 @@ void swap_shutdown(void);
 
 ##### Inizializzazione
 
-- _`swap_init()`_: Questa funzione prepara l’intero sistema di swapping. Per prima cosa apre (o crea, se assente) il file di swap nel percorso definito da `SWAPFILE_PATH`. Una volta aperto, costruisce una bitmap: ogni bit rappresenta uno slot di una pagina all’interno dello swapfile, quindi la dimensione della bitmap è `SWAPFILE_SIZE / PAGE_SIZE`. La bitmap permette di sapere rapidamente quali slot sono liberi e quali già occupati.
-  Se abilitata la modalità di debug (`SWAP_DEBUG`), il file viene preventivamente riempito con zero, scrivendo ripetutamente blocchi da 1 KB: non è necessario per il funzionamento, ma un utile strumento diagnostico.
-  L’accesso al file e alla bitmap è protetto da uno spinlock (`swaplock`), poiché più thread potrebbero accedere alle aree di swap in contemporanea.
+- _`swap_init()`_:  prepara il sottosistema di swapping aprendo (o creando, se necessario) il file di swap e costruendo la bitmap che tiene traccia degli slot disponibili al suo interno. Ogni bit della bitmap rappresenta una pagina del file di swap, quindi la sua dimensione è proporzionale al numero di pagine che il file può contenere.  
+  La bitmap permette di sapere rapidamente dove collocare una nuova pagina quando viene effettuato uno swap-out, senza dover cercare manualmente spazi liberi nel file.  
+  In modalità di debug, il file può essere riempito con zeri come supporto diagnostico. L’intero processo è sincronizzato per evitare accessi concorrenti da parte di più thread.
 
 ##### Operazioni di swapping
 
-- _`swap_out(paddr_t page_paddr, off_t *ret_offset)`_: Questa funzione sposta una pagina dalla memoria fisica al file di swap.
-  Il flusso è il seguente:
+- _`swap_out(paddr_t page_paddr, off_t *ret_offset)`_: funzione che sposta il contenuto di un frame fisico all’interno dello swapfile, liberando così un frame in RAM.  
+  Quindi:
+    - viene prenotato uno slot libero nella bitmap, che individua la posizione esatta in cui salvare la pagina;
+  - la pagina fisica viene scritta nel file tramite le primitive del VFS;
+  - l’offset assegnato viene restituito al chiamante, che lo utilizzerà per identificare quella pagina in futuro.  
+  Se non ci sono più slot disponibili, lo swap non può proseguire e il sistema va in panic.  
+  L’intera operazione è svolta in maniera sicura tramite la sincronizzazione interna.
 
-  1. **Acquisisce lo spinlock** **`swaplock`** per proteggere bitmap e operazioni concorrenti.
-  2. Usa **`bitmap_alloc()` **per trovare il primo slot libero nello swapfile. Se nessuno è disponibile, viene sollevato un `panic()`perché la memoria virtuale non può più estendersi.
-  3. Calcola l’offset fisico nel file: `offset = index * PAGE_SIZE`.
-  4. Rilascia il lock, dato che la bitmap non deve più essere modificata.
-  5. Scrive l’intera pagina fisica nel file usando un’operazione VFS (`VOP_WRITE`), tramite una struttura `uio `opportunamente inizializzata.
-  6. Controlla che la scrittura sia completa (verifica `u.uio_resid == 0`).
-  7. Restituisce l’offset attraverso il parametro `ret_offset`.
 
-  L’offset diventa quindi il riferimento univoco che permetterà in futuro di recuperare la pagina dallo swapfile.
-- _`swap_in(paddr_t page_paddr, off_t swap_offset)`_: Funzione complementare a `swap_out()`, usata durante un page fault quando serve ripristinare il contenuto di una pagina precedentemente swappata.
-  Il comportamento include:
 
-  1. Calcolo dell’indice bitmap da `swap_offset / PAGE_SIZE` e verifica (sotto lock) che lo slot risulti effettivamente occupato, evitando errori logici (ad esempio tentare di leggere da uno slot libero).
-  2. Lettura del contenuto dello swapfile all'indirizzo indicato, tramite `VOP_READ`.
-  3. Copia diretta del contenuto letto all'interno del frame fisico puntato da `page_paddr`.
-  4. Marcatura dello slot come libero tramite `bitmap_unmark()` (protetta da lock), così da permetterne il riutilizzo.
+- _`swap_in(paddr_t page_paddr, off_t swap_offset)`_: funzionche che recupera una pagina precedentemente salvata nello swapfile e la riporta in memoria fisica.  
+  L’offset restituito da `swap_out()` identifica univocamente lo slot da cui leggere. La funzione:
+  - verifica che quello slot sia effettivamente occupato,
+  - legge la pagina dal file e la copia nel frame fisico indicato,
+  - libera lo slot nella bitmap, rendendolo disponibile per futuri swap-out.  
+  Anche qui viene controllato che la lettura sia completa e vengono aggiornate le statistiche di sistema relative ai page fault che richiedono accesso al disco.
 
-  Anche qui si verifica che l’operazione di lettura sia completa (`u.uio_resid == 0`).
-  La funzione inoltre aggiorna le statistiche (VMSTAT) relative ai page fault provenienti da disco.
 
 ##### Pulizia e Terminazione
 
-- _`swap_free(off_t swap_offset)`_: Questa funzione libera lo slot del file di swap associato all’offset indicato.
-  Non legge né modifica il contenuto del file: semplicemente individua il bit corrispondente nella bitmap e lo marca come libero.
-  È usata ad esempio quando una pagina swappata non serve più, come nel caso di un processo che termina e rilascia tutte le proprie pagine.
-- _`swap_shutdown()`_: Quando il sistema di memoria virtuale viene smontato, questa funzione:
+- _`swap_free(off_t swap_offset)`_: funzione che libera esplicitamente uno slot dello swapfile marcandolo come disponibile nella bitmap. Non modifica il contenuto del file, ma rende il relativo spazio riutilizzabile.  
+  Viene usata quando una pagina swappata non è più necessaria, ad esempio quando un processo termina e rilascia tutte le sue pagine.
 
-  - chiude il vnode del file di swap tramite  `vfs_close()`;
-  - distrugge la bitmap che tracciava gli slot;
-  - rilascia tutte le risorse interne.
-
-  È fondamentale che allo shutdown non vi siano operazioni concorrenti sullo swapfile, altrimenti potrebbero generarsi inconsistenze o crash.
+- _`swap_shutdown()`_: funzione che smonta l’intero meccanismo di swapping chiudendo il file di swap e distruggendo la bitmap usata per gestirlo.  
+  Va invocata quando il sistema di memoria virtuale viene disattivato, assicurandosi che non siano in corso altre operazioni di swap, in modo da evitare inconsistenze o accessi invalidi alle strutture dati.
 
 ### Modifiche ad altri file
 
