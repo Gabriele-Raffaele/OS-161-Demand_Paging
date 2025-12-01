@@ -4,7 +4,7 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,104,134,77,185,48,215,35,217,40,188,53,137,81,94,108"/>
 <area shape="rect" id="Node000003" href="$coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d" title="Check whether the coremap has been initialized." alt="" coords="402,31,532,56"/>
 <area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="131,103,186,92,386,54,387,60,187,97,132,109"/>
-<area shape="rect" id="Node000004" href="$addrspace_8c.html#a1988d756155145715ef9cc3f535a335d" title=" " alt="" coords="187,107,353,132"/>
+<area shape="rect" id="Node000004" href="$addrspace_8c.html#a1988d756155145715ef9cc3f535a335d" title="Coarse&#45;grained search for a segment containing vaddr." alt="" coords="187,107,353,132"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="139,117,171,117,171,122,139,122"/>
 <area shape="rect" id="Node000005" href="$segment_8c.html#af1d394fbb006295e18d7d083357930ba" title="Marks a page of a segment as swapped out." alt="" coords="217,156,322,182"/>
 <area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="127,130,202,149,201,155,126,136"/>

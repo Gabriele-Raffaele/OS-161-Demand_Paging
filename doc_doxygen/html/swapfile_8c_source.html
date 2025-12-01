@@ -120,7 +120,7 @@ $(function(){initNavTree('swapfile_8c_source.html','',''); });
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keywordtype">int</span> result;</div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keywordtype">char</span> path[32];</div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="comment">/* Open the swap file for read and write, creating it if necessary */</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="comment">// Open or create the swap file</span></div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    strcpy(path, <a class="code hl_define" href="swapfile_8h.html#a7d24ea3c3d4b9461aa4beb770fa7fc36">SWAPFILE_PATH</a>);</div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    result = vfs_open(path, O_RDWR | O_CREAT, 0, &amp;<a class="code hl_variable" href="swapfile_8c.html#af6b1efa2a7fd34dcc892378c0fd905d0">swapfile</a>);</div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keywordflow">if</span> (result) {</div>
@@ -134,7 +134,7 @@ $(function(){initNavTree('swapfile_8c_source.html','',''); });
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    off_t offset;</div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keyword">const</span> <span class="keywordtype">size_t</span> zeroes_size = 1024;</div>
 <div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="comment">/* Write zeroes to the swap file to ensure it&#39;s empty */</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="comment">// Write zeroes to the swap file to ensure it&#39;s empty</span></div>
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    zeroes = (<span class="keywordtype">char</span> *) <a class="code hl_function" href="kmalloc_8c.html#abcadc9c338f26c6c02616608dc6d81d3">kmalloc</a>(zeroes_size);</div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    bzero(zeroes, zeroes_size);</div>
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keywordflow">for</span> (offset = 0; offset &lt; <a class="code hl_define" href="swapfile_8h.html#a55d6e1bd94dd243a53ca4b6b2bae5458">SWAPFILE_SIZE</a>; offset += zeroes_size) {</div>
@@ -147,7 +147,7 @@ $(function(){initNavTree('swapfile_8c_source.html','',''); });
 <div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <a class="code hl_function" href="kmalloc_8c.html#a069f85a5001d71bc44d8be6532a4e432">kfree</a>(zeroes);</div>
 <div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="preprocessor">#endif</span></div>
 <div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="comment">/* Create a bitmap to track free and used pages in the swap file */</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="comment">// Create a bitmap to track free and used pages in the swap file</span></div>
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <a class="code hl_variable" href="swapfile_8c.html#a8291e662e29a4e8fb886a2c43e51299a">swapmap</a> = bitmap_create(<a class="code hl_define" href="swapfile_8h.html#a55d6e1bd94dd243a53ca4b6b2bae5458">SWAPFILE_SIZE</a> / PAGE_SIZE);</div>
 <div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
 <div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="keywordflow">return</span> 0;</div>
@@ -176,7 +176,7 @@ $(function(){initNavTree('swapfile_8c_source.html','',''); });
 <div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    free_offset = free_index * PAGE_SIZE;</div>
 <div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    KASSERT(free_offset &lt; <a class="code hl_define" href="swapfile_8h.html#a55d6e1bd94dd243a53ca4b6b2bae5458">SWAPFILE_SIZE</a>);</div>
 <div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span> </div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <span class="comment">/* Write the page to the swap file */</span></div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <span class="comment">// Write the page to the swap file</span></div>
 <div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    uio_kinit(&amp;iov, &amp;u, (<span class="keywordtype">void</span> *) PADDR_TO_KVADDR(page_paddr), PAGE_SIZE, free_offset, UIO_WRITE);</div>
 <div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    VOP_WRITE(<a class="code hl_variable" href="swapfile_8c.html#af6b1efa2a7fd34dcc892378c0fd905d0">swapfile</a>, &amp;u);</div>
 <div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    <span class="keywordflow">if</span> (u.uio_resid != 0) {</div>
@@ -208,7 +208,7 @@ $(function(){initNavTree('swapfile_8c_source.html','',''); });
 <div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    }</div>
 <div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    spinlock_release(&amp;<a class="code hl_variable" href="swapfile_8c.html#a55b6bf8799367d472f843afe053a19b9">swaplock</a>);</div>
 <div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span> </div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    <span class="comment">/* Read the page from the swap file */</span></div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    <span class="comment">// Read the page from the swap file</span></div>
 <div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    uio_kinit(&amp;iov, &amp;u, (<span class="keywordtype">void</span> *) PADDR_TO_KVADDR(page_paddr), PAGE_SIZE, swap_offset, UIO_READ);</div>
 <div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    VOP_READ(<a class="code hl_variable" href="swapfile_8c.html#af6b1efa2a7fd34dcc892378c0fd905d0">swapfile</a>, &amp;u);</div>
 <div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    <span class="keywordflow">if</span> (u.uio_resid != 0) {</div>
@@ -239,7 +239,7 @@ $(function(){initNavTree('swapfile_8c_source.html','',''); });
 <div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>        panic(<span class="stringliteral">&quot;swapfile.c: Invalid attempt to free an uninitialized page&quot;</span>);</div>
 <div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    }</div>
 <div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span> </div>
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>    <span class="comment">/* Mark the page as free without zeroing it */</span></div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>    <span class="comment">// Mark the page as free without zeroing it</span></div>
 <div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>    bitmap_unmark(<a class="code hl_variable" href="swapfile_8c.html#a8291e662e29a4e8fb886a2c43e51299a">swapmap</a>, swap_index);</div>
 <div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>    spinlock_release(&amp;<a class="code hl_variable" href="swapfile_8c.html#a55b6bf8799367d472f843afe053a19b9">swaplock</a>);</div>
 <div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>}</div>
@@ -250,7 +250,7 @@ $(function(){initNavTree('swapfile_8c_source.html','',''); });
 <div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>    KASSERT(<a class="code hl_variable" href="swapfile_8c.html#af6b1efa2a7fd34dcc892378c0fd905d0">swapfile</a> != NULL);</div>
 <div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    KASSERT(<a class="code hl_variable" href="swapfile_8c.html#a8291e662e29a4e8fb886a2c43e51299a">swapmap</a> != NULL);</div>
 <div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span> </div>
-<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>    <span class="comment">/* Close the swap file and destroy the bitmap */</span></div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>    <span class="comment">// Close the swap file and destroy the bitmap</span></div>
 <div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>    vfs_close(<a class="code hl_variable" href="swapfile_8c.html#af6b1efa2a7fd34dcc892378c0fd905d0">swapfile</a>);</div>
 <div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>    bitmap_destroy(<a class="code hl_variable" href="swapfile_8c.html#a8291e662e29a4e8fb886a2c43e51299a">swapmap</a>);</div>
 <div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>}</div>

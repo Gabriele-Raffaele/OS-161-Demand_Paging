@@ -1,8 +1,8 @@
 <map id="as_copy" name="as_copy">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,209,76,235"/>
-<area shape="rect" id="Node000002" href="$addrspace_8c.html#ab7c229f21204bb1b44ab76a0713ff01f" title=" " alt="" coords="124,184,202,209"/>
+<area shape="rect" id="Node000001" title="Creates an exact copy of an address space (used for fork)." alt="" coords="5,209,76,235"/>
+<area shape="rect" id="Node000002" href="$addrspace_8c.html#ab7c229f21204bb1b44ab76a0713ff01f" title="Allocate and initialize a new, empty address space." alt="" coords="124,184,202,209"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="75,212,108,205,109,210,76,217"/>
-<area shape="rect" id="Node000016" href="$addrspace_8c.html#a0fe3a41e0fff1baaa9840c0f98d4c3a5" title=" " alt="" coords="421,234,507,260"/>
+<area shape="rect" id="Node000016" href="$addrspace_8c.html#a0fe3a41e0fff1baaa9840c0f98d4c3a5" title="Destroy an address space and free all associated resources." alt="" coords="421,234,507,260"/>
 <area shape="poly" id="edge21_Node000001_Node000016" title=" " alt="" coords="76,221,406,241,406,246,76,227"/>
 <area shape="rect" id="Node000021" href="$segment_8c.html#a0ace4264a97a30146480814b9bc5da5a" title="Destroys the given segment, freeing all associated resources." alt="" coords="555,285,647,311"/>
 <area shape="poly" id="edge48_Node000001_Node000021" title=" " alt="" coords="76,226,124,234,354,266,540,288,539,294,353,271,123,239,76,231"/>
@@ -16,7 +16,7 @@
 <area shape="poly" id="edge9_Node000003_Node000009" title=" " alt="" coords="635,99,680,101,680,107,634,105"/>
 <area shape="rect" id="Node000005" href="$coremap_8c.html#acfe23a6e1152767c3e5d47da8ab5e6ee" title="Allocate contiguous pages for kernel use." alt="" coords="1356,96,1507,121"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1302,69,1370,89,1369,94,1300,74"/>
-<area shape="rect" id="Node000008" href="$pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6" title=" " alt="" coords="1365,45,1498,71"/>
+<area shape="rect" id="Node000008" href="$pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6" title="Mark that the VM subsystem is allowed to sleep in the current context." alt="" coords="1365,45,1498,71"/>
 <area shape="poly" id="edge8_Node000004_Node000008" title=" " alt="" coords="1302,55,1350,55,1350,61,1302,61"/>
 <area shape="rect" id="Node000006" href="$coremap_8c.html#ad531c642425af878e86e88ada8a9424b" title="Find and allocate a contiguous block of freed frames." alt="" coords="1555,96,1692,121"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="1507,106,1539,106,1539,111,1507,111"/>

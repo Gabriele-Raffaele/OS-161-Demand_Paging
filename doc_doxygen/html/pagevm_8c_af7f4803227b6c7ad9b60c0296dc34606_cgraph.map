@@ -1,10 +1,10 @@
 <map id="vm_fault" name="vm_fault">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,431,77,456"/>
+<area shape="rect" id="Node000001" title="Handle a page fault for the current process." alt="" coords="5,431,77,456"/>
 <area shape="rect" id="Node000002" href="$coremap_8c.html#a1ba1ca143d2f3017b6807a8321a3f812" title="Public wrapper for user page allocation." alt="" coords="136,156,251,182"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="47,429,175,194,180,197,52,432"/>
 <area shape="rect" id="Node000011" href="$vmstats_8c.html#a8e0f457e681988784d6623bd513acf93" title="Increments the specified virtual memory statistic." alt="" coords="740,331,872,356"/>
 <area shape="poly" id="edge32_Node000001_Node000011" title=" " alt="" coords="78,454,125,466,251,484,415,498,498,500,575,496,640,484,667,475,689,464,701,454,708,443,714,419,719,392,726,379,737,366,740,363,744,367,741,369,730,381,724,394,719,420,713,445,705,457,692,468,669,480,642,489,575,501,498,505,414,503,250,489,124,471,76,459"/>
-<area shape="rect" id="Node000013" href="$addrspace_8c.html#ad1416bf560307204c3b160a5f2f7acb5" title=" " alt="" coords="133,329,254,355"/>
+<area shape="rect" id="Node000013" href="$addrspace_8c.html#ad1416bf560307204c3b160a5f2f7acb5" title="Locate the segment that contains a given virtual address." alt="" coords="133,329,254,355"/>
 <area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="54,428,85,401,123,372,145,360,147,364,126,376,88,405,58,432"/>
 <area shape="rect" id="Node000014" href="$segment_8c.html#a35ae7faafe04077935329ca737473ded" title="Adds a virtual&#45;to&#45;physical address mapping to a segment&#39;s page table." alt="" coords="331,532,455,558"/>
 <area shape="poly" id="edge14_Node000001_Node000014" title=" " alt="" coords="55,455,85,484,126,510,173,527,222,537,315,544,315,550,221,542,171,532,123,515,82,488,52,459"/>
@@ -20,13 +20,13 @@
 <area shape="poly" id="edge30_Node000001_Node000024" title=" " alt="" coords="47,456,56,489,71,532,94,579,127,619,133,624,130,628,123,623,89,582,66,535,50,490,42,457"/>
 <area shape="rect" id="Node000003" href="$coremap_8c.html#ab4a6082ad90d259ad02afcaa75bc23b6" title="Allocate a single page for a user address space, performing replacement if needed." alt="" coords="326,156,460,182"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="251,166,311,166,311,172,251,172"/>
-<area shape="rect" id="Node000012" href="$pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6" title=" " alt="" coords="326,107,460,132"/>
+<area shape="rect" id="Node000012" href="$pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6" title="Mark that the VM subsystem is allowed to sleep in the current context." alt="" coords="326,107,460,132"/>
 <area shape="poly" id="edge12_Node000002_Node000012" title=" " alt="" coords="248,153,323,134,324,139,249,158"/>
 <area shape="rect" id="Node000004" href="$coremap_8c.html#ad531c642425af878e86e88ada8a9424b" title="Find and allocate a contiguous block of freed frames." alt="" coords="539,131,676,156"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="460,158,523,151,524,156,461,164"/>
 <area shape="rect" id="Node000005" href="$coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d" title="Check whether the coremap has been initialized." alt="" coords="741,105,872,131"/>
 <area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="446,153,475,142,499,128,523,116,575,106,628,102,726,105,726,110,629,107,576,111,525,121,501,133,477,147,448,158"/>
-<area shape="rect" id="Node000006" href="$addrspace_8c.html#a1988d756155145715ef9cc3f535a335d" title=" " alt="" coords="524,29,691,55"/>
+<area shape="rect" id="Node000006" href="$addrspace_8c.html#a1988d756155145715ef9cc3f535a335d" title="Coarse&#45;grained search for a segment containing vaddr." alt="" coords="524,29,691,55"/>
 <area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="456,153,475,143,490,126,498,109,506,91,523,72,543,59,545,64,526,76,511,93,503,111,495,129,478,147,459,158"/>
 <area shape="rect" id="Node000007" href="$segment_8c.html#af1d394fbb006295e18d7d083357930ba" title="Marks a page of a segment as swapped out." alt="" coords="555,180,660,206"/>
 <area shape="poly" id="edge7_Node000003_Node000007" title=" " alt="" coords="461,174,539,183,539,188,460,179"/>

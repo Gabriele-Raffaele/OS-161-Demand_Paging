@@ -1,5 +1,5 @@
 <map id="addrspace_t" name="addrspace_t">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,239,98,265"/>
+<area shape="rect" id="Node000001" title="Data structure representing a process&#39;s virtual address space." alt="" coords="5,239,98,265"/>
 <area shape="rect" id="Node000002" href="$structps__t.html" title=" " alt="" coords="28,102,75,128"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="54,143,54,239,49,239,49,143"/>
 <area shape="rect" id="Node000003" href="$structpt__t.html" title=" " alt="" coords="30,5,73,31"/>

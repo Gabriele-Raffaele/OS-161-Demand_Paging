@@ -1,5 +1,5 @@
 <map id="as_define_stack" name="as_define_stack">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,68,122,94"/>
+<area shape="rect" id="Node000001" title="Defines and initializes the stack region." alt="" coords="5,68,122,94"/>
 <area shape="rect" id="Node000002" href="$segment_8c.html#a76d35656fe7ae7594426849cb1d9228d" title="Creates a new segment." alt="" coords="341,44,426,70"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,74,325,58,326,64,123,79"/>
 <area shape="rect" id="Node000016" href="$segment_8c.html#af937af1fcc98521e39ae52004c676f44" title="Defines a stack segment and allocates its page table." alt="" coords="170,93,293,119"/>
@@ -12,7 +12,7 @@
 <area shape="poly" id="edge9_Node000003_Node000009" title=" " alt="" coords="542,91,598,112,597,117,540,96"/>
 <area shape="rect" id="Node000005" href="$coremap_8c.html#acfe23a6e1152767c3e5d47da8ab5e6ee" title="Allocate contiguous pages for kernel use." alt="" coords="1214,7,1364,32"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1166,44,1211,34,1213,39,1167,49"/>
-<area shape="rect" id="Node000008" href="$pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6" title=" " alt="" coords="1222,56,1356,82"/>
+<area shape="rect" id="Node000008" href="$pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6" title="Mark that the VM subsystem is allowed to sleep in the current context." alt="" coords="1222,56,1356,82"/>
 <area shape="poly" id="edge8_Node000004_Node000008" title=" " alt="" coords="1166,58,1207,60,1207,66,1166,63"/>
 <area shape="rect" id="Node000006" href="$coremap_8c.html#ad531c642425af878e86e88ada8a9424b" title="Find and allocate a contiguous block of freed frames." alt="" coords="1412,5,1550,31"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="1365,16,1396,16,1397,21,1365,22"/>

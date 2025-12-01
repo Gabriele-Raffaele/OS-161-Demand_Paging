@@ -26,7 +26,7 @@
 <area shape="poly" id="edge18_Node000010_Node000015" title=" " alt="" coords="197,290,228,290,228,296,197,296"/>
 <area shape="rect" id="Node000012" href="$coremap_8c.html#acfe23a6e1152767c3e5d47da8ab5e6ee" title="Allocate contiguous pages for kernel use." alt="" coords="870,331,1021,356"/>
 <area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="820,377,883,359,884,364,822,382"/>
-<area shape="rect" id="Node000014" href="$pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6" title=" " alt="" coords="879,380,1012,406"/>
+<area shape="rect" id="Node000014" href="$pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6" title="Mark that the VM subsystem is allowed to sleep in the current context." alt="" coords="879,380,1012,406"/>
 <area shape="poly" id="edge17_Node000011_Node000014" title=" " alt="" coords="823,390,864,390,864,396,823,396"/>
 <area shape="poly" id="edge16_Node000012_Node000005" title=" " alt="" coords="1021,328,1238,292,1239,297,1021,334"/>
 <area shape="rect" id="Node000013" href="$coremap_8c.html#ad531c642425af878e86e88ada8a9424b" title="Find and allocate a contiguous block of freed frames." alt="" coords="1069,344,1206,370"/>

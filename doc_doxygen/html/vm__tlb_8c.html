@@ -186,7 +186,7 @@ Here is the caller graph for this function:</div>
 <area shape="rect" title="Implements round&#45;robin replacement policy for the TLB." alt="" coords="268,5,434,46"/>
 <area shape="rect" href="vm__tlb_8c.html#a592b2679176626ad5fa3017b34a0deda" title="Writes a virtual&#45;to&#45;physical mapping into the TLB." alt="" coords="125,13,220,38"/>
 <area shape="poly" title=" " alt="" coords="252,28,220,28,220,23,252,23"/>
-<area shape="rect" href="pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606" title=" " alt="" coords="5,13,77,38"/>
+<area shape="rect" href="pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606" title="Handle a page fault for the current process." alt="" coords="5,13,77,38"/>
 <area shape="poly" title=" " alt="" coords="109,28,77,28,77,23,109,23"/>
 </map>
 </div>
@@ -226,7 +226,7 @@ Here is the caller graph for this function:</div>
 <div class="center"><img src="vm__tlb_8c_a8031641e46fd36c994fad8c82b41e888_icgraph.png" border="0" usemap="#avm__tlb_8c_a8031641e46fd36c994fad8c82b41e888_icgraph" loading="lazy" alt=""/></div>
 <map name="avm__tlb_8c_a8031641e46fd36c994fad8c82b41e888_icgraph" id="avm__tlb_8c_a8031641e46fd36c994fad8c82b41e888_icgraph">
 <area shape="rect" title="Invalidates all entries in the TLB." alt="" coords="142,5,310,31"/>
-<area shape="rect" href="addrspace_8c.html#af892b2f2fa44c39bf7916e53833524d1" title=" " alt="" coords="5,5,94,31"/>
+<area shape="rect" href="addrspace_8c.html#af892b2f2fa44c39bf7916e53833524d1" title="Activate the current process address space on the CPU." alt="" coords="5,5,94,31"/>
 <area shape="poly" title=" " alt="" coords="126,21,94,21,94,16,126,16"/>
 </map>
 </div>
@@ -273,7 +273,7 @@ Here is the caller graph for this function:</div>
 <div class="center"><img src="vm__tlb_8c_ad3097c84b8f939de3c8d889e8ae13722_icgraph.png" border="0" usemap="#avm__tlb_8c_ad3097c84b8f939de3c8d889e8ae13722_icgraph" loading="lazy" alt=""/></div>
 <map name="avm__tlb_8c_ad3097c84b8f939de3c8d889e8ae13722_icgraph" id="avm__tlb_8c_ad3097c84b8f939de3c8d889e8ae13722_icgraph">
 <area shape="rect" title="Reads the content of the current TLB victim entry." alt="" coords="125,5,262,31"/>
-<area shape="rect" href="pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606" title=" " alt="" coords="5,5,77,31"/>
+<area shape="rect" href="pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606" title="Handle a page fault for the current process." alt="" coords="5,5,77,31"/>
 <area shape="poly" title=" " alt="" coords="109,21,77,21,77,16,109,16"/>
 </map>
 </div>
@@ -297,7 +297,7 @@ Here is the caller graph for this function:</div>
 
 <p>Resets the current victim index used by the TLB round-robin replacement algorithm. </p>
 <p>This function sets the victim pointer to 0, initializing the TLB replacement policy at system bootstrap.</p>
-<p>Typically called by <a class="el" href="pagevm_8c.html#afbe8484429bff9c5cc21ad43dfaf9b00">vm_bootstrap()</a> during OS initialization. </p>
+<p>Typically called by <a class="el" href="pagevm_8c.html#afbe8484429bff9c5cc21ad43dfaf9b00" title="Initialize the demand-paging VM subsystem.">vm_bootstrap()</a> during OS initialization. </p>
 
 <p class="definition">Definition at line <a class="el" href="vm__tlb_8c_source.html#l00062">62</a> of file <a class="el" href="vm__tlb_8c_source.html">vm_tlb.c</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   62</span>                                   {</div>
@@ -311,7 +311,7 @@ Here is the caller graph for this function:</div>
 <div class="center"><img src="vm__tlb_8c_a2a18a14a2710d10de62c7295d0414c2e_icgraph.png" border="0" usemap="#avm__tlb_8c_a2a18a14a2710d10de62c7295d0414c2e_icgraph" loading="lazy" alt=""/></div>
 <map name="avm__tlb_8c_a2a18a14a2710d10de62c7295d0414c2e_icgraph" id="avm__tlb_8c_a2a18a14a2710d10de62c7295d0414c2e_icgraph">
 <area shape="rect" title="Resets the current victim index used by the TLB round&#45;robin replacement algorithm." alt="" coords="154,5,297,46"/>
-<area shape="rect" href="pagevm_8c.html#afbe8484429bff9c5cc21ad43dfaf9b00" title=" " alt="" coords="5,13,106,38"/>
+<area shape="rect" href="pagevm_8c.html#afbe8484429bff9c5cc21ad43dfaf9b00" title="Initialize the demand&#45;paging VM subsystem." alt="" coords="5,13,106,38"/>
 <area shape="poly" title=" " alt="" coords="138,28,106,28,106,23,138,23"/>
 </map>
 </div>
@@ -391,7 +391,7 @@ Here is the caller graph for this function:</div>
 <div class="center"><img src="vm__tlb_8c_a592b2679176626ad5fa3017b34a0deda_icgraph.png" border="0" usemap="#avm__tlb_8c_a592b2679176626ad5fa3017b34a0deda_icgraph" loading="lazy" alt=""/></div>
 <map name="avm__tlb_8c_a592b2679176626ad5fa3017b34a0deda_icgraph" id="avm__tlb_8c_a592b2679176626ad5fa3017b34a0deda_icgraph">
 <area shape="rect" title="Writes a virtual&#45;to&#45;physical mapping into the TLB." alt="" coords="125,5,220,31"/>
-<area shape="rect" href="pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606" title=" " alt="" coords="5,5,77,31"/>
+<area shape="rect" href="pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606" title="Handle a page fault for the current process." alt="" coords="5,5,77,31"/>
 <area shape="poly" title=" " alt="" coords="109,21,77,21,77,16,109,16"/>
 </map>
 </div>
@@ -442,7 +442,7 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Authors: Gabriele Raffaele, Alessia Cancemi - 2025 TLB high-level handling, including replacement policy Index of current victim, to be replaced in TLB </p>
+<p>Index of current victim, to be replaced in TLB </p>
 
 <p class="definition">Definition at line <a class="el" href="vm__tlb_8c_source.html#l00015">15</a> of file <a class="el" href="vm__tlb_8c_source.html">vm_tlb.c</a>.</p>
 

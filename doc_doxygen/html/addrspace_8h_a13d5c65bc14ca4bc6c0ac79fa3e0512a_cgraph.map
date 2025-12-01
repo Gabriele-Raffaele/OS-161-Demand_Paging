@@ -1,5 +1,5 @@
 <map id="as_destroy" name="as_destroy">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,53,91,79"/>
+<area shape="rect" id="Node000001" title="Destroys an address space and frees associated resources." alt="" coords="5,53,91,79"/>
 <area shape="rect" id="Node000002" href="$kmalloc_8c.html#a069f85a5001d71bc44d8be6532a4e432" title=" " alt="" coords="443,64,493,90"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,64,361,69,428,72,428,77,361,74,91,69"/>
 <area shape="rect" id="Node000010" href="$segment_8c.html#a0ace4264a97a30146480814b9bc5da5a" title="Destroys the given segment, freeing all associated resources." alt="" coords="139,91,231,116"/>

@@ -151,16 +151,27 @@ Include dependency graph for addrspace.c:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:ab7c229f21204bb1b44ab76a0713ff01f" id="r_ab7c229f21204bb1b44ab76a0713ff01f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structaddrspace__t.html">addrspace_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab7c229f21204bb1b44ab76a0713ff01f">as_create</a> (void)</td></tr>
+<tr class="memdesc:ab7c229f21204bb1b44ab76a0713ff01f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocate and initialize a new, empty address space.  <br /></td></tr>
 <tr class="memitem:a0fe3a41e0fff1baaa9840c0f98d4c3a5" id="r_a0fe3a41e0fff1baaa9840c0f98d4c3a5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0fe3a41e0fff1baaa9840c0f98d4c3a5">as_destroy</a> (<a class="el" href="structaddrspace__t.html">addrspace_t</a> *as)</td></tr>
+<tr class="memdesc:a0fe3a41e0fff1baaa9840c0f98d4c3a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroy an address space and free all associated resources.  <br /></td></tr>
 <tr class="memitem:af892b2f2fa44c39bf7916e53833524d1" id="r_af892b2f2fa44c39bf7916e53833524d1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af892b2f2fa44c39bf7916e53833524d1">as_activate</a> (void)</td></tr>
+<tr class="memdesc:af892b2f2fa44c39bf7916e53833524d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Activate the current process address space on the CPU.  <br /></td></tr>
 <tr class="memitem:ab592661c2ff9564382d18a6cbfcb413c" id="r_ab592661c2ff9564382d18a6cbfcb413c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab592661c2ff9564382d18a6cbfcb413c">as_deactivate</a> (void)</td></tr>
+<tr class="memdesc:ab592661c2ff9564382d18a6cbfcb413c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deactivate the current process address space.  <br /></td></tr>
 <tr class="memitem:abb34eec3d9a85e6f6c877654863ff4e6" id="r_abb34eec3d9a85e6f6c877654863ff4e6"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abb34eec3d9a85e6f6c877654863ff4e6">as_copy</a> (<a class="el" href="structaddrspace__t.html">addrspace_t</a> *old_as, <a class="el" href="structaddrspace__t.html">addrspace_t</a> **ret)</td></tr>
+<tr class="memdesc:abb34eec3d9a85e6f6c877654863ff4e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a deep copy of an existing address space.  <br /></td></tr>
 <tr class="memitem:adfafc791395b81f6b800c9c5d3009d0f" id="r_adfafc791395b81f6b800c9c5d3009d0f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adfafc791395b81f6b800c9c5d3009d0f">as_prepare_load</a> (<a class="el" href="structaddrspace__t.html">addrspace_t</a> *as)</td></tr>
+<tr class="memdesc:adfafc791395b81f6b800c9c5d3009d0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare the address space to receive code/data segments.  <br /></td></tr>
 <tr class="memitem:adba7e3be407d65e1a4dbd89b1ef26e10" id="r_adba7e3be407d65e1a4dbd89b1ef26e10"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adba7e3be407d65e1a4dbd89b1ef26e10">as_complete_load</a> (<a class="el" href="structaddrspace__t.html">addrspace_t</a> *as)</td></tr>
+<tr class="memdesc:adba7e3be407d65e1a4dbd89b1ef26e10"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finalize the loading phase for an address space.  <br /></td></tr>
 <tr class="memitem:aa04e6aab1d6f6f2f6d2d1a3a841c0ea8" id="r_aa04e6aab1d6f6f2f6d2d1a3a841c0ea8"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa04e6aab1d6f6f2f6d2d1a3a841c0ea8">as_define_region</a> (<a class="el" href="structaddrspace__t.html">addrspace_t</a> *as, vaddr_t vaddr, size_t memsize, size_t file_size, off_t offset, struct vnode *v, int readable, int writeable, int executable)</td></tr>
+<tr class="memdesc:aa04e6aab1d6f6f2f6d2d1a3a841c0ea8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines a memory region (segment) within the address space.  <br /></td></tr>
 <tr class="memitem:a471c1d9932aee8b4c2a5143acd6cd2e7" id="r_a471c1d9932aee8b4c2a5143acd6cd2e7"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a471c1d9932aee8b4c2a5143acd6cd2e7">as_define_stack</a> (<a class="el" href="structaddrspace__t.html">addrspace_t</a> *as, vaddr_t *initstackptr)</td></tr>
+<tr class="memdesc:a471c1d9932aee8b4c2a5143acd6cd2e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define and initialize the user stack region.  <br /></td></tr>
 <tr class="memitem:ad1416bf560307204c3b160a5f2f7acb5" id="r_ad1416bf560307204c3b160a5f2f7acb5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structps__t.html">ps_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad1416bf560307204c3b160a5f2f7acb5">as_find_segment</a> (<a class="el" href="structaddrspace__t.html">addrspace_t</a> *as, vaddr_t vaddr)</td></tr>
+<tr class="memdesc:ad1416bf560307204c3b160a5f2f7acb5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Locate the segment that contains a given virtual address.  <br /></td></tr>
 <tr class="memitem:a1988d756155145715ef9cc3f535a335d" id="r_a1988d756155145715ef9cc3f535a335d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structps__t.html">ps_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1988d756155145715ef9cc3f535a335d">as_find_segment_coarse</a> (<a class="el" href="structaddrspace__t.html">addrspace_t</a> *as, vaddr_t vaddr)</td></tr>
+<tr class="memdesc:a1988d756155145715ef9cc3f535a335d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Coarse-grained search for a segment containing <code class="param">vaddr</code>.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="af892b2f2fa44c39bf7916e53833524d1" name="af892b2f2fa44c39bf7916e53833524d1"></a>
@@ -177,7 +188,9 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Activate the current process address space on the CPU.</p>
+
+<p>Activate the current process address space on the CPU. </p>
+<p>Activates the current process's address space.</p>
 <p>Loads the TLB with the entries corresponding to <code>curproc's</code> address space and invalidates any old translations. </p>
 
 <p class="definition">Definition at line <a class="el" href="addrspace_8c_source.html#l00127">127</a> of file <a class="el" href="addrspace_8c_source.html">addrspace.c</a>.</p>
@@ -210,7 +223,7 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">  154</span>    splx(spl);</div>
 <div class="line"><span class="lineno">  155</span><span class="preprocessor">#endif</span></div>
 <div class="line"><span class="lineno">  156</span>}</div>
-<div class="ttc" id="astructaddrspace__t_html"><div class="ttname"><a href="structaddrspace__t.html">addrspace_t</a></div><div class="ttdef"><b>Definition</b> <a href="addrspace_8h_source.html#l00063">addrspace.h:63</a></div></div>
+<div class="ttc" id="astructaddrspace__t_html"><div class="ttname"><a href="structaddrspace__t.html">addrspace_t</a></div><div class="ttdoc">Data structure representing a process&#39;s virtual address space.</div><div class="ttdef"><b>Definition</b> <a href="addrspace_8h_source.html#l00063">addrspace.h:63</a></div></div>
 <div class="ttc" id="avm__tlb_8c_html_a8031641e46fd36c994fad8c82b41e888"><div class="ttname"><a href="vm__tlb_8c.html#a8031641e46fd36c994fad8c82b41e888">vm_tlb_invalidate_entries</a></div><div class="ttdeci">void vm_tlb_invalidate_entries()</div><div class="ttdoc">Invalidates all entries in the TLB.</div><div class="ttdef"><b>Definition</b> <a href="vm__tlb_8c_source.html#l00046">vm_tlb.c:46</a></div></div>
 <div class="ttc" id="avmstats_8c_html_a8e0f457e681988784d6623bd513acf93"><div class="ttname"><a href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93">vmstats_increment</a></div><div class="ttdeci">void vmstats_increment(unsigned int stat_index)</div><div class="ttdoc">Increments the specified virtual memory statistic.</div><div class="ttdef"><b>Definition</b> <a href="vmstats_8c_source.html#l00067">vmstats.c:67</a></div></div>
 <div class="ttc" id="avmstats_8h_html_a4ae83667009bdd3e42fefc57d703d04ba699420bc284c0cecd9d65ec226689a90"><div class="ttname"><a href="vmstats_8h.html#a4ae83667009bdd3e42fefc57d703d04ba699420bc284c0cecd9d65ec226689a90">VMSTAT_TLB_INVALIDATION</a></div><div class="ttdeci">@ VMSTAT_TLB_INVALIDATION</div><div class="ttdef"><b>Definition</b> <a href="vmstats_8h_source.html#l00015">vmstats.h:15</a></div></div>
@@ -221,7 +234,7 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="addrspace_8c_af892b2f2fa44c39bf7916e53833524d1_cgraph.png" border="0" usemap="#aaddrspace_8c_af892b2f2fa44c39bf7916e53833524d1_cgraph" loading="lazy" alt=""/></div>
 <map name="aaddrspace_8c_af892b2f2fa44c39bf7916e53833524d1_cgraph" id="aaddrspace_8c_af892b2f2fa44c39bf7916e53833524d1_cgraph">
-<area shape="rect" title=" " alt="" coords="5,31,94,56"/>
+<area shape="rect" title="Activate the current process address space on the CPU." alt="" coords="5,31,94,56"/>
 <area shape="rect" href="vm__tlb_8c.html#a8031641e46fd36c994fad8c82b41e888" title="Invalidates all entries in the TLB." alt="" coords="142,5,310,31"/>
 <area shape="poly" title=" " alt="" coords="94,35,126,30,126,35,95,40"/>
 <area shape="rect" href="vmstats_8c.html#a8e0f457e681988784d6623bd513acf93" title="Increments the specified virtual memory statistic." alt="" coords="160,55,292,80"/>
@@ -245,7 +258,9 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Finalize the loading phase for an address space.</p>
+
+<p>Finalize the loading phase for an address space. </p>
+<p>Completes executable loading operations.</p>
 <p>Called after all ELF segments have been loaded. It restores the final protection bits for each region.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -282,7 +297,9 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Create a deep copy of an existing address space.</p>
+
+<p>Create a deep copy of an existing address space. </p>
+<p>Creates an exact copy of an address space (used for fork).</p>
 <p>Used when forking a process: duplicates regions and their page tables (or segments) from <code class="param">old</code> into a new address space.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -336,24 +353,24 @@ Here is the call graph for this function:</div>
 <div class="line"><span class="lineno">  227</span>    *ret = new_as;</div>
 <div class="line"><span class="lineno">  228</span>    <span class="keywordflow">return</span> 0;</div>
 <div class="line"><span class="lineno">  229</span>}</div>
-<div class="ttc" id="aaddrspace_8c_html_a0fe3a41e0fff1baaa9840c0f98d4c3a5"><div class="ttname"><a href="#a0fe3a41e0fff1baaa9840c0f98d4c3a5">as_destroy</a></div><div class="ttdeci">void as_destroy(addrspace_t *as)</div><div class="ttdef"><b>Definition</b> <a href="addrspace_8c_source.html#l00092">addrspace.c:92</a></div></div>
-<div class="ttc" id="aaddrspace_8c_html_ab7c229f21204bb1b44ab76a0713ff01f"><div class="ttname"><a href="#ab7c229f21204bb1b44ab76a0713ff01f">as_create</a></div><div class="ttdeci">addrspace_t * as_create(void)</div><div class="ttdef"><b>Definition</b> <a href="addrspace_8c_source.html#l00065">addrspace.c:65</a></div></div>
-<div class="ttc" id="asegment_8c_html_a0839619eeb1ad182b7ad8fa857807c7b"><div class="ttname"><a href="segment_8c.html#a0839619eeb1ad182b7ad8fa857807c7b">seg_copy</a></div><div class="ttdeci">int seg_copy(ps_t *src, ps_t **dest)</div><div class="ttdoc">Performs a deep copy of a segment into a destination segment.</div><div class="ttdef"><b>Definition</b> <a href="segment_8c_source.html#l00202">segment.c:202</a></div></div>
-<div class="ttc" id="asegment_8c_html_a0ace4264a97a30146480814b9bc5da5a"><div class="ttname"><a href="segment_8c.html#a0ace4264a97a30146480814b9bc5da5a">seg_destroy</a></div><div class="ttdeci">void seg_destroy(ps_t *proc_seg)</div><div class="ttdoc">Destroys the given segment, freeing all associated resources.</div><div class="ttdef"><b>Definition</b> <a href="segment_8c_source.html#l00557">segment.c:557</a></div></div>
+<div class="ttc" id="aaddrspace_8c_html_a0fe3a41e0fff1baaa9840c0f98d4c3a5"><div class="ttname"><a href="#a0fe3a41e0fff1baaa9840c0f98d4c3a5">as_destroy</a></div><div class="ttdeci">void as_destroy(addrspace_t *as)</div><div class="ttdoc">Destroy an address space and free all associated resources.</div><div class="ttdef"><b>Definition</b> <a href="addrspace_8c_source.html#l00092">addrspace.c:92</a></div></div>
+<div class="ttc" id="aaddrspace_8c_html_ab7c229f21204bb1b44ab76a0713ff01f"><div class="ttname"><a href="#ab7c229f21204bb1b44ab76a0713ff01f">as_create</a></div><div class="ttdeci">addrspace_t * as_create(void)</div><div class="ttdoc">Allocate and initialize a new, empty address space.</div><div class="ttdef"><b>Definition</b> <a href="addrspace_8c_source.html#l00065">addrspace.c:65</a></div></div>
+<div class="ttc" id="asegment_8c_html_a0839619eeb1ad182b7ad8fa857807c7b"><div class="ttname"><a href="segment_8c.html#a0839619eeb1ad182b7ad8fa857807c7b">seg_copy</a></div><div class="ttdeci">int seg_copy(ps_t *src, ps_t **dest)</div><div class="ttdoc">Performs a deep copy of a segment into a destination segment.</div><div class="ttdef"><b>Definition</b> <a href="segment_8c_source.html#l00201">segment.c:201</a></div></div>
+<div class="ttc" id="asegment_8c_html_a0ace4264a97a30146480814b9bc5da5a"><div class="ttname"><a href="segment_8c.html#a0ace4264a97a30146480814b9bc5da5a">seg_destroy</a></div><div class="ttdeci">void seg_destroy(ps_t *proc_seg)</div><div class="ttdoc">Destroys the given segment, freeing all associated resources.</div><div class="ttdef"><b>Definition</b> <a href="segment_8c_source.html#l00556">segment.c:556</a></div></div>
 <div class="ttc" id="astructaddrspace__t_html_a23b0f019e5cedbc068b4c5beb6d9f13c"><div class="ttname"><a href="structaddrspace__t.html#a23b0f019e5cedbc068b4c5beb6d9f13c">addrspace_t::seg_data</a></div><div class="ttdeci">ps_t * seg_data</div><div class="ttdef"><b>Definition</b> <a href="addrspace_8h_source.html#l00076">addrspace.h:76</a></div></div>
 <div class="ttc" id="astructaddrspace__t_html_a4b5337db16cbb87456766d0e3f44af4a"><div class="ttname"><a href="structaddrspace__t.html#a4b5337db16cbb87456766d0e3f44af4a">addrspace_t::seg_stack</a></div><div class="ttdeci">ps_t * seg_stack</div><div class="ttdef"><b>Definition</b> <a href="addrspace_8h_source.html#l00077">addrspace.h:77</a></div></div>
 <div class="ttc" id="astructaddrspace__t_html_a6b3d962f05324d8ed9bb4276c196e1d8"><div class="ttname"><a href="structaddrspace__t.html#a6b3d962f05324d8ed9bb4276c196e1d8">addrspace_t::seg_code</a></div><div class="ttdeci">ps_t * seg_code</div><div class="ttdef"><b>Definition</b> <a href="addrspace_8h_source.html#l00075">addrspace.h:75</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="addrspace_8c_source.html#l00065">as_create()</a>, <a class="el" href="addrspace_8c_source.html#l00092">as_destroy()</a>, <a class="el" href="addrspace_8h_source.html#l00075">addrspace_t::seg_code</a>, <a class="el" href="segment_8c_source.html#l00202">seg_copy()</a>, <a class="el" href="addrspace_8h_source.html#l00076">addrspace_t::seg_data</a>, <a class="el" href="segment_8c_source.html#l00557">seg_destroy()</a>, and <a class="el" href="addrspace_8h_source.html#l00077">addrspace_t::seg_stack</a>.</p>
+<p class="reference">References <a class="el" href="addrspace_8c_source.html#l00065">as_create()</a>, <a class="el" href="addrspace_8c_source.html#l00092">as_destroy()</a>, <a class="el" href="addrspace_8h_source.html#l00075">addrspace_t::seg_code</a>, <a class="el" href="segment_8c_source.html#l00201">seg_copy()</a>, <a class="el" href="addrspace_8h_source.html#l00076">addrspace_t::seg_data</a>, <a class="el" href="segment_8c_source.html#l00556">seg_destroy()</a>, and <a class="el" href="addrspace_8h_source.html#l00077">addrspace_t::seg_stack</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="addrspace_8c_abb34eec3d9a85e6f6c877654863ff4e6_cgraph.png" border="0" usemap="#aaddrspace_8c_abb34eec3d9a85e6f6c877654863ff4e6_cgraph" loading="lazy" alt=""/></div>
 <map name="aaddrspace_8c_abb34eec3d9a85e6f6c877654863ff4e6_cgraph" id="aaddrspace_8c_abb34eec3d9a85e6f6c877654863ff4e6_cgraph">
-<area shape="rect" title=" " alt="" coords="5,209,76,235"/>
-<area shape="rect" href="addrspace_8c.html#ab7c229f21204bb1b44ab76a0713ff01f" title=" " alt="" coords="124,184,202,209"/>
+<area shape="rect" title="Create a deep copy of an existing address space." alt="" coords="5,209,76,235"/>
+<area shape="rect" href="addrspace_8c.html#ab7c229f21204bb1b44ab76a0713ff01f" title="Allocate and initialize a new, empty address space." alt="" coords="124,184,202,209"/>
 <area shape="poly" title=" " alt="" coords="75,212,108,205,109,210,76,217"/>
-<area shape="rect" href="addrspace_8c.html#a0fe3a41e0fff1baaa9840c0f98d4c3a5" title=" " alt="" coords="421,234,507,260"/>
+<area shape="rect" href="addrspace_8c.html#a0fe3a41e0fff1baaa9840c0f98d4c3a5" title="Destroy an address space and free all associated resources." alt="" coords="421,234,507,260"/>
 <area shape="poly" title=" " alt="" coords="76,221,406,241,406,246,76,227"/>
 <area shape="rect" href="segment_8c.html#a0ace4264a97a30146480814b9bc5da5a" title="Destroys the given segment, freeing all associated resources." alt="" coords="555,285,647,311"/>
 <area shape="poly" title=" " alt="" coords="76,226,124,234,354,266,540,288,539,294,353,271,123,239,76,231"/>
@@ -367,7 +384,7 @@ Here is the call graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="635,99,680,101,680,107,634,105"/>
 <area shape="rect" href="coremap_8c.html#acfe23a6e1152767c3e5d47da8ab5e6ee" title="Allocate contiguous pages for kernel use." alt="" coords="1356,96,1507,121"/>
 <area shape="poly" title=" " alt="" coords="1302,69,1370,89,1369,94,1300,74"/>
-<area shape="rect" href="pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6" title=" " alt="" coords="1365,45,1498,71"/>
+<area shape="rect" href="pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6" title="Mark that the VM subsystem is allowed to sleep in the current context." alt="" coords="1365,45,1498,71"/>
 <area shape="poly" title=" " alt="" coords="1302,55,1350,55,1350,61,1302,61"/>
 <area shape="rect" href="coremap_8c.html#ad531c642425af878e86e88ada8a9424b" title="Find and allocate a contiguous block of freed frames." alt="" coords="1555,96,1692,121"/>
 <area shape="poly" title=" " alt="" coords="1507,106,1539,106,1539,111,1507,111"/>
@@ -449,7 +466,10 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Authors: Alessia Cancemi - 2025 Memory allocator based on demand paging Allocate and initialize a new, empty address space.</p>
+
+<p>Allocate and initialize a new, empty address space. </p>
+<p>Creates a new empty address space.</p>
+<p>Authors: Alessia Cancemi - 2025 Memory allocator based on demand paging </p>
 <p>Initializes the data structures used to describe the code, data and stack segments.</p>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to the newly allocated address space on success, or NULL on ENOMEM. </dd></dl>
 
@@ -480,7 +500,7 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="addrspace_8c_ab7c229f21204bb1b44ab76a0713ff01f_cgraph.png" border="0" usemap="#aaddrspace_8c_ab7c229f21204bb1b44ab76a0713ff01f_cgraph" loading="lazy" alt=""/></div>
 <map name="aaddrspace_8c_ab7c229f21204bb1b44ab76a0713ff01f_cgraph" id="aaddrspace_8c_ab7c229f21204bb1b44ab76a0713ff01f_cgraph">
-<area shape="rect" title=" " alt="" coords="5,81,84,107"/>
+<area shape="rect" title="Allocate and initialize a new, empty address space." alt="" coords="5,81,84,107"/>
 <area shape="rect" href="kmalloc_8c.html#abcadc9c338f26c6c02616608dc6d81d3" title=" " alt="" coords="132,81,198,107"/>
 <area shape="poly" title=" " alt="" coords="84,92,116,92,116,97,84,97"/>
 <area shape="rect" href="coremap_8c.html#afc1a189c35c382a24cd5876d86c862c0" title="Kernel&#45;facing wrapper to allocate npages kernel pages." alt="" coords="726,56,823,82"/>
@@ -489,7 +509,7 @@ Here is the call graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="199,103,256,124,254,129,198,108"/>
 <area shape="rect" href="coremap_8c.html#acfe23a6e1152767c3e5d47da8ab5e6ee" title="Allocate contiguous pages for kernel use." alt="" coords="871,7,1022,32"/>
 <area shape="poly" title=" " alt="" coords="821,53,884,35,885,40,823,58"/>
-<area shape="rect" href="pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6" title=" " alt="" coords="880,56,1013,82"/>
+<area shape="rect" href="pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6" title="Mark that the VM subsystem is allowed to sleep in the current context." alt="" coords="880,56,1013,82"/>
 <area shape="poly" title=" " alt="" coords="824,66,865,66,865,72,824,72"/>
 <area shape="rect" href="coremap_8c.html#ad531c642425af878e86e88ada8a9424b" title="Find and allocate a contiguous block of freed frames." alt="" coords="1070,5,1207,31"/>
 <area shape="poly" title=" " alt="" coords="1022,16,1054,16,1054,21,1022,22"/>
@@ -520,8 +540,8 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="addrspace_8c_ab7c229f21204bb1b44ab76a0713ff01f_icgraph.png" border="0" usemap="#aaddrspace_8c_ab7c229f21204bb1b44ab76a0713ff01f_icgraph" loading="lazy" alt=""/></div>
 <map name="aaddrspace_8c_ab7c229f21204bb1b44ab76a0713ff01f_icgraph" id="aaddrspace_8c_ab7c229f21204bb1b44ab76a0713ff01f_icgraph">
-<area shape="rect" title=" " alt="" coords="124,5,202,31"/>
-<area shape="rect" href="addrspace_8c.html#abb34eec3d9a85e6f6c877654863ff4e6" title=" " alt="" coords="5,5,76,31"/>
+<area shape="rect" title="Allocate and initialize a new, empty address space." alt="" coords="124,5,202,31"/>
+<area shape="rect" href="addrspace_8c.html#abb34eec3d9a85e6f6c877654863ff4e6" title="Create a deep copy of an existing address space." alt="" coords="5,5,76,31"/>
 <area shape="poly" title=" " alt="" coords="109,21,76,21,76,16,109,16"/>
 </map>
 </div>
@@ -542,7 +562,9 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Deactivate the current process address space.</p>
+
+<p>Deactivate the current process address space. </p>
+<p>Deactivates the current process's address space.</p>
 <p>Invalidates TLB entries associated with the current address space so that they are not used while the space is being modified or destroyed. </p>
 
 <p class="definition">Definition at line <a class="el" href="addrspace_8c_source.html#l00165">165</a> of file <a class="el" href="addrspace_8c_source.html">addrspace.c</a>.</p>
@@ -609,6 +631,8 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Defines a memory region (segment) within the address space. </p>
 <p>Set up a memory segment at the virtual address VADDR with a size of MEMSIZE. The segment in memory will range from VADDR up to (but not including) VADDR + MEMSIZE.</p>
 <p>The flags READABLE, WRITEABLE, and EXECUTABLE are set if the segment should have read, write, or execute permissions, respectively. These flags are currently placeholders and are not yet implemented. When implementing the VM system, these flags may be used to enforce specific permissions. </p>
 
@@ -662,16 +686,16 @@ Here is the caller graph for this function:</div>
 <div class="line"><span class="lineno">  337</span> </div>
 <div class="line"><span class="lineno">  338</span>    <span class="keywordflow">return</span> ENOSYS;  <span class="comment">// Return a &#39;function not implemented&#39; error code</span></div>
 <div class="line"><span class="lineno">  339</span>}</div>
-<div class="ttc" id="asegment_8c_html_a76d35656fe7ae7594426849cb1d9228d"><div class="ttname"><a href="segment_8c.html#a76d35656fe7ae7594426849cb1d9228d">seg_create</a></div><div class="ttdeci">ps_t * seg_create(void)</div><div class="ttdoc">Creates a new segment.</div><div class="ttdef"><b>Definition</b> <a href="segment_8c_source.html#l00025">segment.c:25</a></div></div>
-<div class="ttc" id="asegment_8c_html_ad4b79ef1b6f596dbcbcce0d3a01e21df"><div class="ttname"><a href="segment_8c.html#ad4b79ef1b6f596dbcbcce0d3a01e21df">seg_define</a></div><div class="ttdeci">int seg_define(ps_t *proc_seg, size_t seg_size_bytes, off_t file_offset, vaddr_t base_vaddr, size_t num_pages, size_t seg_size_words, struct vnode *elf_vnode, char read, char write, char execute)</div><div class="ttdoc">Defines the fields of a segment using parameters from the caller.</div><div class="ttdef"><b>Definition</b> <a href="segment_8c_source.html#l00074">segment.c:74</a></div></div>
+<div class="ttc" id="asegment_8c_html_a76d35656fe7ae7594426849cb1d9228d"><div class="ttname"><a href="segment_8c.html#a76d35656fe7ae7594426849cb1d9228d">seg_create</a></div><div class="ttdeci">ps_t * seg_create(void)</div><div class="ttdoc">Creates a new segment.</div><div class="ttdef"><b>Definition</b> <a href="segment_8c_source.html#l00024">segment.c:24</a></div></div>
+<div class="ttc" id="asegment_8c_html_ad4b79ef1b6f596dbcbcce0d3a01e21df"><div class="ttname"><a href="segment_8c.html#ad4b79ef1b6f596dbcbcce0d3a01e21df">seg_define</a></div><div class="ttdeci">int seg_define(ps_t *proc_seg, size_t seg_size_bytes, off_t file_offset, vaddr_t base_vaddr, size_t num_pages, size_t seg_size_words, struct vnode *elf_vnode, char read, char write, char execute)</div><div class="ttdoc">Defines the fields of a segment using parameters from the caller.</div><div class="ttdef"><b>Definition</b> <a href="segment_8c_source.html#l00073">segment.c:73</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="addrspace_8h_source.html#l00075">addrspace_t::seg_code</a>, <a class="el" href="segment_8c_source.html#l00025">seg_create()</a>, <a class="el" href="addrspace_8h_source.html#l00076">addrspace_t::seg_data</a>, and <a class="el" href="segment_8c_source.html#l00074">seg_define()</a>.</p>
+<p class="reference">References <a class="el" href="addrspace_8h_source.html#l00075">addrspace_t::seg_code</a>, <a class="el" href="segment_8c_source.html#l00024">seg_create()</a>, <a class="el" href="addrspace_8h_source.html#l00076">addrspace_t::seg_data</a>, and <a class="el" href="segment_8c_source.html#l00073">seg_define()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="addrspace_8c_aa04e6aab1d6f6f2f6d2d1a3a841c0ea8_cgraph.png" border="0" usemap="#aaddrspace_8c_aa04e6aab1d6f6f2f6d2d1a3a841c0ea8_cgraph" loading="lazy" alt=""/></div>
 <map name="aaddrspace_8c_aa04e6aab1d6f6f2f6d2d1a3a841c0ea8_cgraph" id="aaddrspace_8c_aa04e6aab1d6f6f2f6d2d1a3a841c0ea8_cgraph">
-<area shape="rect" title=" " alt="" coords="5,107,125,132"/>
+<area shape="rect" title="Defines a memory region (segment) within the address space." alt="" coords="5,107,125,132"/>
 <area shape="rect" href="segment_8c.html#a76d35656fe7ae7594426849cb1d9228d" title="Creates a new segment." alt="" coords="173,81,258,107"/>
 <area shape="poly" title=" " alt="" coords="125,107,157,101,158,107,126,112"/>
 <area shape="rect" href="segment_8c.html#ad4b79ef1b6f596dbcbcce0d3a01e21df" title="Defines the fields of a segment using parameters from the caller." alt="" coords="173,131,258,156"/>
@@ -684,7 +708,7 @@ Here is the call graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="374,103,430,124,428,129,372,108"/>
 <area shape="rect" href="coremap_8c.html#acfe23a6e1152767c3e5d47da8ab5e6ee" title="Allocate contiguous pages for kernel use." alt="" coords="1046,7,1196,32"/>
 <area shape="poly" title=" " alt="" coords="996,53,1058,35,1060,40,997,58"/>
-<area shape="rect" href="pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6" title=" " alt="" coords="1054,56,1188,82"/>
+<area shape="rect" href="pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6" title="Mark that the VM subsystem is allowed to sleep in the current context." alt="" coords="1054,56,1188,82"/>
 <area shape="poly" title=" " alt="" coords="998,66,1039,66,1039,72,998,72"/>
 <area shape="rect" href="coremap_8c.html#ad531c642425af878e86e88ada8a9424b" title="Find and allocate a contiguous block of freed frames." alt="" coords="1244,5,1381,31"/>
 <area shape="poly" title=" " alt="" coords="1196,16,1228,16,1228,21,1196,22"/>
@@ -731,7 +755,9 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Define and initialize the user stack region.</p>
+
+<p>Define and initialize the user stack region. </p>
+<p>Defines and initializes the stack region.</p>
 <p>Sets up the stack segment within <code class="param">as</code> and returns the initial stack pointer to be used when entering user mode.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -768,15 +794,15 @@ Here is the call graph for this function:</div>
 <div class="line"><span class="lineno">  408</span>    <span class="keywordflow">return</span> 0;</div>
 <div class="line"><span class="lineno">  409</span>}</div>
 <div class="ttc" id="apagevm_8h_html_a8dbedfd8d710b097c4e4f6254ad34a9c"><div class="ttname"><a href="pagevm_8h.html#a8dbedfd8d710b097c4e4f6254ad34a9c">PAGEVM_STACKPAGES</a></div><div class="ttdeci">#define PAGEVM_STACKPAGES</div><div class="ttdef"><b>Definition</b> <a href="pagevm_8h_source.html#l00009">pagevm.h:9</a></div></div>
-<div class="ttc" id="asegment_8c_html_af937af1fcc98521e39ae52004c676f44"><div class="ttname"><a href="segment_8c.html#af937af1fcc98521e39ae52004c676f44">seg_define_stack</a></div><div class="ttdeci">int seg_define_stack(ps_t *proc_seg, vaddr_t base_vaddr, size_t num_pages)</div><div class="ttdoc">Defines a stack segment and allocates its page table.</div><div class="ttdef"><b>Definition</b> <a href="segment_8c_source.html#l00122">segment.c:122</a></div></div>
+<div class="ttc" id="asegment_8c_html_af937af1fcc98521e39ae52004c676f44"><div class="ttname"><a href="segment_8c.html#af937af1fcc98521e39ae52004c676f44">seg_define_stack</a></div><div class="ttdeci">int seg_define_stack(ps_t *proc_seg, vaddr_t base_vaddr, size_t num_pages)</div><div class="ttdoc">Defines a stack segment and allocates its page table.</div><div class="ttdef"><b>Definition</b> <a href="segment_8c_source.html#l00121">segment.c:121</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="pagevm_8h_source.html#l00009">PAGEVM_STACKPAGES</a>, <a class="el" href="segment_8c_source.html#l00025">seg_create()</a>, <a class="el" href="segment_8c_source.html#l00122">seg_define_stack()</a>, and <a class="el" href="addrspace_8h_source.html#l00077">addrspace_t::seg_stack</a>.</p>
+<p class="reference">References <a class="el" href="pagevm_8h_source.html#l00009">PAGEVM_STACKPAGES</a>, <a class="el" href="segment_8c_source.html#l00024">seg_create()</a>, <a class="el" href="segment_8c_source.html#l00121">seg_define_stack()</a>, and <a class="el" href="addrspace_8h_source.html#l00077">addrspace_t::seg_stack</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="addrspace_8c_a471c1d9932aee8b4c2a5143acd6cd2e7_cgraph.png" border="0" usemap="#aaddrspace_8c_a471c1d9932aee8b4c2a5143acd6cd2e7_cgraph" loading="lazy" alt=""/></div>
 <map name="aaddrspace_8c_a471c1d9932aee8b4c2a5143acd6cd2e7_cgraph" id="aaddrspace_8c_a471c1d9932aee8b4c2a5143acd6cd2e7_cgraph">
-<area shape="rect" title=" " alt="" coords="5,68,122,94"/>
+<area shape="rect" title="Define and initialize the user stack region." alt="" coords="5,68,122,94"/>
 <area shape="rect" href="segment_8c.html#a76d35656fe7ae7594426849cb1d9228d" title="Creates a new segment." alt="" coords="341,44,426,70"/>
 <area shape="poly" title=" " alt="" coords="122,74,325,58,326,64,123,79"/>
 <area shape="rect" href="segment_8c.html#af937af1fcc98521e39ae52004c676f44" title="Defines a stack segment and allocates its page table." alt="" coords="170,93,293,119"/>
@@ -789,7 +815,7 @@ Here is the call graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="542,91,598,112,597,117,540,96"/>
 <area shape="rect" href="coremap_8c.html#acfe23a6e1152767c3e5d47da8ab5e6ee" title="Allocate contiguous pages for kernel use." alt="" coords="1214,7,1364,32"/>
 <area shape="poly" title=" " alt="" coords="1166,44,1211,34,1213,39,1167,49"/>
-<area shape="rect" href="pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6" title=" " alt="" coords="1222,56,1356,82"/>
+<area shape="rect" href="pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6" title="Mark that the VM subsystem is allowed to sleep in the current context." alt="" coords="1222,56,1356,82"/>
 <area shape="poly" title=" " alt="" coords="1166,58,1207,60,1207,66,1166,63"/>
 <area shape="rect" href="coremap_8c.html#ad531c642425af878e86e88ada8a9424b" title="Find and allocate a contiguous block of freed frames." alt="" coords="1412,5,1550,31"/>
 <area shape="poly" title=" " alt="" coords="1365,16,1396,16,1397,21,1365,22"/>
@@ -835,7 +861,9 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Destroy an address space and free all associated resources.</p>
+
+<p>Destroy an address space and free all associated resources. </p>
+<p>Destroys an address space and frees associated resources.</p>
 <p>Releases all region descriptors, page tables and any other data structure attached to <code class="param">as</code>.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -875,13 +903,13 @@ Here is the call graph for this function:</div>
 <div class="ttc" id="akmalloc_8c_html_a069f85a5001d71bc44d8be6532a4e432"><div class="ttname"><a href="kmalloc_8c.html#a069f85a5001d71bc44d8be6532a4e432">kfree</a></div><div class="ttdeci">void kfree(void *ptr)</div><div class="ttdef"><b>Definition</b> <a href="kmalloc_8c_source.html#l01212">kmalloc.c:1212</a></div></div>
 <div class="ttc" id="astructps__t_html_a3cc52a094e61240dcc35bc9c5298b674"><div class="ttname"><a href="structps__t.html#a3cc52a094e61240dcc35bc9c5298b674">ps_t::elf_vnode</a></div><div class="ttdeci">struct vnode * elf_vnode</div><div class="ttdef"><b>Definition</b> <a href="segment_8h_source.html#l00039">segment.h:39</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="segment_8h_source.html#l00039">ps_t::elf_vnode</a>, <a class="el" href="kmalloc_8c_source.html#l01212">kfree()</a>, <a class="el" href="addrspace_8h_source.html#l00075">addrspace_t::seg_code</a>, <a class="el" href="addrspace_8h_source.html#l00076">addrspace_t::seg_data</a>, <a class="el" href="segment_8c_source.html#l00557">seg_destroy()</a>, and <a class="el" href="addrspace_8h_source.html#l00077">addrspace_t::seg_stack</a>.</p>
+<p class="reference">References <a class="el" href="segment_8h_source.html#l00039">ps_t::elf_vnode</a>, <a class="el" href="kmalloc_8c_source.html#l01212">kfree()</a>, <a class="el" href="addrspace_8h_source.html#l00075">addrspace_t::seg_code</a>, <a class="el" href="addrspace_8h_source.html#l00076">addrspace_t::seg_data</a>, <a class="el" href="segment_8c_source.html#l00556">seg_destroy()</a>, and <a class="el" href="addrspace_8h_source.html#l00077">addrspace_t::seg_stack</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="addrspace_8c_a0fe3a41e0fff1baaa9840c0f98d4c3a5_cgraph.png" border="0" usemap="#aaddrspace_8c_a0fe3a41e0fff1baaa9840c0f98d4c3a5_cgraph" loading="lazy" alt=""/></div>
 <map name="aaddrspace_8c_a0fe3a41e0fff1baaa9840c0f98d4c3a5_cgraph" id="aaddrspace_8c_a0fe3a41e0fff1baaa9840c0f98d4c3a5_cgraph">
-<area shape="rect" title=" " alt="" coords="5,53,91,79"/>
+<area shape="rect" title="Destroy an address space and free all associated resources." alt="" coords="5,53,91,79"/>
 <area shape="rect" href="kmalloc_8c.html#a069f85a5001d71bc44d8be6532a4e432" title=" " alt="" coords="443,64,493,90"/>
 <area shape="poly" title=" " alt="" coords="91,64,361,69,428,72,428,77,361,74,91,69"/>
 <area shape="rect" href="segment_8c.html#a0ace4264a97a30146480814b9bc5da5a" title="Destroys the given segment, freeing all associated resources." alt="" coords="139,91,231,116"/>
@@ -923,8 +951,8 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="addrspace_8c_a0fe3a41e0fff1baaa9840c0f98d4c3a5_icgraph.png" border="0" usemap="#aaddrspace_8c_a0fe3a41e0fff1baaa9840c0f98d4c3a5_icgraph" loading="lazy" alt=""/></div>
 <map name="aaddrspace_8c_a0fe3a41e0fff1baaa9840c0f98d4c3a5_icgraph" id="aaddrspace_8c_a0fe3a41e0fff1baaa9840c0f98d4c3a5_icgraph">
-<area shape="rect" title=" " alt="" coords="124,5,209,31"/>
-<area shape="rect" href="addrspace_8c.html#abb34eec3d9a85e6f6c877654863ff4e6" title=" " alt="" coords="5,5,76,31"/>
+<area shape="rect" title="Destroy an address space and free all associated resources." alt="" coords="124,5,209,31"/>
+<area shape="rect" href="addrspace_8c.html#abb34eec3d9a85e6f6c877654863ff4e6" title="Create a deep copy of an existing address space." alt="" coords="5,5,76,31"/>
 <area shape="poly" title=" " alt="" coords="108,21,76,21,76,16,108,16"/>
 </map>
 </div>
@@ -949,7 +977,9 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Locate the segment that contains a given virtual address.</p>
+
+<p>Locate the segment that contains a given virtual address. </p>
+<p>Finds the segment an address belongs to.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">as</td><td>Address space to inspect. </td></tr>
@@ -1014,8 +1044,8 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="addrspace_8c_ad1416bf560307204c3b160a5f2f7acb5_icgraph.png" border="0" usemap="#aaddrspace_8c_ad1416bf560307204c3b160a5f2f7acb5_icgraph" loading="lazy" alt=""/></div>
 <map name="aaddrspace_8c_ad1416bf560307204c3b160a5f2f7acb5_icgraph" id="aaddrspace_8c_ad1416bf560307204c3b160a5f2f7acb5_icgraph">
-<area shape="rect" title=" " alt="" coords="125,5,245,31"/>
-<area shape="rect" href="pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606" title=" " alt="" coords="5,5,77,31"/>
+<area shape="rect" title="Locate the segment that contains a given virtual address." alt="" coords="125,5,245,31"/>
+<area shape="rect" href="pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606" title="Handle a page fault for the current process." alt="" coords="5,5,77,31"/>
 <area shape="poly" title=" " alt="" coords="109,21,77,21,77,16,109,16"/>
 </map>
 </div>
@@ -1040,7 +1070,9 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Coarse-grained search for a segment containing <code class="param">vaddr</code>.</p>
+
+<p>Coarse-grained search for a segment containing <code class="param">vaddr</code>. </p>
+<p>Finds the segment an address belongs to.</p>
 <p>May use a simplified or approximate search strategy; useful for performance tuning or debugging.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -1103,12 +1135,12 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="addrspace_8c_a1988d756155145715ef9cc3f535a335d_icgraph.png" border="0" usemap="#aaddrspace_8c_a1988d756155145715ef9cc3f535a335d_icgraph" loading="lazy" alt=""/></div>
 <map name="aaddrspace_8c_a1988d756155145715ef9cc3f535a335d_icgraph" id="aaddrspace_8c_a1988d756155145715ef9cc3f535a335d_icgraph">
-<area shape="rect" title=" " alt="" coords="469,5,636,31"/>
+<area shape="rect" title="Coarse&#45;grained search for a segment containing vaddr." alt="" coords="469,5,636,31"/>
 <area shape="rect" href="coremap_8c.html#ab4a6082ad90d259ad02afcaa75bc23b6" title="Allocate a single page for a user address space, performing replacement if needed." alt="" coords="288,5,421,31"/>
 <area shape="poly" title=" " alt="" coords="454,21,422,21,422,16,454,16"/>
 <area shape="rect" href="coremap_8c.html#a1ba1ca143d2f3017b6807a8321a3f812" title="Public wrapper for user page allocation." alt="" coords="125,5,240,31"/>
 <area shape="poly" title=" " alt="" coords="272,21,240,21,240,16,272,16"/>
-<area shape="rect" href="pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606" title=" " alt="" coords="5,5,77,31"/>
+<area shape="rect" href="pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606" title="Handle a page fault for the current process." alt="" coords="5,5,77,31"/>
 <area shape="poly" title=" " alt="" coords="109,21,77,21,77,16,109,16"/>
 </map>
 </div>
@@ -1129,7 +1161,9 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Prepare the address space to receive code/data segments.</p>
+
+<p>Prepare the address space to receive code/data segments. </p>
+<p>Prepares the address space for executable loading.</p>
 <p>Called before segments are loaded from the ELF executable. It may allocate temporary resources or adjust region permissions.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -1156,15 +1190,15 @@ Here is the caller graph for this function:</div>
 <div class="line"><span class="lineno">  255</span> </div>
 <div class="line"><span class="lineno">  256</span>    <span class="keywordflow">return</span> 0;</div>
 <div class="line"><span class="lineno">  257</span>}</div>
-<div class="ttc" id="asegment_8c_html_aa77a15ca58c255c01474d54a8c1a6738"><div class="ttname"><a href="segment_8c.html#aa77a15ca58c255c01474d54a8c1a6738">seg_prepare</a></div><div class="ttdeci">int seg_prepare(ps_t *proc_seg)</div><div class="ttdoc">Allocates and initializes the page table for a segment.</div><div class="ttdef"><b>Definition</b> <a href="segment_8c_source.html#l00163">segment.c:163</a></div></div>
+<div class="ttc" id="asegment_8c_html_aa77a15ca58c255c01474d54a8c1a6738"><div class="ttname"><a href="segment_8c.html#aa77a15ca58c255c01474d54a8c1a6738">seg_prepare</a></div><div class="ttdeci">int seg_prepare(ps_t *proc_seg)</div><div class="ttdoc">Allocates and initializes the page table for a segment.</div><div class="ttdef"><b>Definition</b> <a href="segment_8c_source.html#l00162">segment.c:162</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="addrspace_8h_source.html#l00075">addrspace_t::seg_code</a>, <a class="el" href="addrspace_8h_source.html#l00076">addrspace_t::seg_data</a>, and <a class="el" href="segment_8c_source.html#l00163">seg_prepare()</a>.</p>
+<p class="reference">References <a class="el" href="addrspace_8h_source.html#l00075">addrspace_t::seg_code</a>, <a class="el" href="addrspace_8h_source.html#l00076">addrspace_t::seg_data</a>, and <a class="el" href="segment_8c_source.html#l00162">seg_prepare()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="addrspace_8c_adfafc791395b81f6b800c9c5d3009d0f_cgraph.png" border="0" usemap="#aaddrspace_8c_adfafc791395b81f6b800c9c5d3009d0f_cgraph" loading="lazy" alt=""/></div>
 <map name="aaddrspace_8c_adfafc791395b81f6b800c9c5d3009d0f_cgraph" id="aaddrspace_8c_adfafc791395b81f6b800c9c5d3009d0f_cgraph">
-<area shape="rect" title=" " alt="" coords="5,81,122,107"/>
+<area shape="rect" title="Prepare the address space to receive code/data segments." alt="" coords="5,81,122,107"/>
 <area shape="rect" href="segment_8c.html#aa77a15ca58c255c01474d54a8c1a6738" title="Allocates and initializes the page table for a segment." alt="" coords="170,81,262,107"/>
 <area shape="poly" title=" " alt="" coords="122,92,154,92,154,97,122,97"/>
 <area shape="rect" href="pt_8c.html#a5cdf67adcc4642bdbe46b80109fdcfe3" title="Creates and initializes a new page table for a segment." alt="" coords="310,81,385,107"/>
@@ -1177,7 +1211,7 @@ Here is the call graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="501,103,557,124,556,129,499,108"/>
 <area shape="rect" href="coremap_8c.html#acfe23a6e1152767c3e5d47da8ab5e6ee" title="Allocate contiguous pages for kernel use." alt="" coords="1173,7,1323,32"/>
 <area shape="poly" title=" " alt="" coords="1123,53,1185,35,1187,40,1125,58"/>
-<area shape="rect" href="pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6" title=" " alt="" coords="1182,56,1315,82"/>
+<area shape="rect" href="pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6" title="Mark that the VM subsystem is allowed to sleep in the current context." alt="" coords="1182,56,1315,82"/>
 <area shape="poly" title=" " alt="" coords="1125,66,1166,66,1166,72,1125,72"/>
 <area shape="rect" href="coremap_8c.html#ad531c642425af878e86e88ada8a9424b" title="Find and allocate a contiguous block of freed frames." alt="" coords="1371,5,1509,31"/>
 <area shape="poly" title=" " alt="" coords="1324,16,1355,16,1356,21,1324,22"/>

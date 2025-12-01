@@ -1,5 +1,5 @@
 <map id="vm_shutdown" name="vm_shutdown">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,105,108,131"/>
+<area shape="rect" id="Node000001" title="Shut down the VM subsystem and print final statistics." alt="" coords="5,105,108,131"/>
 <area shape="rect" id="Node000002" href="$coremap_8c.html#a4c9b180f120aeefe3382157e4dacb55f" title="Shutdown the coremap and free allocated resources." alt="" coords="156,56,290,82"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,102,161,84,163,89,103,107"/>
 <area shape="rect" id="Node000011" href="$swapfile_8c.html#a3fb69d0de51ee8c9605ed52e5f356c63" title="Shutdown the swap subsystem and release resources." alt="" coords="165,105,280,131"/>

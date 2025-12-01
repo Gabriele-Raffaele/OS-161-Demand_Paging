@@ -6,7 +6,7 @@
 #ifndef _COREMAP_H_
 #define _COREMAP_H_
 
-/* Enum for Coremap Entry States */
+/** Enum for Coremap Entry States */
 typedef enum {
     COREMAP_BUSY_KERNEL = 0,    /* Page is allocated for kernel use */
     COREMAP_BUSY_USER,          /* Page is allocated for user use */
@@ -16,7 +16,7 @@ typedef enum {
 
 #include <addrspace.h> 
 
-/*
+/** 
  * Structure representing the state of a physical memory page.
  * This structure helps in tracking and managing memory pages.
  * 
