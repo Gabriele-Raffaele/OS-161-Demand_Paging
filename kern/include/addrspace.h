@@ -54,7 +54,7 @@ struct vnode;
 
 /**
  * @struct addrspace_t
- * Data structure representing a process's virtual address space.
+ * @brief Data structure representing a process's virtual address space.
  *
  * Maintains the information necessary to translate virtual addresses into physical ones
  * and manage memory regions.
@@ -87,7 +87,7 @@ typedef struct {
  */
 
 /**
- * Creates a new empty address space.
+ * @brief Creates a new empty address space.
  *
  * Allocates the `addrspace_t` structure and initializes segment pointers to NULL.
  * Called upon creation of a new process.
@@ -97,7 +97,7 @@ typedef struct {
 addrspace_t *as_create(void);
 
 /**
- * Destroys an address space and frees associated resources.
+ * @brief Destroys an address space and frees associated resources.
  *
  * Frees the structure memory and invokes `seg_destroy` on the segments.
  * If dynamic loading is active, it also handles closing the ELF file vnode.
@@ -107,7 +107,7 @@ addrspace_t *as_create(void);
 void as_destroy(addrspace_t *);
 
 /**
- * Creates an exact copy of an address space (used for fork).
+ * @brief Creates an exact copy of an address space (used for fork).
  *
  * Allocates a new address space and performs a deep copy of the segment contents
  * and relative page tables from the source to the new address space.
@@ -119,7 +119,7 @@ void as_destroy(addrspace_t *);
 int as_copy(addrspace_t *src, addrspace_t **ret);
 
 /**
- * Activates the current process's address space.
+ * @brief Activates the current process's address space.
  *
  * Makes the address space visible to the CPU/MMU. In this implementation,
  * it invalidates the TLB (`vm_tlb_invalidate_entries`) to ensure consistency
@@ -128,7 +128,7 @@ int as_copy(addrspace_t *src, addrspace_t **ret);
 void as_activate(void);
 
 /**
- * Deactivates the current process's address space.
+ * @brief Deactivates the current process's address space.
  *
  * Used to prevent the processor from accessing an address space while
  * it is being destroyed or swapped out.
@@ -136,7 +136,7 @@ void as_activate(void);
 void as_deactivate(void);
 
 /**
- * Prepares the address space for executable loading.
+ * @brief Prepares the address space for executable loading.
  *
  * Initializes necessary structures (such as page tables) before
  * actual loading operations occur.
@@ -147,7 +147,7 @@ void as_deactivate(void);
 int as_prepare_load(addrspace_t *as);
 
 /**
- * Completes executable loading operations.
+ * @brief Completes executable loading operations.
  *
  * Called after `load_elf` has finished. Makes code regions
  * Read-Only if necessary.
@@ -158,7 +158,7 @@ int as_prepare_load(addrspace_t *as);
 int as_complete_load(addrspace_t *as);
 
 /**
- * Defines and initializes the stack region.
+ * @brief Defines and initializes the stack region.
  *
  * Allocates the stack segment and returns the initial stack pointer.
  *
@@ -170,7 +170,7 @@ int as_define_stack(addrspace_t *as, vaddr_t *initstackptr);
 #if OPT_PAGING
 
 /**
- * Defines a memory region (segment) within the address space.
+ * @brief Defines a memory region (segment) within the address space.
  *
  * Version for PAGING/Demand Paging. Maps a virtual region to a portion
  * of the executable file (ELF) without immediately loading data.
@@ -196,7 +196,7 @@ int as_define_region(addrspace_t *as,
                                    int executable);
 
 /**
- * Finds the segment an address belongs to.
+ * @brief Finds the segment an address belongs to.
  *
  * Performs a strict check on segment boundaries.
  *
@@ -207,7 +207,7 @@ int as_define_region(addrspace_t *as,
 ps_t *as_find_segment(addrspace_t *as, vaddr_t vaddr);
 
 /**
- * Finds the segment an address belongs to.
+ * @brief Finds the segment an address belongs to.
  *
  * Version used by `vm_fault`. Handles cases where ELF segments
  * are not perfectly page-aligned, extending the search to aligned page boundaries.
