@@ -731,27 +731,25 @@ Within the boot function, a call to vm_shutdown has been inserted to terminate t
 
 ## Test
 
-Per verificare il corretto funzionamento del sistema, abbiamo utilizzato i test già presenti all'interno di os161, scegliendo quelli adatti per ciò che è stato sviluppato:
+To verify the correct functioning of the system, we utilized the tests already available within OS161, selecting those most suitable for the implemented features:
 
-- _palin_: effettua un semplice controllo su una stringa di 8000 caratteri, senza stressare la VM; non provoca replacements del TLB né swap in di pagine;
-- _matmult_: effettua un prodotto matriciale (controllando il risultato ottenuto con quello atteso), occupando molto spazio in memoria e stressando maggiormente la VM rispetto al precedente;
-- _sort_: ordina un array di grandi dimensioni usando l'algoritmo _quick sort_;
-- _zero_: verifica che le aree di memoria da azzerare in allocazione siano correttamente azzerate (si ignora il controllo effettuato sulla syscall _sbrk_);
-- _faulter_: verifica che l'accesso illegale ad un'area di memoria produca l'interruzione del programma;
-- _ctest_: effettua l'attraversamento di una linked list;
-- _huge_: alloca e manipola un array di grandi dimensioni.
+- _palin_: Performs a simple check on an 8000-character string without stressing the VM; it triggers neither TLB replacements nor page swap-ins;
+- _matmult_: Performs a matrix multiplication (verifying the obtained result against the expected one), occupying a large amount of memory and stressing the VM more heavily than the previous test;
+- _sort_: Sorts a large array using the _quick sort_ algorithm;;
+- _zero_: Verifies that memory areas requiring zero-initialization upon allocation are correctly zeroed (ignoring the check performed on the _sbrk_ syscall););
+- _faulter_: Verifies that illegal access to a memory area results in program termination;
+- _ctest_: Performs a linked list traversal;
+- _huge_: Allocates and manipulates a large array.
 
-Per assicurarci che le funzioni basilari del kernel fossero già correttamente implementate, abbiamo eseguito i kernel tests seguenti:
+To ensure that the kernel's basic functions were already correctly implemented, we ran the following kernel tests:
 
-- _at_: gestione degli array;
-- _at2_: come il precedente, ma con array di grandi dimensioni;
-- _bt_: gestione della bitmap;
-- _km1_: verifica della kmalloc;
-- _km2_: come il precedente, ma in condizioni di stress.
+- _at_: Array management;
+- _at2_: Same as the previous test, but using large arrays;
+- _bt_: Bitmap management;;
+- _km1_: Verification of kmalloc;
+- _km2_: Same as the previous test, but under stress conditions.
 
-Di seguito si riportano le statistiche registrate per ogni test: ognuno è stato eseguito una volta sola, per poi effettuare lo shutdown del sistema.
-
-&nbsp;
+Below are the statistics recorded for each test: each was executed once, followed by a system shutdown.
 
 &nbsp;
 
@@ -765,7 +763,9 @@ Di seguito si riportano le statistiche registrate per ogni test: ognuno è stato
 
 &nbsp;
 
-| Nome test | TLB faults | TLB faults (free) | TLB faults (replace) | TLB invalidations | TLB reloads | Page faults (zeroed) | Page faults (disk) | Page faults (ELF) | Page faults (swapfile) | Swapfile writes |
+&nbsp;
+
+| test name | TLB faults | TLB faults (free) | TLB faults (replace) | TLB invalidations | TLB reloads | Page faults (zeroed) | Page faults (disk) | Page faults (ELF) | Page faults (swapfile) | Swapfile writes |
 | :-------: | :--------: | :---------------: | :------------------: | :---------------: | :---------: | :------------------: | :----------------: | :---------------: | :--------------------: | :-------------: |
 |   palin   |   13979  |       13979     |          0          |       7809    |    13974    |          1          |         4         |         4         |           0           |        0        |
 |  matmult  |    4355    |       4336       |          19          |       1230       |    3547f    |         380         |        428        |         3         |          425          |       733       |
