@@ -30,7 +30,7 @@
 
 /**
  * Authors: Alessia Cancemi - 2025
- * Memory allocator based on demand paging
+ * @brief Memory allocator based on demand paging
   * @section diff_dumbvm Architectural Differences: DUMBVM vs. PAGING
  *
  * This module handles ELF header parsing, but its behavior diverges drastically
@@ -92,7 +92,7 @@
 
 #if !OPT_PAGING
 /**
- * Physically loads a segment into memory (DUMBVM Only).
+ * @brief Physically loads a segment into memory (DUMBVM Only).
  *
  * Reads @p memsize bytes from vnode @p v starting at file offset
  * @p fileoffset and places them at virtual address @p vaddr.
@@ -186,7 +186,7 @@ load_segment(addrspace_t *as, struct vnode *v,
 #endif
 
 /**
- * Load an ELF executable into the current address space.
+ * @brief Load an ELF executable into the current address space.
  *
  * Defines the regions corresponding to each segment.
  *
