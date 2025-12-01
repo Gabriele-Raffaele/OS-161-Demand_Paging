@@ -74,7 +74,7 @@ static const char harvard_copyright[] =
 
 
 /**
- * Initial boot sequence.
+ * @brief Initial boot sequence.
  *
  * Initializes kernel subsystems in a specific order (RAM -> Threads -> Virtual File System -> VM).
  */
@@ -153,7 +153,7 @@ boot(void)
 }
 
 /**
- * Shutdown sequence. Opposite to boot().
+ * @brief Shutdown sequence. Opposite to boot().
  *
  * Responsible for cleaning up resources and powering off.
  */
