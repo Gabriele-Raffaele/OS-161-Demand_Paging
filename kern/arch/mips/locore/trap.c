@@ -68,7 +68,7 @@ static const char *const trapcodenames[NTRAPCODES] = {
 };
 
 /**
- * Kills the current thread/process due to a fatal exception.
+ * @brief Kills the current thread/process due to a fatal exception.
  *
  * This function is invoked when the kernel cannot recover from an exception
  * caused by the user process (e.g., Segmentation Fault, Bus Error).
@@ -148,7 +148,7 @@ kill_curthread(vaddr_t epc, unsigned code, vaddr_t vaddr)
 }
 
 /*
- * General trap (exception) handling function for mips.
+ * @brief General trap (exception) handling function for mips.
  * This is called by the assembly-language exception handler once
  * the trapframe has been set up.
  */
@@ -378,7 +378,7 @@ mips_trap(struct trapframe *tf)
 }
 
 /*
- * Function for entering user mode.
+ * @brief Function for entering user mode.
  *
  * This should not be used by threads returning from traps - they
  * should just return from mips_trap(). It should be used by threads
