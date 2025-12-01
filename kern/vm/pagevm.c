@@ -20,7 +20,7 @@
 #include "opt-paging.h"
 
 /**
- * Mark that the VM subsystem is allowed to sleep in the current
+ * @brief Mark that the VM subsystem is allowed to sleep in the current
  *        context.
  *
  * Used to coordinate VM operations that may block (e.g., disk I/O
@@ -40,7 +40,7 @@ void pagevm_can_sleep(void)
 }
 
 /**
- * Initialize the demand-paging VM subsystem.
+ * @brief Initialize the demand-paging VM subsystem.
  *
  * Called once during kernel startup. Initializes the coremap, swap
  * subsystem, TLB management and VM statistics.
@@ -55,7 +55,7 @@ void vm_bootstrap(void)
 
 
 /**
- * Shut down the VM subsystem and print final statistics.
+ * @brief Shut down the VM subsystem and print final statistics.
  *
  * Invoked during kernel shutdown to release VM resources (coremap,
  * swapfile) and dump collected statistics.
@@ -68,7 +68,7 @@ void vm_shutdown(void)
 }
 
 /**
- * Handle a page fault for the current process.
+ * @brief Handle a page fault for the current process.
  *
  * Resolves translation faults by locating the segment containing
  * @p faultaddress, allocating a new frame if needed or loading the page
