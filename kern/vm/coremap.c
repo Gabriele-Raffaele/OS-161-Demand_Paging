@@ -15,9 +15,9 @@
 #include <swapfile.h>
 
 /**
- * Coremap management for handling physical memory pages.
- * Manages the allocation and deallocation of memory pages,
- * including support for both kernel and user pages.
+ * Implementation of the coremap used to coordinate physical memory pages.
+ * Oversees operations for allocating and reclaiming pages,
+ * including support for kernel and user page types.
  */
 
 
@@ -95,7 +95,7 @@ static paddr_t allocate_free_pages(unsigned long npages,
     }
 
     if (found_block_start >= 0) {
-        /* Allocate the block of pages */
+        /* Allocation of the block of pages */
         for (i = found_block_start; i < found_block_start + pages_needed; i++) {
             coremap[i].entry_type = entry_type;
             
@@ -109,7 +109,8 @@ static paddr_t allocate_free_pages(unsigned long npages,
                 return EINVAL;
             }
         }
-        coremap[found_block_start].allocation_size = npages; //if it is not busy for kernel processes, it is useless to keep track of allocation size (only kernel requests for multiple contiguous pages)
+        coremap[found_block_start].allocation_size = npages; // When the page is not reserved for kernel operations, there is no need to store the allocation size since only kernel requests involve multiple adjacent pages.
+
         address = (paddr_t)found_block_start * PAGE_SIZE;
     } else {
         address = 0;
@@ -134,16 +135,16 @@ static paddr_t allocate_kernel_pages(unsigned long npages) {
     paddr_t address;
     unsigned long i;
 
-    /* Attempt to allocate from freed pages managed by coremap */
+    /* Try to allocate from freed pages managed by coremap */
     address = allocate_free_pages(npages, COREMAP_BUSY_KERNEL, NULL, 0);
     if (address == 0) {
-        /* Call stealmem if no free pages are available */
+        /* if there are no free pages available, call stealmem */
         spinlock_acquire(&stealmem_lock);
         address = ram_stealmem(npages);
         spinlock_release(&stealmem_lock);
     }
 
-    /* Update coremap to track the newly obtained pages */
+    /* Updating coremap to track the newly obtained pages */
     if (address != 0 && is_coremap_active()) {
         spinlock_acquire(&coremap_lock);
         for (i = 0; i < npages; i++) {
@@ -206,53 +207,57 @@ static int free_pages(paddr_t address, unsigned long npages) {
 static paddr_t allocate_user_page(vaddr_t associated_vaddr) {
     addrspace_t *current_as;  // Pointer to the current address space of the process
     ps_t *victim_ps;
-    paddr_t address;  // Physical address of the page to be allocated
+    paddr_t address;  // Physical address of the page to allocate
     unsigned long last_allocated_temp, current_victim_temp, new_victim;
-    off_t swapfile_offset;  // Offset in the swap file where the page will be swapped out
-    int result;  // Result code for the swap-out operation
+    off_t swapfile_offset;  // Offset in the swap-file where the page will be swapped out
+    int result;  // Result of the swap-out operation
 
     // Retrieve the current address space of the process
     current_as = proc_getas();
     KASSERT(current_as != NULL);  // Ensure the address space is correctly initialized
-    KASSERT((associated_vaddr & PAGE_FRAME) == associated_vaddr);  // Ensure the virtual address is page-aligned
+    KASSERT((associated_vaddr & PAGE_FRAME) == associated_vaddr);  // Ensuring that virtual address is page-aligned
 
-    // Attempt to allocate a free page from the coremap
+    // Try to allocate a free page from the coremap
     address = allocate_free_pages(1, COREMAP_BUSY_USER, current_as, associated_vaddr);
     if (address == 0) {
-        // If no free pages are available, acquire memory by calling ram_stealmem()
+        // if there are no free pages available, call stealmem
         spinlock_acquire(&stealmem_lock);  
-        address = ram_stealmem(1);  // Request a page from the system
+        address = ram_stealmem(1);  // Requesting a page from the system
         spinlock_release(&stealmem_lock);  
     }
 
-    // If the coremap is active, update its state
+    // Updating the coremap state if active
     if (is_coremap_active()) {
         spinlock_acquire(&page_replacement_lock);  
-        last_allocated_temp = last_allocated_page;  // Save the index of the last allocated page
-        current_victim_temp = current_victim_page;  // Save the index of the current victim page
+        last_allocated_temp = last_allocated_page;  // Saving the index of the last allocated page
+        current_victim_temp = current_victim_page;  // Saving the index of the current victim page
         spinlock_release(&page_replacement_lock);  
 
         if (address != 0) {
             long page_index = address / PAGE_SIZE;  // Compute the index of the page in the coremap
             KASSERT(total_ram_frames > page_index);  // Ensure the page index is within valid range
 
-            // Update coremap to reflect the newly allocated page
-            spinlock_acquire(&coremap_lock);  // Acquire lock to ensure exclusive access to coremap
+            /* Update coremap entry for the newly allocated user page:
+             * - mark frame busy for user
+             * - record allocation size, owning address space and virtual address
+             * - will be linked into the FIFO allocation list below
+             */
+            spinlock_acquire(&coremap_lock);  // Acquiring lock for coremap operations
             coremap[page_index].entry_type = COREMAP_BUSY_USER;  
             coremap[page_index].allocation_size = 1;  
             coremap[page_index].address_space = current_as;  
             coremap[page_index].virtual_address = associated_vaddr;  
 
-            // Update the linked list of allocated pages
+            // Updating the linked list of allocated pages
             if (last_allocated_temp != invalid_reference) {
-                // There were previously allocated pages
+                // in case of existing allocated pages, link the new page at the end
                 coremap[last_allocated_temp].next_allocated = page_index;  // Link the last allocated page to the new page
                 coremap[page_index].previous_allocated = last_allocated_temp;  // Set the new page's previous link
-                coremap[page_index].next_allocated = invalid_reference;  // The new page has no further links
-            } else {
-                // This is the first allocated page
-                coremap[page_index].previous_allocated = invalid_reference;  // No previous page
                 coremap[page_index].next_allocated = invalid_reference;  // No next page
+            } else {
+                // in case of first allocated page, set both links to invalid_reference
+                coremap[page_index].previous_allocated = invalid_reference; 
+                coremap[page_index].next_allocated = invalid_reference; 
             }
 
             spinlock_release(&coremap_lock);  
@@ -260,73 +265,77 @@ static paddr_t allocate_user_page(vaddr_t associated_vaddr) {
             // Update page replacement tracking
             spinlock_acquire(&page_replacement_lock);  
             if (current_victim_temp == invalid_reference) {
-                // This is the only page in the coremap, so it becomes the current victim page
+                // If there were no previous allocated pages, set the current victim to the newly allocated page
                 current_victim_page = page_index;
             }
-            last_allocated_page = page_index;  // Update the index of the last allocated page
+            last_allocated_page = page_index;  // Update the last allocated page to be the newly allocated page
             spinlock_release(&page_replacement_lock);  
         } 
         else {
-            // SWAP OUT
-            // The page was not free, so we need to swap out a page
-            address = (paddr_t)current_victim_temp * PAGE_SIZE;  // Convert victim page index to physical address
-            result = swap_out(address, &swapfile_offset);  // Swap out the victim page to the swap file -> here its called the swap_out function of swapfile.c
+            // SWAP OUT OPERATION
+            // No free page could be allocated, need to swap out a victim page
+            address = (paddr_t)current_victim_temp * PAGE_SIZE;  // Physical address of the victim page
+            result = swap_out(address, &swapfile_offset);  // Swap out the victim page to the swap file
 
             if (result) {
                 panic("Failed to swap out a page to file");  
             }
 
-            // Update coremap to reflect the swapped-out page
+            // Acquire coremap lock to update the victim page entry
             spinlock_acquire(&coremap_lock);
 
-            /* Find the segment in the address space that corresponds to the page being considered for swapping out.
-            * `coremap[current_victim_temp].address_space` provides the address space of the page being considered.
-            * `coremap[current_victim_temp].virtual_address` gives the virtual address of that page.
-            
-             * Using coarse version because base virtual address of a segment could be page-unaligned
-             * Thus, since virtual address field is page-aligned, it could contain a virtual address lower the base one, leading to errors
-             * This version casts all virtual addresses to page-aligned ones, then it works than fine grained version
-             * It is less safe, since page-alignment operation could need to consider some virtual addresses (not belonging to a 
-             * specific segment) as belonging to it, so it is needed to trust on the caller to perform the correct operations.
-             */
+            /*Locate the segment within the address space that matches the page selected for swapping.
+            * `coremap[current_victim_temp].address_space` identifies the address space owning the page.
+            * `coremap[current_victim_temp].virtual_address` specifies the page’s virtual address.
+            *
+            * The coarse-grained lookup is used because a segment’s base virtual address may not be aligned to page boundaries.
+            * Since the virtual address stored in the coremap is page-aligned, it might be lower than the actual segment base,
+            * potentially causing mismatches.
+            *
+            * This approach aligns all virtual addresses to page boundaries before comparison, allowing it to function correctly
+            * where the fine-grained method would fail.
+            * However, it is less strict: the alignment step may cause some virtual addresses that do not truly belong to a segment
+            * to be treated as part of it. Therefore, correctness relies on the caller using it appropriately.
+            */
             victim_ps = as_find_segment_coarse(coremap[current_victim_temp].address_space, coremap[current_victim_temp].virtual_address);
 
-            // Ensure that the segment pointer `victim_ps` is not NULL, i.e., that the segment containing the virtual address
-            // was successfully found in the address space. If `victim_ps` is NULL, it indicates an error, possibly
-            // because the virtual address does not belong to any segment in the given address space.
+            /* Verify that the segment pointer `victim_ps` is valid. A NULL value means the lookup failed, likely because the
+             virtual address does not correspond to any segment in the target address space.*/
+
             KASSERT(victim_ps != NULL);
 
-            // Perform the swap out operation for the identified segment. 
-            // The `seg_swap_out` function writes the page to the swapfile, using the provided offset (`swapfile_offset`)
-            // in the swapfile and the virtual address (`coremap[current_victim_temp].virtual_address`) of the page being swapped out.
-            // This step is where the actual data of the page is moved from RAM to the swapfile.
-            seg_swap_out(victim_ps, swapfile_offset, coremap[current_victim_temp].virtual_address); //function of segment.c
- 
+            // Execute the swap-out procedure for the located segment.
+            // The `seg_swap_out` routine stores the page into the swap file at the specified `swapfile_offset`,
+            // using the page’s virtual address (`coremap[current_victim_temp].virtual_address`) as reference.
+            // This is the point where the page’s contents are transferred from physical memory to the swap file.
 
-            KASSERT(coremap[current_victim_temp].entry_type == COREMAP_BUSY_USER);  // Ensure the victim page was in use
-            KASSERT(coremap[current_victim_temp].allocation_size == 1);  // Ensure the victim page size is correct
+            seg_swap_out(victim_ps, swapfile_offset, coremap[current_victim_temp].virtual_address); 
 
-            // Update the coremap entry for the swapped-out page
+
+            KASSERT(coremap[current_victim_temp].entry_type == COREMAP_BUSY_USER);  // Ensure the victim page is marked as busy for user
+            KASSERT(coremap[current_victim_temp].allocation_size == 1);  // Ensure the victim page size is 1
+
+            //  Update the coremap entry for the reclaimed page:
             coremap[current_victim_temp].virtual_address = associated_vaddr;  
             coremap[current_victim_temp].address_space = current_as;  
-            new_victim = coremap[current_victim_temp].next_allocated;  // Save the index of the next victim
+            new_victim = coremap[current_victim_temp].next_allocated;  // Get the next victim page in the allocation list
 
-            // Update the linked list of allocated pages
+            // Update the linked list to remove the victim page and link the newly allocated page
             coremap[last_allocated_temp].next_allocated = current_victim_temp;  // Link the last allocated page to the victim page
-            coremap[current_victim_temp].next_allocated = invalid_reference;  // The victim page has no further links
+            coremap[current_victim_temp].next_allocated = invalid_reference;  // No next page
             coremap[current_victim_temp].previous_allocated = last_allocated_temp;  // Set the victim page's previous link
 
             spinlock_release(&coremap_lock);  
 
-            // Update page replacement tracking after swapping
+            // Update page replacement tracking
             spinlock_acquire(&page_replacement_lock);  
-            KASSERT(new_victim != invalid_reference);  // Ensure there is a valid next victim
+            KASSERT(new_victim != invalid_reference);  // Ensure there is a new victim page available
             last_allocated_page = current_victim_temp;  // Update the last allocated page to be the victim page
-            current_victim_page = new_victim;  // Update the current victim page index
+            current_victim_page = new_victim;  // Update the current victim page to be the next in the list
             spinlock_release(&page_replacement_lock);  
         }
     }
-    return address;  // Return the physical address of the allocated page
+    return address;  // Return the physical address of the allocated or reclaimed page
 }
 
 /**
@@ -340,30 +349,30 @@ static paddr_t allocate_user_page(vaddr_t associated_vaddr) {
  * @param paddr Physical address of the user page to free (must be page-aligned).
  */
 static void free_page_user(paddr_t paddr) {
-    long last_allocated_new, current_victim_new;  // Temporary variables for the new state of the allocation queue
+    long last_allocated_new, current_victim_new;  // Temporary variables to hold updated page references
 
     if (is_coremap_active()) {
         long page_index = paddr / PAGE_SIZE;  // Compute the index of the page in the coremap
-        KASSERT(total_ram_frames > page_index);  // Ensure the page index is within valid bounds
+        KASSERT(total_ram_frames > page_index);  // Ensure the page index is within valid range
         KASSERT(coremap[page_index].allocation_size == 1);  // Ensure the page size is 1
 
-        // Capture the current state for updating the allocation queue
+        // Save the current state of the page replacement cursors
         spinlock_acquire(&page_replacement_lock);  
         last_allocated_new = last_allocated_page;  // Save the index of the last allocated page
         current_victim_new = current_victim_page;  // Save the index of the current victim page
         spinlock_release(&page_replacement_lock);  
 
-        // Update the allocation queue and coremap
+        // Update the linked list to remove the page being freed
         spinlock_acquire(&coremap_lock);  
         if (coremap[page_index].previous_allocated == invalid_reference) {
             // The page is the first in the allocation queue
             if (coremap[page_index].next_allocated == invalid_reference) {
-                // The page is the only page in the queue
+                // The page is the only one in the allocation queue
                 current_victim_new = invalid_reference;  // No more victim pages
                 last_allocated_new = invalid_reference;  // No more allocated pages
             } else {
-                // Update the queue to remove the page
-                KASSERT(page_index == current_victim_new);  // The page being freed is the current victim
+                // Update the allocation queue to remove the page
+                KASSERT(page_index == current_victim_new);  // The page being freed is the current victim page
                 coremap[coremap[page_index].next_allocated].previous_allocated = invalid_reference;  // Update the next page's previous link
                 current_victim_new = coremap[page_index].next_allocated;  // Set the new current victim page
             }
@@ -375,20 +384,20 @@ static void free_page_user(paddr_t paddr) {
                 last_allocated_new = coremap[page_index].previous_allocated;  // Set the new last allocated page
             } else {
                 // The page is in the middle of the allocation queue
-                coremap[coremap[page_index].next_allocated].previous_allocated = coremap[page_index].previous_allocated;  // Update links
-                coremap[coremap[page_index].previous_allocated].next_allocated = coremap[page_index].next_allocated;
+                coremap[coremap[page_index].next_allocated].previous_allocated = coremap[page_index].previous_allocated;  // Update the next page's previous link
+                coremap[coremap[page_index].previous_allocated].next_allocated = coremap[page_index].next_allocated; // Update the previous page's next link
             }
         }
 
-        // Mark the page as freed in the coremap
-        coremap[page_index].next_allocated = invalid_reference;  // No further links in the queue
-        coremap[page_index].previous_allocated = invalid_reference;  // No previous links in the queue
+        // Clear the page's links
+        coremap[page_index].next_allocated = invalid_reference;  // No next links in the queue
+        coremap[page_index].previous_allocated = invalid_reference;  //  No previous links in the queue
         spinlock_release(&coremap_lock);  
 
-        // Free the page
-        free_pages(paddr, 1);  // Mark the page as available
+        // Mark the page as free in the coremap
+        free_pages(paddr, 1);  
 
-        // Update the page replacement tracking
+        // Update the page replacement cursors
         spinlock_acquire(&page_replacement_lock); 
         current_victim_page = current_victim_new;  // Update the current victim page
         last_allocated_page = last_allocated_new;  // Update the last allocated page
@@ -409,18 +418,18 @@ static void free_page_user(paddr_t paddr) {
 void coremap_init(void) {
     int i;
 
-    /* Calculate the total number of RAM frames based on system RAM size */
+    // Determine the total number of RAM frames
     total_ram_frames = ((int)ram_getsize()) / PAGE_SIZE;
 
-    /* Allocate memory for coremap entries */
+    // Allocate memory for the coremap array
     coremap = kmalloc(sizeof(struct coremap_entry) * total_ram_frames);
     if (coremap == NULL) {
         panic("Failed to allocate memory for coremap");
     }
 
-    /* Initialize each coremap entry */
+    // Initialize each coremap entry
     for (i = 0; i < total_ram_frames; i++) {
-        coremap[i].entry_type = COREMAP_UNTRACKED; /* Entry type as untracked initially */
+        coremap[i].entry_type = COREMAP_UNTRACKED; // Entry type as untracked initially
         coremap[i].virtual_address = 0;
         coremap[i].address_space = NULL;
         coremap[i].allocation_size = 0;
@@ -428,12 +437,12 @@ void coremap_init(void) {
         coremap[i].previous_allocated = invalid_reference;
     }
 
-    /* Initialize linked list variables */
+    // Initialize linked list variables 
     invalid_reference = total_ram_frames;
     last_allocated_page = invalid_reference;
     current_victim_page = invalid_reference;
 
-    /* Set coremap as initialized */
+    // Set coremap as initialized
     spinlock_acquire(&coremap_lock);
     is_coremap_initialized = true;
     spinlock_release(&coremap_lock);
@@ -451,7 +460,7 @@ void coremap_shutdown(void) {
     is_coremap_initialized = 0;
     spinlock_release(&coremap_lock);
 
-    /* Free the handler (i.e. the array coremap)*/
+    // Free the handler (i.e. the array coremap)
     kfree(coremap);
 }
 
@@ -470,9 +479,9 @@ vaddr_t alloc_kpages(unsigned npages) {
     paddr_t physical_address;
 
     /*
-       Assert we are in a context where sleeping is safe, i.e.:
-       It asserts that the current CPU is not holding any spinlocks, ensuring that it's safe to enter a potentially blocking state.
-       It asserts that the current thread is not running within an interrupt handler, ensuring that the context is appropriate for sleeping.
+    * Assert that the current context allows sleeping:
+    * - Verifies that the CPU is not holding any spinlock, so entering a blocking state is safe.
+    * - Ensures the thread is not executing inside an interrupt handler, confirming the context is valid for sleep operations.
     */
     pagevm_can_sleep(); 
 
@@ -480,7 +489,7 @@ vaddr_t alloc_kpages(unsigned npages) {
     if (physical_address == 0) {
         return 0;
     }
-    return PADDR_TO_KVADDR(physical_address); /* Convert physical address to kernel virtual address */
+    return PADDR_TO_KVADDR(physical_address); // Convert physical address to kernel virtual address
 }
 
 /**
@@ -494,7 +503,7 @@ vaddr_t alloc_kpages(unsigned npages) {
  */
 void free_kpages(vaddr_t addr) {
     if (is_coremap_active()) {
-        paddr_t physical_address = addr - MIPS_KSEG0; // MIPS_KSEG0 is the base address of the direct-mapped segment in the architecture.
+        paddr_t physical_address = addr - MIPS_KSEG0; // Convert KSEG0 virtual address to physical address
         long first_page = physical_address / PAGE_SIZE;
         KASSERT(total_ram_frames > first_page);
         free_pages(physical_address, coremap[first_page].allocation_size);
@@ -514,9 +523,9 @@ paddr_t alloc_user_page(vaddr_t vaddr) {
     paddr_t paddr;
 
     /*
-       Assert we are in a context where sleeping is safe, i.e.:
-       It asserts that the current CPU is not holding any spinlocks, ensuring that it's safe to enter a potentially blocking state.
-       It asserts that the current thread is not running within an interrupt handler, ensuring that the context is appropriate for sleeping.
+    * Assert that the current context allows sleeping:
+    * - Verifies that the CPU is not holding any spinlock, so entering a blocking state is safe.
+    * - Ensures the thread is not executing inside an interrupt handler, confirming the context is valid for sleep operations.
     */
     pagevm_can_sleep(); 
 

@@ -42,7 +42,7 @@ int swap_init(void)
     int result;
     char path[32];
 
-    /* Open the swap file for read and write, creating it if necessary */
+    // Open or create the swap file
     strcpy(path, SWAPFILE_PATH);
     result = vfs_open(path, O_RDWR | O_CREAT, 0, &swapfile);
     if (result) {
@@ -56,7 +56,7 @@ int swap_init(void)
     off_t offset;
     const size_t zeroes_size = 1024;
 
-    /* Write zeroes to the swap file to ensure it's empty */
+    // Write zeroes to the swap file to ensure it's empty
     zeroes = (char *) kmalloc(zeroes_size);
     bzero(zeroes, zeroes_size);
     for (offset = 0; offset < SWAPFILE_SIZE; offset += zeroes_size) {
@@ -69,7 +69,7 @@ int swap_init(void)
     kfree(zeroes);
 #endif
 
-    /* Create a bitmap to track free and used pages in the swap file */
+    // Create a bitmap to track free and used pages in the swap file
     swapmap = bitmap_create(SWAPFILE_SIZE / PAGE_SIZE);
 
     return 0;
@@ -114,7 +114,7 @@ int swap_out(paddr_t page_paddr, off_t *ret_offset)
     free_offset = free_index * PAGE_SIZE;
     KASSERT(free_offset < SWAPFILE_SIZE);
 
-    /* Write the page to the swap file */
+    // Write the page to the swap file
     uio_kinit(&iov, &u, (void *) PADDR_TO_KVADDR(page_paddr), PAGE_SIZE, free_offset, UIO_WRITE);
     VOP_WRITE(swapfile, &u);
     if (u.uio_resid != 0) {
@@ -161,7 +161,7 @@ int swap_in(paddr_t page_paddr, off_t swap_offset) {
     }
     spinlock_release(&swaplock);
 
-    /* Read the page from the swap file */
+    // Read the page from the swap file
     uio_kinit(&iov, &u, (void *) PADDR_TO_KVADDR(page_paddr), PAGE_SIZE, swap_offset, UIO_READ);
     VOP_READ(swapfile, &u);
     if (u.uio_resid != 0) {
@@ -203,7 +203,7 @@ void swap_free(off_t swap_offset) {
         panic("swapfile.c: Invalid attempt to free an uninitialized page");
     }
 
-    /* Mark the page as free without zeroing it */
+    // Mark the page as free without zeroing it
     bitmap_unmark(swapmap, swap_index);
     spinlock_release(&swaplock);
 }
@@ -220,7 +220,7 @@ void swap_shutdown(void) {
     KASSERT(swapfile != NULL);
     KASSERT(swapmap != NULL);
 
-    /* Close the swap file and destroy the bitmap */
+    // Close the swap file and destroy the bitmap
     vfs_close(swapfile);
     bitmap_destroy(swapmap);
 }
