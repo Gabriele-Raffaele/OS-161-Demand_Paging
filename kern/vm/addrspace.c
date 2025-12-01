@@ -53,7 +53,7 @@
  */
 
 /**
- * Allocate and initialize a new, empty address space.
+ * @brief Allocate and initialize a new, empty address space.
  *
  * Initializes the data structures used to describe the code, data
  * and stack segments.
@@ -82,7 +82,7 @@ addrspace_t *as_create(void){
 }
 
 /**
- * Destroy an address space and free all associated resources.
+ * @brief Destroy an address space and free all associated resources.
  *
  * Releases all region descriptors, page tables and any other
  * data structure attached to @p as.
@@ -119,7 +119,7 @@ void as_destroy(addrspace_t *as){
 
 
 /**
- * Activate the current process address space on the CPU.
+ * @brief Activate the current process address space on the CPU.
  *
  * Loads the TLB with the entries corresponding to @c curproc's
  * address space and invalidates any old translations.
@@ -157,7 +157,7 @@ void as_activate(void)
 
 
 /**
- * Deactivate the current process address space.
+ * @brief Deactivate the current process address space.
  *
  * Invalidates TLB entries associated with the current address space
  * so that they are not used while the space is being modified or destroyed.
@@ -174,7 +174,7 @@ void as_deactivate(void)
 
 
 /**
- * Create a deep copy of an existing address space.
+ * @brief Create a deep copy of an existing address space.
  *
  * Used when forking a process: duplicates regions and their page
  * tables (or segments) from @p old into a new address space.
@@ -229,7 +229,7 @@ int as_copy(addrspace_t *old_as, addrspace_t **ret){
 }
 
 /**
- * Prepare the address space to receive code/data segments.
+ * @brief Prepare the address space to receive code/data segments.
  *
  * Called before segments are loaded from the ELF executable. It may
  * allocate temporary resources or adjust region permissions.
@@ -257,7 +257,7 @@ int as_prepare_load(addrspace_t *as)
 }
 
 /**
- * Finalize the loading phase for an address space.
+ * @brief Finalize the loading phase for an address space.
  *
  * Called after all ELF segments have been loaded. It restores
  * the final protection bits for each region.
@@ -341,7 +341,7 @@ int as_define_region(addrspace_t *as, vaddr_t vaddr, size_t memsize, size_t file
 #else
 
 /**
- * Define a memory region within the address space.
+ * @brief Define a memory region within the address space.
  *
  * Typically called once per ELF segment (code, data, etc.) while
  * loading a new program.
@@ -372,7 +372,7 @@ int as_define_region(addrspace_t *as, vaddr_t vaddr, size_t memsize,int readable
 #endif
 
 /**
- * Define and initialize the user stack region.
+ * @brief Define and initialize the user stack region.
  *
  * Sets up the stack segment within @p as and returns the initial
  * stack pointer to be used when entering user mode.
@@ -410,7 +410,7 @@ int as_define_stack(addrspace_t *as, vaddr_t *initstackptr)
 
 #if OPT_PAGING
 /**
- * Locate the segment that contains a given virtual address.
+ * @brief Locate the segment that contains a given virtual address.
  *
  * @param as   Address space to inspect.
  * @param vaddr Virtual address to search for.
@@ -463,7 +463,7 @@ ps_t *as_find_segment(addrspace_t *as, vaddr_t vaddr)
 }
 
 /**
- * Coarse-grained search for a segment containing @p vaddr.
+ * @brief Coarse-grained search for a segment containing @p vaddr.
  *
  * May use a simplified or approximate search strategy; useful for
  * performance tuning or debugging.
