@@ -58,7 +58,7 @@
 #include <opt-paging.h>
 
 /**
- * Load program "progname" and start running it in usermode.
+ * @brief Load program "progname" and start running it in usermode.
  *
  * This function does not return except on error.
  * It calls vfs_open on progname and thus may destroy it.
