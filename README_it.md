@@ -683,7 +683,7 @@ Di seguito si riportano le modifiche (minoritarie, ma necessarie) effettuate ad 
 All’interno della funzione _kill_curthread_, quando si verificano un TLB miss in lettura/scrittura oppure un tentativo di scrittura su una pagina contrassegnata come read-only, il kernel emette un messaggio di errore e richiama sys__exit(), così da chiudere il processo in modo ordinato e rilasciare tutte le risorse associate. 
 
 Questo comportamento si attiva tipicamente quando vm_fault() restituisce un valore diverso da zero, segnalando un accesso a memoria non valido.
-In questo modo il sistema evita di andare in panic e rimane operativo, consentendo di proseguire con altri test (o ripetere quello corrente) e permettendo una chiusura corretta dell’ambiente con il comando q, oltre a garantire la registrazione delle statistiche necessarie per test come faulter.
+In questo modo il sistema evita di andare in panic e rimane operativo, consentendo di proseguire con altri test (o ripetere quello corrente) e permettendo una chiusura corretta dell’ambiente, oltre a garantire la registrazione delle statistiche necessarie per test come faulter.
 
 Tale modifica è valida solo quando l'opzione condizionale _OPT_PAGING_ è abilitata.
 
