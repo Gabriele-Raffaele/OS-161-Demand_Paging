@@ -383,7 +383,7 @@ void pt_destroy(pt_t *pt);
 The following functions are used:
 
 - **_pt_create_**: allocates a new page table, defining the number of pages and the starting virtual address, which are passed as parameters. The buffer used for paging is allocated and zeroed out, using the constant **_PT_EMPTY_ENTRY_**, as the page table is initially (conceptually) empty.
-- **_pt_copy_**: copies the content of one page table into a new one, which is allocated within the function. It is used only in the context of copying an address space, invoked by **_seg_copy_**.
+- **_pt_copy_**: copies the content of one page table into a new one, which is allocated within the function. It is used only in the context of copying an address space.
 
 ##### Deletion and Destruction
 
@@ -397,14 +397,6 @@ The following functions are used:
   This function is used during the address space destruction phase, invoked by **_seg_destroy_**.
 - **_pt_destroy_**: releases the memory resources held by the page table, including the buffers contained within it. Like the previous function, it is used during the address space destruction phase and is invoked by **_seg_destroy_**.
 
-##### Operazioni di traduzione indirizzi
-
-Si utilizzano le funzioni:
-
-- _pt_get_entry_: ottiene l'indirizzo fisico di una pagina a partire dall'indirizzo virtuale; in particolare, ritorna le costanti:
-  * _PT_EMPTY_ENTRY_ se l'indirizzo virtuale appartiene ad una pagina non memorizzata e non _swapped_;
-  * _PT_SWAPPED_ENTRY_ se l'indirizzo virtuale appartiene ad una pagina _swapped_;
-- _pt_add_entry_: inserisce un indirizzo fisico nella entry corrispondente all'indirizzo virtuale; entrambi sono passati come parametri e, in particolare, l'indirizzo fisico è opportunamente ricavato e fornito dal chiamante.
 
 ##### Address Translation Operations
 
@@ -414,6 +406,13 @@ The following functions are used:
   * **_PT_EMPTY_ENTRY_** if the virtual address belongs to a page that is neither in memory nor swapped.
   * **_PT_SWAPPED_ENTRY_** if the virtual address belongs to a **swapped** page. 
 - **_pt_add_entry_**: inserts a physical address into the entry corresponding to the virtual address. Both are passed as parameters, and the physical address, in particular, is appropriately derived and supplied by the caller.
+- **pt_get_entry_index**: computes the index of the page table entry corresponding to a given virtual address vaddr.
+Each page table entry represents one page of the segment, so the virtual address must be converted into a page number relative to the segment. The main steps are:
+	1.	Align the virtual address to the page boundary;
+	2.	Compute the relative index by subtracting the segment’s aligned base address and dividing by the page size;
+	3.	Perform a validity check (KASSERT) to ensure that the index does not exceed the number of pages in the page table.
+
+  It returns the page table index corresponding to the page containing vaddr.
 
 &nbsp;
 
