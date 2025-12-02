@@ -371,7 +371,7 @@ void pt_destroy(pt_t *pt);
 Si utilizzano le funzioni:
 
 - _`pt_create`_: alloca una nuova page table, definendo il numero di pagine e l'indirizzo virtuale di partenza, passati come parametri; il buffer utilizzato per la paginazione è allocato e azzerato, utilizzando la costante _PT_EMPTY_ENTRY_, in quanto inizialmente la page table è (concettualmente) vuota;
-- _`pt_copy`_: copia il contenuto di una page table in una nuova, allocata all'interno della funzione; è utilizzato soltanto nel contesto della copia di un address space, invocata da _seg_copy_.
+- _`pt_copy`_: copia il contenuto di una page table in una nuova, allocata all'interno della funzione; è utilizzato soltanto nel contesto della copia di un address space.
 
 ##### Cancellazione e distruzione
 
@@ -393,6 +393,13 @@ Si utilizzano le funzioni:
   * _PT_EMPTY_ENTRY_ se l'indirizzo virtuale appartiene ad una pagina non memorizzata e non _swapped_;
   * _PT_SWAPPED_ENTRY_ se l'indirizzo virtuale appartiene ad una pagina _swapped_;
 - _`pt_add_entry`_: inserisce un indirizzo fisico nella entry corrispondente all'indirizzo virtuale; entrambi sono passati come parametri e, in particolare, l'indirizzo fisico è opportunamente ricavato e fornito dal chiamante.
+- *`pt_get_entry_index`*: calcola l’indice della page table corrispondente a un dato indirizzo virtuale *vaddr*.
+Ogni entry della page table rappresenta una pagina del segmento, quindi è necessario convertire l’indirizzo virtuale in numero di pagina relativo al segmento. Operazioni principali:
+    1. Allinea l’indirizzo alla pagina;
+    2. Calcola l’indice relativo sottraendo l’indirizzo base allineato del segmento e dividendo per la dimensione della pagina;
+    3. Effettua un controllo di validità (*KASSERT*) per assicurarsi che l’indice non superi il numero di pagine presenti nella page table.
+    
+    Restituisce l’indice della page table corrispondente alla pagina che contiene *vaddr*.
 
 ##### Operazioni di swapping
 
