@@ -1,4 +1,4 @@
-/**
+/*
  * Authors: Alessia Cancemi - 2025
  * Memory allocator based on demand paging
  */

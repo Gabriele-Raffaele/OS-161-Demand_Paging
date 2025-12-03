@@ -1,4 +1,4 @@
-/**
+/*
  * Authors: Gabriele Raffaele - 2025
  * Segments handling, used to distinguish among code, data, stack
  */

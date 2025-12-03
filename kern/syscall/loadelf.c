@@ -27,9 +27,12 @@
  * SUCH DAMAGE.
  */
 
+/*
+Authors: Alessia Cancemi - 2025
+*/
 
-/**
- * Authors: Alessia Cancemi - 2025
+/** 
+ * 
  * @brief Memory allocator based on demand paging
   * @section diff_dumbvm Architectural Differences: DUMBVM vs. PAGING
  *

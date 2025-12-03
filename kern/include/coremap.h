@@ -1,4 +1,4 @@
-/**
+/*
  * Authors: Giuseppe Vacante - 2025
  * Coremap handling, used to track freed frames
  */

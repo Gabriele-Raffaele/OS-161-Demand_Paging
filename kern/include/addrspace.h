@@ -27,7 +27,7 @@
  * SUCH DAMAGE.
  */
 
-/**
+/*
  * Authors: Alessia Cancemi - 2025
  * Definitions and prototypes for Address Space management.
  *

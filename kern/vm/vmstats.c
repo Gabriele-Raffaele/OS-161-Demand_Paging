@@ -1,4 +1,4 @@
-/**
+/*
  * Authors: GIUSEPPE VACANTE 
  * Statistics registration for memory handling
  */
