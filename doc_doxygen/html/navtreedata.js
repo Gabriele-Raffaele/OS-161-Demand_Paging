@@ -50,7 +50,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "addrspace_8c.html",
-"swapfile_8c.html#aa520c47810cb62bb3c03cea1910fb919"
+"structpageref.html#ad44b437417797d26552757a684e6fdf7"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

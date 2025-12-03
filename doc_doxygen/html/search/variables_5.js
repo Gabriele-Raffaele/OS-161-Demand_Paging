@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['invalid_5freference_0',['invalid_reference',['../coremap_8c.html#aec53af7ee2aae45ee3dfeb74c9ff9055',1,'coremap.c']]],
-  ['is_5fcoremap_5finitialized_1',['is_coremap_initialized',['../coremap_8c.html#aa50d8d4b7201d6938f56ed16627470be',1,'coremap.c']]]
+  ['harvard_5fcopyright_0',['harvard_copyright',['../main_8c.html#a77b3ffa6c50d9e660382edb376692f4a',1,'main.c']]]
 ];

@@ -1,5 +1,7 @@
 var searchData=
 [
-  ['total_5fpagerefs_0',['TOTAL_PAGEREFS',['../kmalloc_8c.html#acf3c2a6faf7982c77c4dcaca0ce83551',1,'kmalloc.c']]],
-  ['total_5fram_5fframes_1',['total_ram_frames',['../coremap_8c.html#a556223aa7b75aeb339cc5b76b25c8c1f',1,'coremap.c']]]
+  ['refs_0',['refs',['../structpagerefpage.html#aad62c6f18271e7ff0f14ddb1b5b4c2c5',1,'pagerefpage']]],
+  ['remove_5flists_1',['remove_lists',['../kmalloc_8c.html#a0b16912b5e648a25e4a6885548ebb377',1,'kmalloc.c']]],
+  ['runprogram_2',['runprogram',['../runprogram_8c.html#a544c9b0058cec9c2b5eb4bf49c912195',1,'runprogram.c']]],
+  ['runprogram_2ec_3',['runprogram.c',['../runprogram_8c.html',1,'']]]
 ];

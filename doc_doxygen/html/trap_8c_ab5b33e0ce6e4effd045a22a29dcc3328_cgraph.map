@@ -1,0 +1,7 @@
+<map id="enter_new_process" name="enter_new_process">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,140,31"/>
+<area shape="rect" id="Node000002" href="$trap_8c.html#a668fb6b97da0908739082e13b62d601a" title=" " alt="" coords="188,5,301,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="140,16,172,16,172,21,140,21"/>
+<area shape="rect" id="Node000003" href="$trap_8c.html#a8fb667eee351e15be347cbfcf0439795" title=" " alt="" coords="349,5,459,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="302,16,334,16,334,21,302,21"/>
+</map>

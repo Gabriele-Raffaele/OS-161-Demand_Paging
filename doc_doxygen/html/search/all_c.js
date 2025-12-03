@@ -1,5 +1,9 @@
 var searchData=
 [
-  ['refs_0',['refs',['../structpagerefpage.html#aad62c6f18271e7ff0f14ddb1b5b4c2c5',1,'pagerefpage']]],
-  ['remove_5flists_1',['remove_lists',['../kmalloc_8c.html#a0b16912b5e648a25e4a6885548ebb377',1,'kmalloc.c']]]
+  ['label_5foverhead_0',['LABEL_OVERHEAD',['../kmalloc_8c.html#a8ce21d9119b4b0dcb5f9d7179ef4b5a1',1,'kmalloc.c']]],
+  ['last_5fallocated_5fpage_1',['last_allocated_page',['../coremap_8c.html#afb9f7ee9e1e29fd71a54f1cb477e0d2f',1,'coremap.c']]],
+  ['lazy_20loading_20demand_20paging_2',['2. PAGING Configuration (Lazy Loading / Demand Paging)',['../loadelf_8c.html#autotoc_md1',1,'']]],
+  ['load_5felf_3',['load_elf',['../loadelf_8c.html#a2853b18e3ddd57344efbb5a28bea0db2',1,'load_elf(struct vnode *v, vaddr_t *entrypoint):&#160;loadelf.c'],['../addrspace_8h.html#a2853b18e3ddd57344efbb5a28bea0db2',1,'load_elf(struct vnode *v, vaddr_t *entrypoint):&#160;loadelf.c']]],
+  ['loadelf_2ec_4',['loadelf.c',['../loadelf_8c.html',1,'']]],
+  ['loading_20demand_20paging_5',['2. PAGING Configuration (Lazy Loading / Demand Paging)',['../loadelf_8c.html#autotoc_md1',1,'']]]
 ];

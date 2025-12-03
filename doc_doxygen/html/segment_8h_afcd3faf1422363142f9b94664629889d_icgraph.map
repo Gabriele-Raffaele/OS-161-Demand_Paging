@@ -1,5 +1,7 @@
 <map id="seg_swap_in" name="seg_swap_in">
-<area shape="rect" id="Node000001" title="Performs a swap&#45;in operation for a page marked as swapped out." alt="" coords="125,5,222,31"/>
-<area shape="rect" id="Node000002" href="$pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606" title="Handle a page fault for the current process." alt="" coords="5,5,77,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,21,77,21,77,16,109,16"/>
+<area shape="rect" id="Node000001" title="Performs a swap&#45;in operation for a page marked as swapped out." alt="" coords="251,5,348,31"/>
+<area shape="rect" id="Node000002" href="$pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606" title="Handle a page fault for the current process." alt="" coords="132,5,203,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="235,21,203,21,203,16,235,16"/>
+<area shape="rect" id="Node000003" href="$trap_8c.html#a1df103ea34e836d38e54ae1964ae78e0" title=" " alt="" coords="5,5,84,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="116,21,84,21,84,16,116,16"/>
 </map>

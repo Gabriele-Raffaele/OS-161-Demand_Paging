@@ -1,11 +1,15 @@
 <map id="kern/include/addrspace.h" name="kern/include/addrspace.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="134,5,300,31"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="309,5,475,31"/>
 <area shape="rect" id="Node000002" href="$coremap_8h.html" title=" " alt="" coords="139,79,296,105"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="220,46,220,79,215,79,215,46"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="349,40,248,81,246,76,347,35"/>
 <area shape="rect" id="Node000003" href="$coremap_8c.html" title=" " alt="" coords="5,153,139,178"/>
-<area shape="poly" id="edge6_Node000001_Node000003" title=" " alt="" coords="182,41,154,59,129,81,99,119,80,153,75,151,95,116,125,77,151,55,179,37"/>
-<area shape="rect" id="Node000006" href="$addrspace_8c.html" title=" " alt="" coords="319,79,462,105"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="262,35,362,76,360,81,260,40"/>
+<area shape="poly" id="edge8_Node000001_Node000003" title=" " alt="" coords="294,26,252,33,209,44,167,59,128,81,111,97,97,117,79,153,74,151,92,114,107,94,125,77,165,55,207,38,251,28,293,21"/>
+<area shape="rect" id="Node000006" href="$loadelf_8c.html" title=" " alt="" coords="320,79,464,105"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="395,46,395,79,389,79,389,46"/>
+<area shape="rect" id="Node000007" href="$runprogram_8c.html" title=" " alt="" coords="488,79,659,105"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="438,35,543,76,541,81,436,40"/>
+<area shape="rect" id="Node000008" href="$addrspace_8c.html" title=" " alt="" coords="683,79,826,105"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="469,32,694,76,692,81,468,37"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="180,114,98,154,96,150,178,109"/>
 <area shape="rect" id="Node000004" href="$pagevm_8c.html" title=" " alt="" coords="163,153,293,178"/>
 <area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="224,119,229,152,224,153,219,120"/>

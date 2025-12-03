@@ -1,7 +1,9 @@
 <map id="allocate_user_page" name="allocate_user_page">
-<area shape="rect" id="Node000001" title="Allocate a single page for a user address space, performing replacement if needed." alt="" coords="288,5,421,31"/>
-<area shape="rect" id="Node000002" href="$coremap_8c.html#a1ba1ca143d2f3017b6807a8321a3f812" title="Public wrapper for user page allocation." alt="" coords="125,5,240,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="272,21,240,21,240,16,272,16"/>
-<area shape="rect" id="Node000003" href="$pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606" title="Handle a page fault for the current process." alt="" coords="5,5,77,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="109,21,77,21,77,16,109,16"/>
+<area shape="rect" id="Node000001" title="Allocate a single page for a user address space, performing replacement if needed." alt="" coords="414,5,548,31"/>
+<area shape="rect" id="Node000002" href="$coremap_8c.html#a1ba1ca143d2f3017b6807a8321a3f812" title="Public wrapper for user page allocation." alt="" coords="251,5,366,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="399,21,367,21,367,16,399,16"/>
+<area shape="rect" id="Node000003" href="$pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606" title="Handle a page fault for the current process." alt="" coords="132,5,203,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="235,21,203,21,203,16,235,16"/>
+<area shape="rect" id="Node000004" href="$trap_8c.html#a1df103ea34e836d38e54ae1964ae78e0" title=" " alt="" coords="5,5,84,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="116,21,84,21,84,16,116,16"/>
 </map>

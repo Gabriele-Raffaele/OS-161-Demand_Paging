@@ -1,5 +1,9 @@
 <map id="swap_shutdown" name="swap_shutdown">
-<area shape="rect" id="Node000001" title="Shutdown the swap subsystem and release resources." alt="" coords="156,5,271,31"/>
-<area shape="rect" id="Node000002" href="$pagevm_8c.html#a8d9c4d55bb42a926fd280802ceaa1b7f" title="Shut down the VM subsystem and print final statistics." alt="" coords="5,5,108,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="140,21,108,21,108,16,140,16"/>
+<area shape="rect" id="Node000001" title="Shutdown the swap subsystem and release resources." alt="" coords="414,5,530,31"/>
+<area shape="rect" id="Node000002" href="$pagevm_8c.html#a8d9c4d55bb42a926fd280802ceaa1b7f" title="Shut down the VM subsystem and print final statistics." alt="" coords="264,5,366,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="399,21,367,21,367,16,399,16"/>
+<area shape="rect" id="Node000003" href="$main_8c.html#af80085e2fde103b0fcdf58fcab027e47" title="Shutdown sequence. Opposite to boot()." alt="" coords="139,5,216,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="248,21,216,21,216,16,248,16"/>
+<area shape="rect" id="Node000004" href="$main_8c.html#abc31059f02d13f655888d942af3901cf" title=" " alt="" coords="5,5,91,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="123,21,91,21,91,16,123,16"/>
 </map>

@@ -1,5 +1,7 @@
 <map id="vm_tlb_invalidate_entries" name="vm_tlb_invalidate_entries">
-<area shape="rect" id="Node000001" title="Invalidates all entries in the TLB." alt="" coords="142,5,310,31"/>
-<area shape="rect" id="Node000002" href="$addrspace_8c.html#af892b2f2fa44c39bf7916e53833524d1" title="Activate the current process address space on the CPU." alt="" coords="5,5,94,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="126,21,94,21,94,16,126,16"/>
+<area shape="rect" id="Node000001" title="Invalidates all entries in the TLB." alt="" coords="276,5,444,31"/>
+<area shape="rect" id="Node000002" href="$addrspace_8c.html#af892b2f2fa44c39bf7916e53833524d1" title="Activate the current process address space on the CPU." alt="" coords="140,5,228,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="260,21,228,21,228,16,260,16"/>
+<area shape="rect" id="Node000003" href="$runprogram_8c.html#a544c9b0058cec9c2b5eb4bf49c912195" title="Load program &quot;progname&quot; and start running it in usermode." alt="" coords="5,5,92,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="124,21,92,21,92,16,124,16"/>
 </map>

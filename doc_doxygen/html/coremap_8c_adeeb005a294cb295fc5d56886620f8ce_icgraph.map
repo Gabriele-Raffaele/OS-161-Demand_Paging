@@ -1,5 +1,9 @@
 <map id="coremap_init" name="coremap_init">
-<area shape="rect" id="Node000001" title="Initialize the coremap and related replacement structures." alt="" coords="154,5,249,31"/>
-<area shape="rect" id="Node000002" href="$pagevm_8c.html#afbe8484429bff9c5cc21ad43dfaf9b00" title="Initialize the demand&#45;paging VM subsystem." alt="" coords="5,5,106,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="138,21,106,21,106,16,138,16"/>
+<area shape="rect" id="Node000001" title="Initialize the coremap and related replacement structures." alt="" coords="352,5,448,31"/>
+<area shape="rect" id="Node000002" href="$pagevm_8c.html#afbe8484429bff9c5cc21ad43dfaf9b00" title="Initialize the demand&#45;paging VM subsystem." alt="" coords="204,5,304,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="337,21,305,21,305,16,337,16"/>
+<area shape="rect" id="Node000003" href="$main_8c.html#af412bb388e584249b677afea18ce3eff" title="Initial boot sequence." alt="" coords="110,5,156,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="188,21,157,21,157,16,188,16"/>
+<area shape="rect" id="Node000004" href="$main_8c.html#a88c9b6803e4882ff73753b84b971cced" title=" " alt="" coords="5,5,62,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="94,21,62,21,62,16,94,16"/>
 </map>

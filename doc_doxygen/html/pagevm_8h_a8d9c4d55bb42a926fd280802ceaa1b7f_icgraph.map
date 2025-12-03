@@ -1,0 +1,7 @@
+<map id="vm_shutdown" name="vm_shutdown">
+<area shape="rect" id="Node000001" title="Shut down the VM subsystem and print final statistics." alt="" coords="264,5,366,31"/>
+<area shape="rect" id="Node000002" href="$main_8c.html#af80085e2fde103b0fcdf58fcab027e47" title="Shutdown sequence. Opposite to boot()." alt="" coords="139,5,216,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="248,21,216,21,216,16,248,16"/>
+<area shape="rect" id="Node000003" href="$main_8c.html#abc31059f02d13f655888d942af3901cf" title=" " alt="" coords="5,5,91,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="123,21,91,21,91,16,123,16"/>
+</map>

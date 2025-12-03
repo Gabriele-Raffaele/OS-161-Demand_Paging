@@ -1,0 +1,5 @@
+<map id="kill_curthread" name="kill_curthread">
+<area shape="rect" id="Node000001" title="Kills the current thread/process due to a fatal exception." alt="" coords="132,5,230,31"/>
+<area shape="rect" id="Node000002" href="$trap_8c.html#a1df103ea34e836d38e54ae1964ae78e0" title=" " alt="" coords="5,5,84,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,21,84,21,84,16,116,16"/>
+</map>

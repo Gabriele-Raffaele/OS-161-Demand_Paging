@@ -1008,6 +1008,10 @@ WARN_LOGFILE           =
 INPUT                  = \
                         doxygen_macros.h \
                         kern/vm \
+                        kern/syscall/loadelf.c \
+                        kern/arch/mips/locore/trap.c \
+                        kern/main/main.c\
+                        kern/syscall/runprogram.c\
                         kern/include/addrspace.h \
                         kern/include/pt.h \
                         kern/include/coremap.h \

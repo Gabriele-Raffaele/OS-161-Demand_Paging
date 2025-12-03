@@ -1,27 +1,4 @@
 var searchData=
 [
-  ['address_5fspace_0',['address_space',['../structcoremap__entry.html#a3be362bc98dccba8376e990f58e42004',1,'coremap_entry']]],
-  ['addrspace_2ec_1',['addrspace.c',['../addrspace_8c.html',1,'']]],
-  ['addrspace_2eh_2',['addrspace.h',['../addrspace_8h.html',1,'']]],
-  ['addrspace_5ft_3',['addrspace_t',['../structaddrspace__t.html',1,'']]],
-  ['allbase_4',['allbase',['../kmalloc_8c.html#a40cf153d11278f252014d8ea4c784cd1',1,'kmalloc.c']]],
-  ['alloc_5fkpages_5',['alloc_kpages',['../coremap_8c.html#afc1a189c35c382a24cd5876d86c862c0',1,'alloc_kpages(unsigned npages):&#160;coremap.c'],['../coremap_8h.html#afc1a189c35c382a24cd5876d86c862c0',1,'alloc_kpages(unsigned npages):&#160;coremap.c']]],
-  ['alloc_5fuser_5fpage_6',['alloc_user_page',['../coremap_8c.html#a1ba1ca143d2f3017b6807a8321a3f812',1,'alloc_user_page(vaddr_t vaddr):&#160;coremap.c'],['../coremap_8h.html#a1ba1ca143d2f3017b6807a8321a3f812',1,'alloc_user_page(vaddr_t vaddr):&#160;coremap.c']]],
-  ['allocate_5ffree_5fpages_7',['allocate_free_pages',['../coremap_8c.html#ad531c642425af878e86e88ada8a9424b',1,'coremap.c']]],
-  ['allocate_5fkernel_5fpages_8',['allocate_kernel_pages',['../coremap_8c.html#acfe23a6e1152767c3e5d47da8ab5e6ee',1,'coremap.c']]],
-  ['allocate_5fuser_5fpage_9',['allocate_user_page',['../coremap_8c.html#ab4a6082ad90d259ad02afcaa75bc23b6',1,'coremap.c']]],
-  ['allocation_5fsize_10',['allocation_size',['../structcoremap__entry.html#a7c2290650b31bcd3a2fad8f1c5b587f0',1,'coremap_entry']]],
-  ['allocpageref_11',['allocpageref',['../kmalloc_8c.html#ae91e5db1b1599b0a7815444c95db7270',1,'kmalloc.c']]],
-  ['allocpagerefpage_12',['allocpagerefpage',['../kmalloc_8c.html#ab2a485320eaba5f766c95b7cfc2a399a',1,'kmalloc.c']]],
-  ['as_5factivate_13',['as_activate',['../addrspace_8c.html#af892b2f2fa44c39bf7916e53833524d1',1,'as_activate(void):&#160;addrspace.c'],['../addrspace_8h.html#af892b2f2fa44c39bf7916e53833524d1',1,'as_activate(void):&#160;addrspace.c']]],
-  ['as_5fcomplete_5fload_14',['as_complete_load',['../addrspace_8c.html#adba7e3be407d65e1a4dbd89b1ef26e10',1,'as_complete_load(addrspace_t *as):&#160;addrspace.c'],['../addrspace_8h.html#adba7e3be407d65e1a4dbd89b1ef26e10',1,'as_complete_load(addrspace_t *as):&#160;addrspace.c']]],
-  ['as_5fcopy_15',['as_copy',['../addrspace_8c.html#abb34eec3d9a85e6f6c877654863ff4e6',1,'as_copy(addrspace_t *old_as, addrspace_t **ret):&#160;addrspace.c'],['../addrspace_8h.html#ae6413e757aef575dc8c9a3e754ccd526',1,'as_copy(addrspace_t *src, addrspace_t **ret):&#160;addrspace.c']]],
-  ['as_5fcreate_16',['as_create',['../addrspace_8c.html#ab7c229f21204bb1b44ab76a0713ff01f',1,'as_create(void):&#160;addrspace.c'],['../addrspace_8h.html#ab7c229f21204bb1b44ab76a0713ff01f',1,'as_create(void):&#160;addrspace.c']]],
-  ['as_5fdeactivate_17',['as_deactivate',['../addrspace_8c.html#ab592661c2ff9564382d18a6cbfcb413c',1,'as_deactivate(void):&#160;addrspace.c'],['../addrspace_8h.html#ab592661c2ff9564382d18a6cbfcb413c',1,'as_deactivate(void):&#160;addrspace.c']]],
-  ['as_5fdefine_5fregion_18',['as_define_region',['../addrspace_8c.html#aa04e6aab1d6f6f2f6d2d1a3a841c0ea8',1,'as_define_region(addrspace_t *as, vaddr_t vaddr, size_t memsize, size_t file_size, off_t offset, struct vnode *v, int readable, int writeable, int executable):&#160;addrspace.c'],['../addrspace_8h.html#aa04e6aab1d6f6f2f6d2d1a3a841c0ea8',1,'as_define_region(addrspace_t *as, vaddr_t vaddr, size_t memsize, size_t file_size, off_t offset, struct vnode *v, int readable, int writeable, int executable):&#160;addrspace.c']]],
-  ['as_5fdefine_5fstack_19',['as_define_stack',['../addrspace_8c.html#a471c1d9932aee8b4c2a5143acd6cd2e7',1,'as_define_stack(addrspace_t *as, vaddr_t *initstackptr):&#160;addrspace.c'],['../addrspace_8h.html#a471c1d9932aee8b4c2a5143acd6cd2e7',1,'as_define_stack(addrspace_t *as, vaddr_t *initstackptr):&#160;addrspace.c']]],
-  ['as_5fdestroy_20',['as_destroy',['../addrspace_8c.html#a0fe3a41e0fff1baaa9840c0f98d4c3a5',1,'as_destroy(addrspace_t *as):&#160;addrspace.c'],['../addrspace_8h.html#a13d5c65bc14ca4bc6c0ac79fa3e0512a',1,'as_destroy(addrspace_t *):&#160;addrspace.c']]],
-  ['as_5ffind_5fsegment_21',['as_find_segment',['../addrspace_8c.html#ad1416bf560307204c3b160a5f2f7acb5',1,'as_find_segment(addrspace_t *as, vaddr_t vaddr):&#160;addrspace.c'],['../addrspace_8h.html#ad1416bf560307204c3b160a5f2f7acb5',1,'as_find_segment(addrspace_t *as, vaddr_t vaddr):&#160;addrspace.c']]],
-  ['as_5ffind_5fsegment_5fcoarse_22',['as_find_segment_coarse',['../addrspace_8c.html#a1988d756155145715ef9cc3f535a335d',1,'as_find_segment_coarse(addrspace_t *as, vaddr_t vaddr):&#160;addrspace.c'],['../addrspace_8h.html#a1988d756155145715ef9cc3f535a335d',1,'as_find_segment_coarse(addrspace_t *as, vaddr_t vaddr):&#160;addrspace.c']]],
-  ['as_5fprepare_5fload_23',['as_prepare_load',['../addrspace_8c.html#adfafc791395b81f6b800c9c5d3009d0f',1,'as_prepare_load(addrspace_t *as):&#160;addrspace.c'],['../addrspace_8h.html#adfafc791395b81f6b800c9c5d3009d0f',1,'as_prepare_load(addrspace_t *as):&#160;addrspace.c']]]
+  ['1_20dumbvm_20configuration_0',['1. DUMBVM Configuration',['../loadelf_8c.html#autotoc_md0',1,'']]]
 ];

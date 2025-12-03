@@ -1,0 +1,63 @@
+<map id="mips_trap" name="mips_trap">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,407,84,432"/>
+<area shape="rect" id="Node000002" href="$trap_8c.html#a53a8cb6026510093a0aa9c917df64ef5" title="Kills the current thread/process due to a fatal exception." alt="" coords="132,381,230,407"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="84,410,116,404,117,409,85,415"/>
+<area shape="rect" id="Node000003" href="$pagevm_8c.html#af7f4803227b6c7ad9b60c0296dc34606" title="Handle a page fault for the current process." alt="" coords="145,431,216,456"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="85,424,131,432,130,437,84,429"/>
+<area shape="rect" id="Node000004" href="$coremap_8c.html#a1ba1ca143d2f3017b6807a8321a3f812" title="Public wrapper for user page allocation." alt="" coords="289,156,404,182"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="214,428,228,418,331,195,335,197,232,421,218,432"/>
+<area shape="rect" id="Node000013" href="$vmstats_8c.html#a8e0f457e681988784d6623bd513acf93" title="Increments the specified virtual memory statistic." alt="" coords="894,331,1026,356"/>
+<area shape="poly" id="edge34_Node000003_Node000013" title=" " alt="" coords="217,446,352,465,537,482,631,486,719,484,791,474,820,465,843,455,854,445,860,436,867,413,873,389,890,366,894,362,897,367,894,369,878,392,872,415,865,438,858,449,845,459,822,470,792,479,719,489,631,491,536,488,351,470,217,452"/>
+<area shape="rect" id="Node000015" href="$addrspace_8c.html#ad1416bf560307204c3b160a5f2f7acb5" title="Locate the segment that contains a given virtual address." alt="" coords="286,329,407,355"/>
+<area shape="poly" id="edge15_Node000003_Node000015" title=" " alt="" coords="211,428,228,417,252,395,276,372,297,360,300,364,280,376,256,399,232,422,214,432"/>
+<area shape="rect" id="Node000016" href="$segment_8c.html#a35ae7faafe04077935329ca737473ded" title="Adds a virtual&#45;to&#45;physical address mapping to a segment&#39;s page table." alt="" coords="284,532,409,558"/>
+<area shape="poly" id="edge16_Node000003_Node000016" title=" " alt="" coords="200,455,236,482,279,511,302,523,299,527,277,515,233,486,197,459"/>
+<area shape="rect" id="Node000018" href="$segment_8c.html#a116fbd9abf7940694c4a5e653574cff0" title="Retrieves the physical address of a memory page for a given virtual address." alt="" coords="294,55,400,80"/>
+<area shape="poly" id="edge19_Node000003_Node000018" title=" " alt="" coords="215,429,228,418,249,382,259,350,261,318,259,286,255,220,261,183,276,142,294,113,316,89,320,93,298,117,280,145,266,184,261,220,264,286,266,318,264,350,254,385,232,421,219,433"/>
+<area shape="rect" id="Node000020" href="$segment_8c.html#a3f88b71380e64ee6dad1595e8d6598ba" title="Dynamically loads a page from the executable into memory." alt="" coords="492,431,601,456"/>
+<area shape="poly" id="edge22_Node000003_Node000020" title=" " alt="" coords="217,441,477,441,477,446,217,446"/>
+<area shape="rect" id="Node000021" href="$segment_8c.html#afcd3faf1422363142f9b94664629889d" title="Performs a swap&#45;in operation for a page marked as swapped out." alt="" coords="498,356,595,382"/>
+<area shape="poly" id="edge24_Node000003_Node000021" title=" " alt="" coords="216,434,482,379,483,384,218,439"/>
+<area shape="rect" id="Node000025" href="$vm__tlb_8c.html#ad3097c84b8f939de3c8d889e8ae13722" title="Reads the content of the current TLB victim entry." alt="" coords="278,581,415,607"/>
+<area shape="poly" id="edge31_Node000003_Node000025" title=" " alt="" coords="191,455,224,510,250,541,280,568,285,572,282,576,276,572,246,544,220,513,186,458"/>
+<area shape="rect" id="Node000026" href="$vm__tlb_8c.html#a592b2679176626ad5fa3017b34a0deda" title="Writes a virtual&#45;to&#45;physical mapping into the TLB." alt="" coords="299,631,394,656"/>
+<area shape="poly" id="edge32_Node000003_Node000026" title=" " alt="" coords="188,456,199,488,218,532,244,578,280,618,287,623,284,627,276,621,240,581,213,534,194,490,183,457"/>
+<area shape="rect" id="Node000005" href="$coremap_8c.html#ab4a6082ad90d259ad02afcaa75bc23b6" title="Allocate a single page for a user address space, performing replacement if needed." alt="" coords="480,156,613,182"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="405,166,464,166,464,172,405,172"/>
+<area shape="rect" id="Node000014" href="$pagevm_8c.html#a1e8ce456e04cfc2ced5fea191a3425d6" title="Mark that the VM subsystem is allowed to sleep in the current context." alt="" coords="480,107,613,132"/>
+<area shape="poly" id="edge14_Node000004_Node000014" title=" " alt="" coords="401,153,476,134,477,139,403,158"/>
+<area shape="rect" id="Node000006" href="$coremap_8c.html#ad531c642425af878e86e88ada8a9424b" title="Find and allocate a contiguous block of freed frames." alt="" coords="692,131,830,156"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="613,158,676,151,677,156,614,164"/>
+<area shape="rect" id="Node000007" href="$coremap_8c.html#a94f8e95382191465a828ebde7efe8d2d" title="Check whether the coremap has been initialized." alt="" coords="894,105,1025,131"/>
+<area shape="poly" id="edge8_Node000005_Node000007" title=" " alt="" coords="599,153,629,142,652,128,677,116,729,106,782,102,879,105,879,110,782,107,729,111,679,121,655,133,631,147,601,158"/>
+<area shape="rect" id="Node000008" href="$addrspace_8c.html#a1988d756155145715ef9cc3f535a335d" title="Coarse&#45;grained search for a segment containing vaddr." alt="" coords="678,29,844,55"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="609,153,628,143,644,126,652,109,660,91,676,72,696,59,699,64,679,76,664,93,656,111,648,129,631,147,612,158"/>
+<area shape="rect" id="Node000009" href="$segment_8c.html#af1d394fbb006295e18d7d083357930ba" title="Marks a page of a segment as swapped out." alt="" coords="708,180,814,206"/>
+<area shape="poly" id="edge9_Node000005_Node000009" title=" " alt="" coords="614,174,693,183,692,188,613,179"/>
+<area shape="rect" id="Node000012" href="$swapfile_8c.html#ae531f93235464d46afbe87567f07e94e" title="Write a physical page to the swapfile and allocate a swap slot." alt="" coords="722,229,800,255"/>
+<area shape="poly" id="edge12_Node000005_Node000012" title=" " alt="" coords="582,180,679,216,708,225,706,230,677,221,580,185"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="829,132,879,126,880,131,830,137"/>
+<area shape="rect" id="Node000010" href="$pt_8c.html#a60f5b79597e9d72e53b4b48b19128c8b" title="Marks a page in the page table as swapped out." alt="" coords="912,205,1007,231"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="814,197,897,208,896,213,813,202"/>
+<area shape="rect" id="Node000011" href="$pt_8c.html#a2737376ccdeaaf8b57b69fb5e4186cd5" title="Computes the page table index corresponding to a given virtual address." alt="" coords="1075,231,1207,256"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="1008,222,1060,230,1060,235,1008,227"/>
+<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="789,253,921,321,918,326,787,258"/>
+<area shape="rect" id="Node000017" href="$pt_8c.html#ac51437edc2eb39f0f6e9164edf9a9696" title="Inserts a physical address into the page table entry corresponding to a virtual address." alt="" coords="912,380,1008,406"/>
+<area shape="poly" id="edge17_Node000016_Node000017" title=" " alt="" coords="410,552,498,560,609,561,669,556,729,547,787,532,843,510,873,491,900,467,940,417,945,420,904,471,877,496,845,515,789,537,730,552,669,562,609,566,498,565,409,557"/>
+<area shape="poly" id="edge18_Node000017_Node000011" title=" " alt="" coords="1006,377,1026,367,1055,344,1081,318,1121,267,1125,271,1085,321,1058,348,1029,371,1009,382"/>
+<area shape="rect" id="Node000019" href="$pt_8c.html#af5760b47a5aa1e3affd079390288e74a" title="Retrieves the physical address of a page from a virtual address." alt="" coords="913,5,1006,31"/>
+<area shape="poly" id="edge20_Node000018_Node000019" title=" " alt="" coords="400,54,526,32,677,14,761,12,844,14,897,15,897,20,844,19,761,17,678,19,527,38,401,60"/>
+<area shape="poly" id="edge21_Node000019_Node000011" title=" " alt="" coords="976,30,1029,91,1124,216,1120,220,1025,95,972,33"/>
+<area shape="poly" id="edge23_Node000020_Node000013" title=" " alt="" coords="601,447,654,450,716,447,781,437,843,416,858,405,867,393,875,379,890,365,897,361,900,366,894,370,880,382,871,396,862,409,845,421,782,442,717,453,654,455,601,453"/>
+<area shape="rect" id="Node000022" href="$pt_8c.html#a5297e00a2f099a05bda89d0fd70b6daf" title="Retrieves the swapfile offset for a page marked as swapped out." alt="" coords="892,268,1027,294"/>
+<area shape="poly" id="edge25_Node000021_Node000022" title=" " alt="" coords="575,353,622,333,677,316,780,295,876,284,877,289,781,301,678,321,624,338,577,358"/>
+<area shape="rect" id="Node000023" href="$pt_8c.html#ac6fcb7fe223ae386c2c6bae50d8693e9" title="Marks a previously swapped&#45;out page as resident in memory." alt="" coords="717,380,804,406"/>
+<area shape="poly" id="edge27_Node000021_Node000023" title=" " alt="" coords="596,372,702,384,701,389,595,377"/>
+<area shape="rect" id="Node000024" href="$swapfile_8c.html#aa520c47810cb62bb3c03cea1910fb919" title="Read a page from the swapfile into a physical frame and free the slot." alt="" coords="726,331,796,356"/>
+<area shape="poly" id="edge29_Node000021_Node000024" title=" " alt="" coords="595,361,711,347,711,352,596,366"/>
+<area shape="poly" id="edge26_Node000022_Node000011" title=" " alt="" coords="1025,265,1060,257,1061,263,1026,270"/>
+<area shape="poly" id="edge28_Node000023_Node000017" title=" " alt="" coords="805,390,896,390,896,396,805,396"/>
+<area shape="poly" id="edge30_Node000024_Node000013" title=" " alt="" coords="796,341,878,341,878,346,796,346"/>
+<area shape="rect" id="Node000027" href="$vm__tlb_8c.html#a1a577cf9b3d7b75f08a67cc8e18965b0" title="Implements round&#45;robin replacement policy for the TLB." alt="" coords="463,623,630,664"/>
+<area shape="poly" id="edge33_Node000026_Node000027" title=" " alt="" coords="395,641,448,641,448,646,395,646"/>
+</map>
