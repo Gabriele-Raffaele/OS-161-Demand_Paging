@@ -8,10 +8,14 @@
 
 /** Enum for Coremap Entry States */
 typedef enum {
-    COREMAP_BUSY_KERNEL = 0,    /* Page is allocated for kernel use */
-    COREMAP_BUSY_USER,          /* Page is allocated for user use */
-    COREMAP_UNTRACKED,          /* Page is not yet managed by coremap */
-    COREMAP_FREED               /* Page is marked as freed */
+    /** Page is allocated for kernel use */
+    COREMAP_BUSY_KERNEL = 0, 
+    /** Page is allocated for user use */   
+    COREMAP_BUSY_USER, 
+    /** Page is not yet managed by coremap */         
+    COREMAP_UNTRACKED,          
+     /** Page is marked as freed */
+    COREMAP_FREED              
 } coremap_entry_state;
 
 #include <addrspace.h> 
