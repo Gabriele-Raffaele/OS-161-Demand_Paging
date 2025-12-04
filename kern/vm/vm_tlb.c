@@ -1,5 +1,5 @@
 /*
- * Authors: Gabriele Raffaele, Alessia Cancemi - 2025
+ * Authors: Gabriele Raffaele - 2025
  * TLB high-level handling, including replacement policy
  */
 
